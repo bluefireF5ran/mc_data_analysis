@@ -1,0 +1,5 @@
+pandas>=2.1
+pyarrow           # backend parquet para pandas
+pytest            # para tests
+python-dotenv     # si manejas variables de entorno
+jupyterlab        # si trabajas con notebooks locales
