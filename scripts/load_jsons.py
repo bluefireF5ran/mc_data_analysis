@@ -6,15 +6,15 @@ Usage:
 """
 import argparse, json, zipfile, pathlib, pandas as pd
 
-def main(zip_path: str, out_path: str):
+def main(zip: str, out: str):
     rows = []
-    with zipfile.ZipFile(zip_path) as z:
+    with zipfile.ZipFile(zip) as z:
         for name in z.namelist():
             rows.extend(json.loads(z.read(name)))
-    out_path = pathlib.Path(out_path)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(rows).to_parquet(out_path, index=False)
-    print(f"✅  Escribí {len(rows):,} filas en {out_path}")
+    out = pathlib.Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_parquet(out, index=False)
+    print(f"✅  Escribí {len(rows):,} filas en {out}")
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

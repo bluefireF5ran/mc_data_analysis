@@ -14,9 +14,9 @@ Repositorio para construir una **base de conocimiento analítica** de
 ## 🚀 Setup rápido
 
 ```bash
-git clone https://github.com/tu_usuario/mcdb.git
-cd mcdb
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+git clone https://github.com/bluefireF5ran/mc_data_analysis.git
+python -m venv .venv 
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python scripts/load_jsons.py          # genera raw_cards.parquet
 python scripts/extract_scenarios.py   # genera scenario.parquet

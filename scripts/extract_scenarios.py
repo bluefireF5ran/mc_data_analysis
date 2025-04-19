@@ -8,13 +8,18 @@ import re, argparse, pandas as pd, pathlib
 CONTENTS_RE = re.compile(r"Contents:\s*(.*?)\.\s*Setup:", re.S | re.I)
 
 def parse_contents(txt: str):
-    """Devuelve (mandatory, optional, std_var, exp_var) como listas / strings."""
-    m = CONTENTS_RE.search(txt.replace("<b>", "").replace("</b>", ""))
+    """Devuelve (mandatory, optional, std_var, exp_var)."""
+    # --- caso texto vacío o NaN -------------------------------------------
+    if not isinstance(txt, str):
+        return [], [], "standard", "expert"
+
+    txt = txt.replace("<b>", "").replace("</b>", "")
+    m = CONTENTS_RE.search(txt)
     if not m:
         return [], [], "standard", "expert"
     contents = m.group(1)
 
-    # Opcionales: está todo dentro del primer paréntesis «( … )»
+    # --- opcionales, variantes, mandatory (igual que antes) ---------------
     opt_match = re.search(r"\((.*?)\)", contents)
     optional = re.split(r",\s*", opt_match.group(1)) if opt_match else []
 
@@ -24,7 +29,6 @@ def parse_contents(txt: str):
     exp_var = ("expert ii"    if "Expert II"   in contents else
                "expert")
 
-    # Mandatory antes de la palabra "Standard"
     mand_text = contents.split("Standard")[0]
     mandatory = re.split(r",\s*| and ", mand_text)
     mandatory = [s.strip() for s in mandatory if s.strip()]
@@ -33,11 +37,12 @@ def parse_contents(txt: str):
            [s.lower() for s in optional], \
            std_var, exp_var
 
-def main(cards_parquet: str, out_path: str):
-    cards = pd.read_parquet(cards_parquet)
 
-    mask = (cards.type_code == "main_scheme") & (cards.stage == 1)
-    main_schemes = cards.loc[mask]
+def main(cards: str, out: str):   # <- nombres simplificados
+    cards_df = pd.read_parquet(cards)
+
+    mask = (cards_df.type_code == "main_scheme") & (cards_df.stage == 1)
+    main_schemes = cards_df.loc[mask]
 
     rows = []
     for _, row in main_schemes.iterrows():
@@ -45,16 +50,16 @@ def main(cards_parquet: str, out_path: str):
         rows.append({
             "scenario_id"      : row["set_code"],
             "name"             : row["name"],
-            "mandatory_sets"   : mand + [std_v],  # Standard siempre obligatorio
+            "mandatory_sets"   : mand + [std_v],
             "optional_sets"    : opt,
             "standard_variant" : std_v,
             "expert_variant"   : exp_v,
         })
 
-    out_path = pathlib.Path(out_path)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(rows).to_parquet(out_path, index=False)
-    print(f"✅  Escenarios procesados: {len(rows)} → {out_path}")
+    out = pathlib.Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_parquet(out, index=False)
+    print(f"✅  Escenarios procesados: {len(rows)} → {out}")
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
