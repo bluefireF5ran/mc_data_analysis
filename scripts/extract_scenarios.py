@@ -7,35 +7,37 @@ import re, argparse, pandas as pd, pathlib
 
 CONTENTS_RE = re.compile(r"Contents:\s*(.*?)\.\s*Setup:", re.S | re.I)
 
-def parse_contents(txt: str):
-    """Devuelve (mandatory, optional, std_var, exp_var)."""
-    # --- caso texto vacío o NaN -------------------------------------------
+def parse_contents(txt: str, scenario_id: str):
     if not isinstance(txt, str):
-        return [], [], "standard", "expert"
+        return [scenario_id], [], "standard", "expert"
 
-    txt = txt.replace("<b>", "").replace("</b>", "")
-    m = CONTENTS_RE.search(txt)
-    if not m:
-        return [], [], "standard", "expert"
-    contents = m.group(1)
+    # --- recortar sólo la primera frase (hasta el primer '.') -------------
+    first_sent = txt.split(".")[0]
+    clean = first_sent.replace("<b>", "").replace("</b>", "")
 
-    # --- opcionales, variantes, mandatory (igual que antes) ---------------
-    opt_match = re.search(r"\((.*?)\)", contents)
-    optional = re.split(r",\s*", opt_match.group(1)) if opt_match else []
+    # --- separador antes de "Standard" / "Encounter sets" ------------------
+    pre_std = re.split(r"Standard.*Encounter sets", clean, flags=re.I)[0]
 
-    std_var = ("standard iii" if "Standard III" in contents else
-               "standard ii"  if "Standard II"  in contents else
+    # --- lista provisional -------------------------------------------------
+    mandatory = re.split(r",\s*| and ", pre_std)
+    mandatory = [s.strip().lower() for s in mandatory if s.strip()]
+
+    # --- variantes Standard / Expert --------------------------------------
+    std_var = ("standard iii" if "Standard III" in txt else
+               "standard ii"  if "Standard II"  in txt else
                "standard")
-    exp_var = ("expert ii"    if "Expert II"   in contents else
-               "expert")
+    exp_var = ("expert ii"    if "Expert II"   in txt else "expert")
 
-    mand_text = contents.split("Standard")[0]
-    mandatory = re.split(r",\s*| and ", mand_text)
-    mandatory = [s.strip() for s in mandatory if s.strip()]
+    # --- opcionales --------------------------------------------------------
+    m_opt = re.search(r"\((.*?)\)", txt)
+    optional = re.split(r",\s*", m_opt.group(1)) if m_opt else []
 
-    return [s.lower() for s in mandatory], \
-           [s.lower() for s in optional], \
-           std_var, exp_var
+    # --- siempre incluir scenario_id --------------------------------------
+    if scenario_id not in mandatory:
+        mandatory.insert(0, scenario_id)
+
+    return mandatory, [o.lower() for o in optional], std_var, exp_var
+
 
 
 def main(cards: str, out: str):   # <- nombres simplificados
@@ -46,7 +48,8 @@ def main(cards: str, out: str):   # <- nombres simplificados
 
     rows = []
     for _, row in main_schemes.iterrows():
-        mand, opt, std_v, exp_v = parse_contents(row["text"])
+        mand, opt, std_v, exp_v = parse_contents(row["text"], row["set_code"])
+
         rows.append({
             "scenario_id"      : row["set_code"],
             "name"             : row["name"],
