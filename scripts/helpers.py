@@ -29,10 +29,13 @@ def build_encounter_deck(cards: pd.DataFrame,
     if include_optional:
         sets.update(scenario.optional_sets)
 
+    # scripts/helpers.py  (dentro de build_encounter_deck)
     deck = cards[
         (cards.faction_code == "encounter") &
-        (cards.set_code.isin(sets))
+        (cards.set_code.isin(sets)) &
+        (~cards.type_code.isin(["villain", "main_scheme"]))   # ← nuevo filtro
     ].copy()
+
 
     # Repetimos cada fila por su 'quantity'
     deck = deck.loc[deck.index.repeat(deck["quantity"].fillna(1).astype(int))]
