@@ -1,16 +1,23 @@
-# load_jsons.py
-import zipfile, json, pandas as pd, pathlib, argparse
+#!/usr/bin/env python
+"""
+Lee todos los JSON del ZIP y genera data/processed/raw_cards.parquet
+Usage:
+    python scripts/load_jsons.py --zip data/raw/cards.zip
+"""
+import argparse, json, zipfile, pathlib, pandas as pd
 
-def main(zip_path: str, out: str):
-    cards = []
+def main(zip_path: str, out_path: str):
+    rows = []
     with zipfile.ZipFile(zip_path) as z:
         for name in z.namelist():
-            cards.extend(json.loads(z.read(name)))
-    pd.DataFrame(cards).to_parquet(out)
+            rows.extend(json.loads(z.read(name)))
+    out_path = pathlib.Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_parquet(out_path, index=False)
+    print(f"✅  Escribí {len(rows):,} filas en {out_path}")
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--zip", default="data/raw/cards.zip")
-    parser.add_argument("--out", default="data/processed/raw_cards.parquet")
-    main(**vars(parser.parse_args()))
-
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--zip", default="data/raw/cards.zip")
+    ap.add_argument("--out", default="data/processed/raw_cards.parquet")
+    main(**vars(ap.parse_args()))

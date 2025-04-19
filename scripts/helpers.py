@@ -1,43 +1,57 @@
-# helpers.py  ------------------------------
+"""
+Funciones utilitarias para métricas de villano / mazo de encuentro.
+"""
+import pandas as pd
 
-def build_encounter_deck(df_cards, scenario, mode="normal",
-                         include_optional=False, players=1):
+# ---------- Construcción del mazo de Encuentro ----------
+
+def build_encounter_deck(cards: pd.DataFrame,
+                         scenario: pd.Series,
+                         mode: str = "normal",
+                         include_optional: bool = False) -> pd.DataFrame:
     """
-    Devuelve DataFrame con las cartas que forman el mazo de Encuentro:
-    - scenario  : fila de la tabla 'scenario' (pd.Series)
-    - mode      : 'normal' | 'expert'
-    - players   : 1..4   (por si luego necesitas vida/umbral × jugador)
+    Devuelve un DataFrame con todas *las copias* de cartas
+    (respetando 'quantity') que forman el mazo.
     """
     sets = set(scenario.mandatory_sets)
+
     if mode == "expert":
-        sets.add(scenario.expert_variant)     # p.ej. 'expert'
-    # standard_variant SIEMPRE está en mandatory_sets
+        sets.add(scenario.expert_variant)   # añade 'expert' o 'expert ii'
+
     if include_optional:
         sets.update(scenario.optional_sets)
 
-    deck = df_cards[
-        (df_cards.faction_code == "encounter") &
-        (df_cards.set_code.isin(sets))
-    ]
+    deck = cards[
+        (cards.faction_code == "encounter") &
+        (cards.set_code.isin(sets))
+    ].copy()
+
+    # Expande por 'quantity' → cada copia es una fila
+    deck = deck.loc[deck.index.repeat(deck["quantity"].fillna(1).astype(int))]
+    deck.reset_index(drop=True, inplace=True)
     return deck
 
+# ---------- Métricas básicas del mazo ----------
 
-def deck_size(deck_df):
-    return deck_df['code'].nunique()
+def deck_size(deck_df: pd.DataFrame) -> int:
+    """Número total de cartas contando copias."""
+    return len(deck_df)
 
-
-def mean_boost_icons(deck_df):
-    return deck_df['boost_icons'].fillna(0).mean()
-
-
-def villain_mean_stats(villain_df):
+def mean_boost_icons(deck_df: pd.DataFrame) -> float:
     """
-    villain_df = todas las 'villain' cards de un escenario
-                 (normal = stages I & II ; expert = II & III …).
-    Devuelve dict con medias ponderadas por 'quantity' (normalmente 1 cada una)
+    Media de iconos de aumento (★) ponderada por copias.
+    El campo JSON es 'boost' (int o None).
     """
-    w = villain_df.get('quantity', 1)
-    atk = (villain_df['attack'] * w).sum() / w.sum()
-    sch = (villain_df['scheme'] * w).sum() / w.sum()
+    return deck_df["boost"].fillna(0).mean()
+
+# ---------- Estadísticas del villano ----------
+
+def villain_mean_stats(villain_df: pd.DataFrame) -> dict:
+    """
+    Calcula ATK y SCH medios ponderados por la cantidad de cada carta
+    de villano en el escenario.
+    """
+    w = villain_df["quantity"].fillna(1)
+    atk = (villain_df["attack"] * w).sum() / w.sum()
+    sch = (villain_df["scheme"] * w).sum() / w.sum()
     return {"atk_mean": atk, "sch_mean": sch}
-
