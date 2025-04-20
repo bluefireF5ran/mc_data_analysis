@@ -32,6 +32,32 @@ def build_encounter_deck(cards: pd.DataFrame,
       · mode ......... 'normal' | 'expert'
       · include_optional .. añade optional_sets recomendados
     """
+    start_envs = { _slug(e) for e in getattr(scenario, "starting_envs", []) }
+
+    
+    
+    # WRECKING CREW PATCH
+    if getattr(scenario, "multi_deck", False):
+        # Sólo los 4 sub‑sets, excluyendo permanentes y villano/main_scheme
+        decks = {}
+        for sub in ("wrecker", "thunderball", "piledriver", "bulldozer"):
+            sub_df = cards[
+                (cards.set_code == sub) &
+                (~cards.code.str.endswith("b")) &  # Quitar caras B
+                (~cards.type_code.isin([
+                    "villain", "environment", "side_scheme", "main_scheme"
+                ]))
+            ].copy()
+            # Expandir copias
+            sub_df = sub_df.loc[sub_df.index.repeat(
+                sub_df["quantity"].fillna(1).astype(int)
+            )].reset_index(drop=True)
+            decks[sub] = sub_df
+        return decks
+
+    
+    
+    
     slug_map = build_slug_map(cards)
 
     def to_code(name: str):
@@ -47,10 +73,16 @@ def build_encounter_deck(cards: pd.DataFrame,
     if include_optional:
         sets.update(to_code(s) for s in scenario.optional_sets)
 
+    start_envs = { _slug(e) for e in getattr(scenario, "starting_envs", []) }
     deck = cards[
         (cards.faction_code == "encounter") &
         (cards.set_code.isin(sets)) &
-        (~cards.type_code.isin(["villain", "main_scheme"]))
+        (~cards.type_code.isin(["villain", "main_scheme"])) &
+        (~cards.code.str.endswith("b")) &                              # quita cara B
+        (~(
+            (cards.type_code == "environment") &                      # quita env inicial
+            (cards.name.apply(_slug).isin(start_envs))
+        ))
     ].copy()
 
     # Repetir fila por 'quantity' para contar copias
@@ -62,14 +94,17 @@ def build_encounter_deck(cards: pd.DataFrame,
 # ------------------------------------------------------------
 # 2. Métricas del mazo
 # ------------------------------------------------------------
-def deck_size(deck_df: pd.DataFrame) -> int:
-    """Número total de cartas (copias) del mazo."""
-    return len(deck_df)
+def deck_size(deck) -> int:
+    if isinstance(deck, dict):
+        return sum(len(v) for v in deck.values())
+    return len(deck)
 
 
-def mean_boost_icons(deck_df: pd.DataFrame) -> float:
-    """Media de iconos Boost ★ ponderada por copias."""
-    return deck_df["boost"].fillna(0).mean()
+def mean_boost_icons(deck) -> float:
+    if isinstance(deck, dict):           # multi‑deck
+        deck = pd.concat(deck.values(), ignore_index=True)
+    return deck["boost"].fillna(0).mean()
+
 
 
 # ------------------------------------------------------------

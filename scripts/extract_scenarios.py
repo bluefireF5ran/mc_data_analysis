@@ -1,90 +1,136 @@
 #!/usr/bin/env python
 """
-Extrae información de cada escenario (mandatory_sets, optional_sets, etc.)
+Extrae info de cada escenario (mandatory_sets, optional_sets, etc.)
 y la guarda en data/processed/scenario.parquet
 """
 import re, argparse, pathlib, pandas as pd
 
-# Bloque entero entre Contents: ... Setup:
+# --------------------------------------------------  RegEx globales
 CONTENTS_RE = re.compile(r"Contents:\s*(.*?)\s*Setup:", re.S | re.I)
+OPT_RE      = re.compile(
+    r"(?:One|Two|Three|Four)\s+modular(?:\s+\w+)*\s+set[s]?"
+    r"\s*(?:\(([^)]+)\)|:?\s*([^.]+))", re.I
+)
+ENV_RE      = re.compile(
+    r"Put (?:the )?([\w\s'-]+?) environment[s]? into play", re.I
+)
+SS_RE       = re.compile(
+    r"Put the ([\w\s!',-]+?) side schemes? into play", re.I
+)
 
 def _slug(s: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", s.lower())
+    return re.sub(r"[^a-z0-9]", "", str(s).lower())
 
 def parse_contents(txt: str, scenario_id: str):
     """
-    Devuelve:
-        mandatory_sets : list[str]
-        optional_sets  : list[str]
-        standard_var   : str   (standard | standard ii | standard iii)
-        expert_var     : str   (expert   | expert ii)
+    Devuelve siempre 7 valores:
+      mandatory_sets, optional_sets,
+      standard_var, expert_var,
+      starting_envs, starting_sides,
+      multi_deck (bool)
     """
     txt = (txt or "")
-    txt = (txt.replace("<b>", "").replace("</b>", "")
-               .replace("<i>", "").replace("</i>", ""))
-
-    # -------- valores por defecto
-    default = ([scenario_id], [], "standard", "expert")
+    # limpiar tags básicos
+    for tag in ("<b>","</b>","<i>","</i>"):
+        txt = txt.replace(tag, "")
     m = CONTENTS_RE.search(txt)
     if not m:
-        return default
+        # Sin bloque Contents → valores por defecto
+        return [scenario_id], [], "standard", "expert", [], [], False
 
-    block = m.group(1)                           # TODO entero hasta Setup
+    block = m.group(1).strip()
 
-    # -------- detectar Standard / Expert variantes
+    # 1) Detectar multi_deck (Wrecking Crew)
+    multi_deck = (
+        "encounter decks" in block.lower() and
+        "wrecker" in block.lower() and
+        "thunderball" in block.lower()
+    )
+    if multi_deck:
+        # Extraer la PRIMERA frase (hasta primer punto) 
+        first_sent = block.split(".", 1)[0]
+        # Quitar el sufijo "as villains" y la letra A/B
+        parts = re.split(r",\s*| and ", first_sent)
+        villains = []
+        for p in parts:
+            p = p.strip()
+            # eliminar "as villains" y "A"/"B"
+            p = re.sub(r"\s*as villains.*", "", p, flags=re.I)
+            p = re.sub(r"\s+[AB]$",   "", p)
+            if p:
+                villains.append(p.lower())
+        mandatory = [scenario_id] + villains
+        # No hay standard o variants en multi_deck
+        return mandatory, [], "standard", "expert", [], [], True
+
+    # 2) Variables normal/expert
     std_var = ("standard iii" if "Standard III" in block else
                "standard ii"  if "Standard II"  in block else
                "standard")
     exp_var = ("expert ii"    if "Expert II"   in block else
                "expert")
 
-    # -------- mandatory: todo antes de la palabra Standard Encounter set
+    # 3) Mandatory (antes de "Standard Encounter set")
     pre_std = re.split(r"Standard Encounter set", block, flags=re.I)[0]
-
     raw_mand = re.split(r",\s*| and ", pre_std)
     mandatory = []
-    for token in raw_mand:
-        token = token.strip().lower()
-        if (token
-            and not re.match(r".*\(i{0,3}\)$", token)  # filtra (I), (II)…
-            and "instead" not in token):               # filtra frases alternativas
-            mandatory.append(token)
-
-    # Asegura que el escenario y la Standard estén presentes
+    for t in raw_mand:
+        t = t.strip().lower()
+        if (t and not re.match(r".*\(i{0,3}\)$", t) and "instead" not in t):
+            mandatory.append(t)
+    # asegurar escenario y std_var
     if scenario_id not in mandatory:
         mandatory.insert(0, scenario_id)
     if std_var not in mandatory:
         mandatory.append(std_var)
 
-    # ---------- opcionales ----------------------------------------------
-    OPT_RE = re.compile(
-        r"(?:One|Two|Three|Four)\s+modular(?:\s+\w+)*\s+set[s]?"      # permite "encounter"
-        r"\s*(?:\(([^)]+)\)|:?\s*([^.]+))",                           # () o texto tras :
-        re.I
-    )
-    opt_match = OPT_RE.search(block)
+    # 4) Opcionales
     optional = []
-    if opt_match:
-        opt_raw = opt_match.group(1) or opt_match.group(2)
-        opt_raw = re.sub(r"[()]", "", opt_raw)
-        optional = []
-        for o in re.split(r",\s*| and ", opt_raw):
+    m_opt = OPT_RE.search(block)
+    if m_opt:
+        raw = m_opt.group(1) or m_opt.group(2)
+        raw = re.sub(r"[()]", "", raw)
+        for o in re.split(r",\s*| and ", raw):
             o = o.strip().lower()
             if o.startswith("recommended:"):
-                o = o.split("recommended:", 1)[1].strip()
+                o = o.split("recommended:",1)[1].strip()
             if o:
                 optional.append(o)
 
-    return mandatory, optional, std_var, exp_var
+    # 5) Environments iniciales
+    start_envs = []
+    for env in ENV_RE.findall(block):
+        for name in re.split(r",\s*| and ", env):
+            start_envs.append(_slug(name))
+
+    # 6) Side‑schemes iniciales
+    start_ss = []
+    for ss in SS_RE.findall(block):
+        for name in re.split(r",\s*| and ", ss):
+            start_ss.append(_slug(name))
+
+    return mandatory, optional, std_var, exp_var, start_envs, start_ss, False
 
 
 def main(cards: str, out: str):
     cards_df = pd.read_parquet(cards)
-    main1 = cards_df[(cards_df.type_code == "main_scheme") & (cards_df.stage == 1)]
+    # Solo Stage 1 A
+    main1 = cards_df[
+        (cards_df.type_code == "main_scheme") &
+        (cards_df.stage == 1) &
+        (cards_df.code.str.endswith("a"))
+    ]
 
     rows = []
     for _, row in main1.iterrows():
-        mand, opt, std_v, exp_v = parse_contents(row["text"], row["set_code"])
+        mand, opt, std_v, exp_v, envs, sides, multi = parse_contents(
+            row["text"], row["set_code"]
+        )
+
+        # En escenarios normales, añadir standard si falta
+        if not multi and std_v not in mand:
+            mand = mand + [std_v]
+
         rows.append({
             "scenario_id"      : row["set_code"],
             "name"             : row["name"],
@@ -92,12 +138,16 @@ def main(cards: str, out: str):
             "optional_sets"    : opt,
             "standard_variant" : std_v,
             "expert_variant"   : exp_v,
+            "starting_envs"    : envs,
+            "starting_sides"   : sides,
+            "multi_deck"       : multi,
         })
 
-    out = pathlib.Path(out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(rows).to_parquet(out, index=False)
-    print(f"✅  Escenarios procesados: {len(rows)} → {out}")
+    out_path = pathlib.Path(out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_parquet(out_path, index=False)
+    print(f"✅  Escenarios procesados: {len(rows)} → {out_path}")
+
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
