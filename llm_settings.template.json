@@ -1,0 +1,22 @@
+{
+  "base_url": "https://crof.ai/v1",
+  "api_key": "YOUR_API_KEY_HERE",
+  "model": "glm-4.7-flash",
+  "max_tokens": 32768,
+
+  "_available_models": [
+    "kimi-k2.5",
+    "kimi-k2.5-lightning",
+    "glm-5.1",
+    "glm-5.1-precision",
+    "glm-5",
+    "glm-4.7",
+    "glm-4.7-flash",
+    "gemma-4-31b-it",
+    "minimax-m2.5",
+    "qwen3.5-397b-a17b",
+    "deepseek-v3.2"
+  ],
+
+  "_notes": "Copy this file to llm_settings.json and replace YOUR_API_KEY_HERE with your CrofAI key."
+}
