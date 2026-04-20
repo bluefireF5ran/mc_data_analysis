@@ -1,0 +1,1052 @@
+[
+  {
+    "code": "42001a",
+    "name": "Angel",
+    "set_code": "angel",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 12.0,
+      "recover": 0
+    },
+    "text": "Angel of Life — Response: After you play an [[AERIAL]] event, draw 1 card. (Limit once per phase.)",
+    "back_text": ""
+  },
+  {
+    "code": "42001c",
+    "name": "Archangel",
+    "set_code": "angel",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 0.0,
+      "defense": 3.0,
+      "health": 12.0,
+      "recover": 0
+    },
+    "text": "Angel of Death — Response: After you play an [[AERIAL]] event, deal damage to an enemy equal to that event's printed cost. (Limit once per phase.)",
+    "back_text": ""
+  },
+  {
+    "code": "12001a",
+    "name": "Ant-Man",
+    "set_code": "ant",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 12.0,
+      "recover": 0
+    },
+    "text": "Puny Pest — Response: After you change to this form, remove 1 threat from a scheme.",
+    "back_text": ""
+  },
+  {
+    "code": "12001c",
+    "name": "Ant-Man",
+    "set_code": "ant",
+    "form": null,
+    "stats": {
+      "attack": 3.0,
+      "thwart": 1.0,
+      "defense": 3.0,
+      "health": 12.0,
+      "recover": 0
+    },
+    "text": "Giant Nuisance — Response: After you change to this form, deal 1 damage to an enemy.",
+    "back_text": ""
+  },
+  {
+    "code": "45001a",
+    "name": "Bishop",
+    "set_code": "bishop",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 2.0,
+      "defense": 1.0,
+      "health": 12.0,
+      "recover": 0
+    },
+    "text": "Energy Absorption — Response: After Bishop takes any amount of damage from an attack, discard an equal number of cards from the top of your deck. Add ",
+    "back_text": ""
+  },
+  {
+    "code": "01040a",
+    "name": "Black Panther",
+    "set_code": "black_panther",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 11.0,
+      "recover": 0
+    },
+    "text": "Retaliate 1. (After this character is attacked, deal 1 damage to the attacking character.)",
+    "back_text": ""
+  },
+  {
+    "code": "51001a",
+    "name": "Black Panther",
+    "set_code": "black_panther_shuri",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 11.0,
+      "recover": 0
+    },
+    "text": "[star] Response: After Black Panther uses a basic power, resolve the \"Special\" ability on 1 [[Black Panther]] upgrade you control.",
+    "back_text": ""
+  },
+  {
+    "code": "08001a",
+    "name": "Black Widow",
+    "set_code": "black_widow",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 9.0,
+      "recover": 0
+    },
+    "text": "\"Widowmaker\" — Response: After you trigger the ability of a [[Preparation]] card you control, deal 1 damage to an enemy.",
+    "back_text": ""
+  },
+  {
+    "code": "40001a",
+    "name": "Cable",
+    "set_code": "cable",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 12.0,
+      "recover": 0
+    },
+    "text": "Response: After Cable defeats a side scheme, ready him. (Limit once per phase.)",
+    "back_text": ""
+  },
+  {
+    "code": "03001a",
+    "name": "Captain America",
+    "set_code": "captain_america",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 11.0,
+      "recover": 0
+    },
+    "text": "\"I Can Do This All Day!\" — Action: Discard 1 card from your hand → ready Captain America. (Limit once per round.)",
+    "back_text": ""
+  },
+  {
+    "code": "01010a",
+    "name": "Captain Marvel",
+    "set_code": "captain_marvel",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 2.0,
+      "defense": 1.0,
+      "health": 12.0,
+      "recover": 0
+    },
+    "text": "Rechannel — Action: Spend a [energy] resource and heal 1 damage from Captain Marvel → draw 1 card. (Limit once per round.)",
+    "back_text": ""
+  },
+  {
+    "code": "32001a",
+    "name": "Colossus",
+    "set_code": "colossus",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 1.0,
+      "defense": 2.0,
+      "health": 14.0,
+      "recover": 0
+    },
+    "text": "Colossus can have 1 additional tough status card.\nSteel Skin - Response: After you change to this form, give Colossus a tough status card.",
+    "back_text": ""
+  },
+  {
+    "code": "33001a",
+    "name": "Cyclops",
+    "set_code": "cyclops",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "Optic Blast - Action (attack): Spend one resource of any type → deal 3 damage to an enemy with an upgrade attached. (Limit once per round).",
+    "back_text": ""
+  },
+  {
+    "code": "44001a",
+    "name": "Deadpool",
+    "set_code": "deadpool",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 2.0,
+      "defense": 1.0,
+      "health": 9.0,
+      "recover": 0
+    },
+    "text": "The Regeneratin' Degenerate — Forced Interrupt: When you would be defeated, instead set your hit point dial to 1, change to alter-ego form, and add 1 ",
+    "back_text": ""
+  },
+  {
+    "code": "09001a",
+    "name": "Doctor Strange",
+    "set_code": "doctor_strange",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "Spell Mastery — Action: Exhaust Doctor Strange and pay the cost of the top card of the [[Invocation]] deck → resolve the \"Special\" ability on that car",
+    "back_text": ""
+  },
+  {
+    "code": "40037a",
+    "name": "Domino",
+    "set_code": "domino",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 1.0,
+      "defense": 3.0,
+      "health": 9.0,
+      "recover": 0
+    },
+    "text": "When counting resources on cards discarded from the top of the deck, count each printed [wild] icon twice.\nAction: Choose a card in your hand. Swap th",
+    "back_text": ""
+  },
+  {
+    "code": "19001a",
+    "name": "Drax",
+    "set_code": "drax",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 1.0,
+      "defense": 2.0,
+      "health": 14.0,
+      "recover": 0
+    },
+    "text": "Drax gets +1 ATK for each vengeance counter on him.\nResponse: After the villain attacks Drax, place 1 vengeance counter here (to a maximum of 3). If y",
+    "back_text": ""
+  },
+  {
+    "code": "53001a",
+    "name": "Falcon",
+    "set_code": "falcon",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "During the player phase, play with the top card of the encounter deck faceup.\nEagle-Eyed — Response: After you play an [[Aerial]] card, discard the to",
+    "back_text": ""
+  },
+  {
+    "code": "18001a",
+    "name": "Gamora",
+    "set_code": "gam",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "Finesse — Response: After you play an [[attack]] event, remove 1 threat from a scheme. (Limit once per phase.)\nPrecision — Response: After you play a ",
+    "back_text": ""
+  },
+  {
+    "code": "37001a",
+    "name": "Gambit",
+    "set_code": "gambit",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 1.0,
+      "defense": 3.0,
+      "health": 9.0,
+      "recover": 0
+    },
+    "text": "Charge de Card − Action: Place 1 charge counter here. (Limit once per round).\nThrow de Card − Interrupt: When you play an [[ATTACK]] event, remove up ",
+    "back_text": ""
+  },
+  {
+    "code": "27001a",
+    "name": "Ghost-Spider",
+    "set_code": "ghost_spider",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 1.0,
+      "defense": 3.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "Dizzying Reflexes - Response: After you resolve an \"Interrupt\" or \"Response\" ability on an event, ready Ghost-Spider. (Limit once per phase.)",
+    "back_text": ""
+  },
+  {
+    "code": "16001a",
+    "name": "Groot",
+    "set_code": "groot",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 1.0,
+      "defense": 3.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "Flora Colossus — Forced Interrupt: When Groot would take any amount of damage, remove that many growth counters from him. For each growth counter remo",
+    "back_text": ""
+  },
+  {
+    "code": "04001a",
+    "name": "Hawkeye",
+    "set_code": "hawkeye",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 1.0,
+      "defense": 1.0,
+      "health": 9.0,
+      "recover": 0
+    },
+    "text": "\"Quick Draw\" — Action: Exhaust Hawkeye → ready Hawkeye's bow.",
+    "back_text": ""
+  },
+  {
+    "code": "59001a",
+    "name": "Hercules",
+    "set_code": "hercules",
+    "form": null,
+    "stats": {
+      "attack": 3.0,
+      "thwart": 1.0,
+      "defense": 2.0,
+      "health": 14.0,
+      "recover": 0
+    },
+    "text": "Atonement — Response: After a [[labor]] card is added to the victory display, put the top card of the [[gift]] deck into play. Ready Hercules. You may",
+    "back_text": ""
+  },
+  {
+    "code": "10001a",
+    "name": "Hulk",
+    "set_code": "hulk",
+    "form": null,
+    "stats": {
+      "attack": 3.0,
+      "thwart": 0.0,
+      "defense": 3.0,
+      "health": 18.0,
+      "recover": 0
+    },
+    "text": "\"Enraged\" — Forced Interrupt: When your turn ends, discard your hand.",
+    "back_text": ""
+  },
+  {
+    "code": "56029a",
+    "name": "Hulkling",
+    "set_code": "hulkling",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 1.0,
+      "defense": 1.0,
+      "health": 13.0,
+      "recover": 0
+    },
+    "text": "Chosen Shape — Forced Response: After a [[Shapeshift]] upgrade enters play under your control, discard each other [[Shapeshift]] upgrade you control a",
+    "back_text": ""
+  },
+  {
+    "code": "46001a",
+    "name": "Iceman",
+    "set_code": "iceman",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 1.0,
+      "defense": 2.0,
+      "health": 11.0,
+      "recover": 0
+    },
+    "text": "\"Freeze!\" — Interrupt: When Iceman makes a basic attack or defense against an enemy, attach a set-aside copy of Frostbite to that enemy.",
+    "back_text": ""
+  },
+  {
+    "code": "01029a",
+    "name": "Iron Man",
+    "set_code": "iron_man",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 2.0,
+      "defense": 1.0,
+      "health": 9.0,
+      "recover": 0
+    },
+    "text": "You get +1 hand size for each [[Tech]] upgrade you control (to a maximum hand size of 7).",
+    "back_text": ""
+  },
+  {
+    "code": "29002a",
+    "name": "Ironheart",
+    "set_code": "ironheart",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 2.0,
+      "defense": 3.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "Level Up! — Action: Remove 6 progress counters from Ironheart → ready her, give her a tough status card, and swap her with [[Version 3]] Ironheart.",
+    "back_text": ""
+  },
+  {
+    "code": "29001a",
+    "name": "Ironheart",
+    "set_code": "ironheart",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 1.0,
+      "defense": 3.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "Level Up! — Action: Remove 6 progress counters from Ironheart → ready her and swap her with [[Version 2]] Ironheart.",
+    "back_text": ""
+  },
+  {
+    "code": "29003a",
+    "name": "Ironheart",
+    "set_code": "ironheart",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 3.0,
+      "defense": 3.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "Maximum Efficiency — Hero Action: Remove 1 progress counter from Ironheart → deal 2 damage to an enemy.",
+    "back_text": ""
+  },
+  {
+    "code": "47001a",
+    "name": "Jubilee",
+    "set_code": "jubilee",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 1.0,
+      "defense": 2.0,
+      "health": 9.0,
+      "recover": 0
+    },
+    "text": "\"Like, totally!\" — Resource: Exhaust Jubilee → generate a [wild] resource.",
+    "back_text": ""
+  },
+  {
+    "code": "45030a",
+    "name": "Magik",
+    "set_code": "magik",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 1.0,
+      "defense": 2.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "Play with the top card of your deck faceup.\nOnce per phase, you may play the top card of your deck as if it was in your hand, reducing its resource co",
+    "back_text": ""
+  },
+  {
+    "code": "49001a",
+    "name": "Magneto",
+    "set_code": "magneto",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "Magnetic Pull — Action: Discard cards from the top of your deck until a [[Magnetic]] card is discarded → add that card to your hand. (Limit once per r",
+    "back_text": ""
+  },
+  {
+    "code": "50001a",
+    "name": "Maria Hill",
+    "set_code": "maria_hill",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 9.0,
+      "recover": 0
+    },
+    "text": "Each ally you control gains the [[S.H.I.E.L.D.]] trait.\nReassignment — Action: Move 1 all-purpose counter from a [[S.H.I.E.L.D.]] support to another [",
+    "back_text": ""
+  },
+  {
+    "code": "05001a",
+    "name": "Ms. Marvel",
+    "set_code": "ms_marvel",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 1.0,
+      "defense": 1.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "\"Morphogenetics\" — Response: After you play an [[Attack]], [[Thwart]], or [[Defense]] event, exhaust Ms. Marvel → return that event to your hand.",
+    "back_text": ""
+  },
+  {
+    "code": "22001a",
+    "name": "Nebula",
+    "set_code": "nebu",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 9.0,
+      "recover": 0
+    },
+    "text": "Combat Protocols - Forced Response: After your turn begins, resolve the \"Special\" ability on each [[technique]] upgrade you control, then discard each",
+    "back_text": ""
+  },
+  {
+    "code": "50034a",
+    "name": "Nick Fury",
+    "set_code": "nick_fury",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "[star] Gather Intel — Response: After Nick Fury makes a basic thwart, place 1 threat on your suit form upgrade.\nBreak Cover — Forced Interrupt: When y",
+    "back_text": ""
+  },
+  {
+    "code": "48001a",
+    "name": "Nightcrawler",
+    "set_code": "nightcrawler",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 2.0,
+      "defense": 3.0,
+      "health": 9.0,
+      "recover": 0
+    },
+    "text": "Rapid Teleportation — Action: Spend 1 resource of any type → return a copy of Bamf! from your discard pile to your hand. (Limit once per phase.)",
+    "back_text": ""
+  },
+  {
+    "code": "28001a",
+    "name": "Nova",
+    "set_code": "nova",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 1.0,
+      "defense": 2.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "Response: After you use one of Nova's basic powers (THW, ATK, or DEF), ready Supernova Helmet.",
+    "back_text": ""
+  },
+  {
+    "code": "34001a",
+    "name": "Phoenix",
+    "set_code": "phoenix",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 3.0,
+      "defense": 2.0,
+      "health": 9.0,
+      "recover": 0
+    },
+    "text": "Psionic Bond — Hero Resource: Remove 1 power counter from Phoenix Force → generate a [wild] resource. (Limit once per phase.)",
+    "back_text": ""
+  },
+  {
+    "code": "41001a",
+    "name": "Psylocke",
+    "set_code": "psylocke",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 1.0,
+      "defense": 2.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "[star] Psi-Energy Control — Interrupt: When you use one of Psylocke's basic powers (THW, ATK, or DEF), flip 1 [[PSI-ENERGY]] upgrade.",
+    "back_text": ""
+  },
+  {
+    "code": "14001a",
+    "name": "Quicksilver",
+    "set_code": "qsv",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 1.0,
+      "defense": 1.0,
+      "health": 9.0,
+      "recover": 0
+    },
+    "text": "Super Speed — Response: After you use one of Quicksilver's basic powers (THW, ATK, or DEF), ready him. (Limit once per phase.)",
+    "back_text": ""
+  },
+  {
+    "code": "16029a",
+    "name": "Rocket Raccoon",
+    "set_code": "rocket",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 2.0,
+      "defense": 1.0,
+      "health": 9.0,
+      "recover": 0
+    },
+    "text": "\"Murdered You!\" — Response: After you deal excess damage to an enemy, draw 1 card.",
+    "back_text": ""
+  },
+  {
+    "code": "38001a",
+    "name": "Rogue",
+    "set_code": "rogue",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 11.0,
+      "recover": 0
+    },
+    "text": "Skin Contact − Action: Attach Touched to another character. You gain each of the attached character's [[TRAITS]] until the end of the round. (Limit on",
+    "back_text": ""
+  },
+  {
+    "code": "15001a",
+    "name": "Scarlet Witch",
+    "set_code": "scw",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "Chaos Control — Interrupt: When boost icons on an encounter card would be counted, discard the top card of the encounter deck and count the number of ",
+    "back_text": ""
+  },
+  {
+    "code": "32030a",
+    "name": "Shadowcat",
+    "set_code": "shadowcat",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 9.0,
+      "recover": 0
+    },
+    "text": "Selective Intangibility - While you are in Phased mass form, Shadowcat ignores the guard and patrol keywords, and any crisis icons ([crisis]) in play.",
+    "back_text": ""
+  },
+  {
+    "code": "01019a",
+    "name": "She-Hulk",
+    "set_code": "she_hulk",
+    "form": null,
+    "stats": {
+      "attack": 3.0,
+      "thwart": 1.0,
+      "defense": 2.0,
+      "health": 15.0,
+      "recover": 0
+    },
+    "text": "\"Do You Even Lift?\" — Response: After you change to this form, deal 2 damage to an enemy.",
+    "back_text": ""
+  },
+  {
+    "code": "52001a",
+    "name": "Silk",
+    "set_code": "silk",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 1.0,
+      "defense": 3.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "If there are more than 4 tucked cards here, discard all but 4 of those cards.\nSilk Sense — Response: After you defeat a minion or side scheme, or reso",
+    "back_text": ""
+  },
+  {
+    "code": "31001a",
+    "name": "SP//dr Suit",
+    "set_code": "spdr",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 14.0,
+      "recover": 0
+    },
+    "text": "Sync Ratio — Resource: Exhaust an [[Interface]] upgrade you control → generate that upgrade's resources.",
+    "back_text": ""
+  },
+  {
+    "code": "21001a",
+    "name": "Spectrum",
+    "set_code": "spectrum",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 1.0,
+      "defense": 1.0,
+      "health": 11.0,
+      "recover": 0
+    },
+    "text": "Energy Transformation - Forced Response: After you change to this form, choose a facedown energy form upgrade → flip that card faceup to change to tha",
+    "back_text": ""
+  },
+  {
+    "code": "01001a",
+    "name": "Spider-Man",
+    "set_code": "spider_man",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 1.0,
+      "defense": 3.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "Spider-Sense — Interrupt: When the villain initiates an attack against you, draw 1 card.",
+    "back_text": ""
+  },
+  {
+    "code": "27030a",
+    "name": "Spider-Man",
+    "set_code": "spider_man_morales",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 9.0,
+      "recover": 0
+    },
+    "text": "Venom Blast - Special: Deal 2 damage to an enemy. Stun that enemy.\nSpider Camouflage - Special: Give Spider-Man a tough status card. Confuse an enemy.",
+    "back_text": ""
+  },
+  {
+    "code": "04031a",
+    "name": "Spider-Woman",
+    "set_code": "spider_woman",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 1.0,
+      "defense": 1.0,
+      "health": 11.0,
+      "recover": 0
+    },
+    "text": "\"Superhuman Agility\" — Interrupt: When you play an aspect card, Spider-Woman gets +1 THW, +1 ATK, and +1 DEF until the end of the round. (limit once p",
+    "back_text": ""
+  },
+  {
+    "code": "30001a",
+    "name": "Spider-Ham",
+    "set_code": "spiderham",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 2.0,
+      "defense": 1.0,
+      "health": 12.0,
+      "recover": 0
+    },
+    "text": "Each toon counter on Spider-Ham can be spent as if it were a [wild] resource.\nSpider-Nonsense — Response: After Spider-Ham takes any amount of damage,",
+    "back_text": ""
+  },
+  {
+    "code": "17001a",
+    "name": "Star-Lord",
+    "set_code": "stld",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 2.0,
+      "defense": 1.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "Each ally you control gains the [[guardian]] trait.\n\"What could go wrong?\" — Interrupt: When you play a card from your hand, deal yourself 1 facedown ",
+    "back_text": ""
+  },
+  {
+    "code": "36001a",
+    "name": "Storm",
+    "set_code": "storm",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 1.0,
+      "defense": 1.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "Weather Control — Action: Swap your [[WEATHER]] support in play with a support of your choice from the [[WEATHER]] deck. Resolve the \"Special\" ability",
+    "back_text": ""
+  },
+  {
+    "code": "06001a",
+    "name": "Thor",
+    "set_code": "thor",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 1.0,
+      "defense": 2.0,
+      "health": 14.0,
+      "recover": 0
+    },
+    "text": "\"Have at thee!\" — Response: After you engage a minion, draw 2 cards. (Limit once per phase.)",
+    "back_text": ""
+  },
+  {
+    "code": "56001a",
+    "name": "Tigra",
+    "set_code": "tigra",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 1.0,
+      "defense": 3.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "Each minion with a copy of Hunted attached loses guard.\nOn the Hunt — Response: After the player phase begins, draw 1 card for each minion engaged wit",
+    "back_text": ""
+  },
+  {
+    "code": "25001a",
+    "name": "Valkyrie",
+    "set_code": "valk",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 1.0,
+      "defense": 1.0,
+      "health": 12.0,
+      "recover": 0
+    },
+    "text": "Death Perception — Hero Action: Play the set-aside Death-Glow upgrade as if it were in your hand.",
+    "back_text": ""
+  },
+  {
+    "code": "26001a",
+    "name": "Vision",
+    "set_code": "vision",
+    "form": null,
+    "stats": {
+      "attack": 0.0,
+      "thwart": 2.0,
+      "defense": 0.0,
+      "health": 11.0,
+      "recover": 0
+    },
+    "text": "Density Manipulation - Action: Change mass form by flipping your mass form upgrade over. (Limit once per round.)",
+    "back_text": ""
+  },
+  {
+    "code": "20001a",
+    "name": "Venom",
+    "set_code": "vnm",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 1.0,
+      "defense": 2.0,
+      "health": 12.0,
+      "recover": 0
+    },
+    "text": "You can control 1 additional upgrade that has the restricted keyword.\nSymbiotic Bond - Resource: Take 1 damage → generate a [wild] resource. (Limit on",
+    "back_text": ""
+  },
+  {
+    "code": "21031a",
+    "name": "Adam Warlock",
+    "set_code": "warlock",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 1.0,
+      "defense": 2.0,
+      "health": 11.0,
+      "recover": 0
+    },
+    "text": "Battle Mage - Action: Discard 1 card from your hand. Limit once per phase. If that card is:\n- Aggression - Deal 2 damage to an enemy.\n- Justice - Remo",
+    "back_text": ""
+  },
+  {
+    "code": "23001a",
+    "name": "War Machine",
+    "set_code": "warm",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 1.0,
+      "defense": 2.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "Locked and Loaded - Response: After you change to this form, place 5 ammo counters on War Machine.",
+    "back_text": ""
+  },
+  {
+    "code": "54001a",
+    "name": "Winter Soldier",
+    "set_code": "winter_soldier",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 11.0,
+      "recover": 0
+    },
+    "text": "Lethal Protector — Response: After you attack and defeat an enemy, remove 2 threat from a scheme.",
+    "back_text": ""
+  },
+  {
+    "code": "35001a",
+    "name": "Wolverine",
+    "set_code": "wolverine",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "Healing Factor - Response: After the player phase begins, heal 2 damage.",
+    "back_text": ""
+  },
+  {
+    "code": "58001a",
+    "name": "Wonder Man",
+    "set_code": "wonder_man",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 12.0,
+      "recover": 0
+    },
+    "text": "Power Recycling — Wonder Man gets +1 ATK for each card tucked under Ionic Physiology.\n[star] Forced Response: After Wonder Man makes a basic attack, d",
+    "back_text": ""
+  },
+  {
+    "code": "13001c",
+    "name": "Wasp",
+    "set_code": "wsp",
+    "form": null,
+    "stats": {
+      "attack": 2.0,
+      "thwart": 2.0,
+      "defense": 3.0,
+      "health": 11.0,
+      "recover": 0
+    },
+    "text": "[star] Threat you remove using your basic thwart power (THW) can be divided among schemes as you choose.\n[star] Damage you deal using your basic attac",
+    "back_text": ""
+  },
+  {
+    "code": "13001a",
+    "name": "Wasp",
+    "set_code": "wsp",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 1.0,
+      "defense": 2.0,
+      "health": 11.0,
+      "recover": 0
+    },
+    "text": "Small but Mighty — Response: After Wasp (or an event you play) defeats a minion or side scheme, deal 1 damage to the villain.",
+    "back_text": ""
+  },
+  {
+    "code": "43001a",
+    "name": "X-23",
+    "set_code": "x23",
+    "form": null,
+    "stats": {
+      "attack": 1.0,
+      "thwart": 2.0,
+      "defense": 2.0,
+      "health": 10.0,
+      "recover": 0
+    },
+    "text": "Living Weapon — Response: After X-23 takes any amount of damage, ready X-23. (Limit once per phase.)",
+    "back_text": ""
+  }
+]
