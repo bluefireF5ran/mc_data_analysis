@@ -77,7 +77,7 @@ def build_encounter_deck(cards: pd.DataFrame,
     deck = cards[
         (cards.faction_code == "encounter") &
         (cards.set_code.isin(sets)) &
-        (~cards.type_code.isin(["villain", "main_scheme"])) &
+        (~cards.type_code.isin(["villain", "main_scheme", "ally"])) &
         (~cards.code.str.endswith("b")) &                              # quita cara B
         (~(
             (cards.type_code == "environment") &                      # quita env inicial

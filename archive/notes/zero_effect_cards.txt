@@ -1,0 +1,232 @@
+Total cards with effect_value_raw = 0: 230
+
+  1. Cosmo                                    | Code: 21180b   | Type: ally     | Tier: S
+  2. Ant-Man                                  | Code: 12011    | Type: ally     | Tier: S
+  3. Fandral                                  | Code: 21191    | Type: ally     | Tier: S
+  4. Hogun                                    | Code: 21192    | Type: ally     | Tier: S
+  5. Wasp                                     | Code: 13012    | Type: ally     | Tier: S
+  6. Stinger                                  | Code: 12014    | Type: ally     | Tier: B
+  7. Indra                                    | Code: 49036    | Type: ally     | Tier: B
+  8. Star-Lord                                | Code: 20016    | Type: ally     | Tier: C
+  9. Scarlet Witch                            | Code: 58014    | Type: ally     | Tier: C
+ 10. Wonder Man                               | Code: 03014    | Type: ally     | Tier: C
+ 11. Maria Hill                               | Code: 01067    | Type: ally     | Tier: C
+ 12. Firebird                                 | Code: 58012    | Type: ally     | Tier: C
+ 13. Hawkeye                                  | Code: 04011    | Type: ally     | Tier: C
+ 14. Clea                                     | Code: 09013    | Type: ally     | Tier: C
+ 15. Vivian                                   | Code: 29024    | Type: ally     | Tier: C
+ 16. Pinpoint                                 | Code: 29035    | Type: ally     | Tier: C
+ 17. Cyclops                                  | Code: 49015    | Type: ally     | Tier: C
+ 18. Headpool                                 | Code: 44014    | Type: ally     | Tier: C
+ 19. Blue Marvel                              | Code: 21005    | Type: ally     | Tier: D
+ 20. Shadowcat                                | Code: 32002    | Type: ally     | Tier: D
+ 21. Gentle                                   | Code: 36016    | Type: ally     | Tier: D
+ 22. Wasp                                     | Code: 29034    | Type: ally     | Tier: D
+ 23. Manifold                                 | Code: 51014    | Type: ally     | Tier: D
+ 24. Spider-Byte                              | Code: 52014    | Type: ally     | Tier: D
+ 25. Kidpool                                  | Code: 44015    | Type: ally     | Tier: D
+ 26. Drax                                     | Code: 18019    | Type: ally     | Tier: D
+ 27. Brawn                                    | Code: 29004    | Type: ally     | Tier: D
+ 28. Maria Hill                               | Code: 50036    | Type: ally     | Tier: D
+ 29. Shadowcat                                | Code: 46019    | Type: ally     | Tier: D
+ 30. White Queen                              | Code: 49021    | Type: ally     | Tier: D
+ 31. Marvel Girl                              | Code: 34015    | Type: ally     | Tier: D
+ 32. Two-Gun Kid                              | Code: 56010    | Type: ally     | Tier: D
+ 33. Angel                                    | Code: 33019    | Type: ally     | Tier: D
+ 34. Domino                                   | Code: 41031    | Type: ally     | Tier: D
+ 35. Black Knight                             | Code: 04012    | Type: ally     | Tier: D
+ 36. Spider-Man                               | Code: 13019    | Type: ally     | Tier: D
+ 37. Moondragon                               | Code: 19013    | Type: ally     | Tier: E
+ 38. Iron Man                                 | Code: 09039    | Type: ally     | Tier: E
+ 39. Deathlok                                 | Code: 40025    | Type: ally     | Tier: E
+ 40. Spider-Man 2099                          | Code: 52032    | Type: ally     | Tier: E
+ 41. Bombshell                                | Code: 29033    | Type: ally     | Tier: E
+ 42. Sentry                                   | Code: 10012    | Type: ally     | Tier: E
+ 43. Goldballs                                | Code: 45041    | Type: ally     | Tier: E
+ 44. White Wolf                               | Code: 51037    | Type: ally     | Tier: E
+ 45. Dust                                     | Code: 33012    | Type: ally     | Tier: E
+ 46. White Fox                                | Code: 40057    | Type: ally     | Tier: E
+ 47. Jocasta                                  | Code: 26013    | Type: ally     | Tier: E
+ 48. Winter Soldier                           | Code: 08002    | Type: ally     | Tier: E
+ 49. Yondu                                    | Code: 17013    | Type: ally     | Tier: E
+ 50. White Widow                              | Code: 54032    | Type: ally     | Tier: E
+ 51. Patriot                                  | Code: 29016    | Type: ally     | Tier: E
+ 52. Martinex                                 | Code: 21065    | Type: ally     | Tier: E
+ 53. Storm                                    | Code: 34021    | Type: ally     | Tier: E
+ 54. Absorbing Man                            | Code: 55063    | Type: ally     | Tier: E
+ 55. Namora                                   | Code: 59019    | Type: ally     | Tier: E
+ 56. Titania                                  | Code: 55064    | Type: ally     | Tier: E
+ 57. Spider-UK                                | Code: 27012    | Type: ally     | Tier: E
+ 58. U.S. Agent                               | Code: 04014    | Type: ally     | Tier: E
+ 59. Venom                                    | Code: 22013    | Type: ally     | Tier: E
+ 60. Render Medical Aid                       | Code: 42017    | Type: player_side_scheme | Tier: E
+ 61. Going Undercover                         | Code: 51016    | Type: player_side_scheme | Tier: E
+ 62. Show of Empathy                          | Code: 51017    | Type: player_side_scheme | Tier: E
+ 63. Tried and True                           | Code: 16176    | Type: event    | Tier: E
+ 64. New Recruits                             | Code: 49020    | Type: player_side_scheme | Tier: E
+ 65. Assemble the Team                        | Code: 40190a   | Type: player_side_scheme | Tier: E
+ 66. Establish Safehouse                      | Code: 40191a   | Type: player_side_scheme | Tier: E
+ 67. Gear Up                                  | Code: 40192a   | Type: player_side_scheme | Tier: E
+ 68. Mission Prep                             | Code: 40193a   | Type: player_side_scheme | Tier: E
+ 69. Practice Maneuvers                       | Code: 40194a   | Type: player_side_scheme | Tier: E
+ 70. Phased Out                               | Code: 57076    | Type: event    | Tier: E
+ 71. The Best Defense…                      | Code: 25020    | Type: event    | Tier: E
+ 72. Stronger Together                        | Code: 58019    | Type: event    | Tier: E
+ 73. Animal Instinct                          | Code: 43004    | Type: event    | Tier: E
+ 74. Lockjaw                                  | Code: 05018    | Type: ally     | Tier: F
+ 75. Karma                                    | Code: 38011    | Type: ally     | Tier: F
+ 76. Lady Spider                              | Code: 30012    | Type: ally     | Tier: F
+ 77. Black Panther                            | Code: 23012    | Type: ally     | Tier: F
+ 78. Evaluate Threat                          | Code: 59028    | Type: player_side_scheme | Tier: F
+ 79. Call for Backup                          | Code: 40018    | Type: player_side_scheme | Tier: F
+ 80. Lock and Load                            | Code: 40019    | Type: player_side_scheme | Tier: F
+ 81. Build Support                            | Code: 40027    | Type: player_side_scheme | Tier: F
+ 82. Superpower Training                      | Code: 40059    | Type: player_side_scheme | Tier: F
+ 83. Lay the Trap                             | Code: 41016    | Type: player_side_scheme | Tier: F
+ 84. Specialized Training                     | Code: 43021    | Type: player_side_scheme | Tier: F
+ 85. Scarlet Spider                           | Code: 52013    | Type: ally     | Tier: F
+ 86. Hercules                                 | Code: 06011    | Type: ally     | Tier: F
+ 87. Rockslide                                | Code: 33013    | Type: ally     | Tier: F
+ 88. The Futurist                             | Code: 56129    | Type: event    | Tier: F
+ 89. Target Lock                              | Code: 56130    | Type: event    | Tier: F
+ 90. Mark V Armor                             | Code: 01036    | Type: upgrade  | Tier: F
+ 91. Alien Physiology                         | Code: 56036    | Type: upgrade  | Tier: F
+ 92. Frozen Solid                             | Code: 46007    | Type: upgrade  | Tier: F
+ 93. Magneto's Helmet                         | Code: 49003    | Type: upgrade  | Tier: F
+ 94. Mind Control                             | Code: 34009    | Type: upgrade  | Tier: F
+ 95. Eyepatch Camera                          | Code: 50043    | Type: upgrade  | Tier: F
+ 96. Secret Agent                             | Code: 50046    | Type: upgrade  | Tier: F
+ 97. Sting Operation                          | Code: 51021    | Type: upgrade  | Tier: F
+ 98. Super-Soldier Serum                      | Code: 03010    | Type: upgrade  | Tier: F
+ 99. Enhanced Awareness                       | Code: 03034    | Type: upgrade  | Tier: F
+100. Cat's Head Amulet                        | Code: 56004    | Type: upgrade  | Tier: F
+101. Ruby Quartz Visor                        | Code: 33003    | Type: upgrade  | Tier: F
+102. Armed to the Teeth                       | Code: 44009    | Type: upgrade  | Tier: F
+103. Too Stubborn to Die                      | Code: 19011    | Type: upgrade  | Tier: F
+104. The Eye of Agamotto                      | Code: 09011    | Type: upgrade  | Tier: F
+105. Follow Through                           | Code: 16045    | Type: upgrade  | Tier: F
+106. Martial Prowess                          | Code: 10018    | Type: upgrade  | Tier: F
+107. Power Belt                               | Code: 46004    | Type: upgrade  | Tier: F
+108. Photon Blasters                          | Code: 29012    | Type: upgrade  | Tier: F
+109. Propulsion Jets                          | Code: 29013    | Type: upgrade  | Tier: F
+110. Ingenuity                                | Code: 29027    | Type: upgrade  | Tier: F
+111. Wrapped in Metal                         | Code: 49007    | Type: upgrade  | Tier: F
+112. Shrink                                   | Code: 05011    | Type: upgrade  | Tier: F
+113. Enhanced Reflexes                        | Code: 05024    | Type: upgrade  | Tier: F
+114. Energy Duplication                       | Code: 21006    | Type: upgrade  | Tier: F
+115. Karmic Staff                             | Code: 21034    | Type: upgrade  | Tier: F
+116. Mission Leader                           | Code: 40023    | Type: upgrade  | Tier: F
+117. Telekinetic Shield                       | Code: 34007    | Type: upgrade  | Tier: F
+118. Mental Paralysis                         | Code: 34008    | Type: upgrade  | Tier: F
+119. Nerves of Steel                          | Code: 14017    | Type: upgrade  | Tier: F
+120. Sense of Justice                         | Code: 14030    | Type: upgrade  | Tier: F
+121. Scarlet Witch's Crest                    | Code: 15009    | Type: upgrade  | Tier: F
+122. God of Thunder                           | Code: 06008    | Type: upgrade  | Tier: F
+123. Thor's Helmet                            | Code: 06010    | Type: upgrade  | Tier: F
+124. Under Surveillance                       | Code: 06031    | Type: upgrade  | Tier: F
+125. Enhanced Physique                        | Code: 06034    | Type: upgrade  | Tier: F
+126. Finesse                                  | Code: 04033    | Type: upgrade  | Tier: F
+127. Aragorn                                  | Code: 25007    | Type: upgrade  | Tier: F
+128. Solar Gem                                | Code: 26005    | Type: upgrade  | Tier: F
+129. Winter Armor                             | Code: 54009    | Type: upgrade  | Tier: F
+130. Jet Belt                                 | Code: 58008    | Type: upgrade  | Tier: F
+131. "What Are You?"                          | Code: 58011    | Type: upgrade  | Tier: F
+132. Spider-Man Noir                          | Code: 31015    | Type: ally     | Tier: F
+133. Reinforced Suit                          | Code: 12018    | Type: upgrade  | Tier: F
+134. Intelligence                             | Code: 50051    | Type: upgrade  | Tier: F
+135. Black Widow's Gauntlet                   | Code: 08007    | Type: upgrade  | Tier: F
+136. Target Acquired                          | Code: 08024    | Type: upgrade  | Tier: F
+137. Counterattack                            | Code: 08030    | Type: upgrade  | Tier: F
+138. Invisibility Gear                        | Code: 51019    | Type: upgrade  | Tier: F
+139. Captain America's Helmet                 | Code: 03008    | Type: upgrade  | Tier: F
+140. Web-Shooter                              | Code: 01008    | Type: upgrade  | Tier: F
+141. Field Commander                          | Code: 33004    | Type: upgrade  | Tier: F
+142. Exploit Weakness                         | Code: 33005    | Type: upgrade  | Tier: F
+143. It Ain't Over...                         | Code: 44011    | Type: upgrade  | Tier: F
+144. War                                      | Code: 44058    | Type: upgrade  | Tier: F
+145. Aerial Recon                             | Code: 53009    | Type: upgrade  | Tier: F
+146. Draw Their Fire                          | Code: 53011    | Type: upgrade  | Tier: F
+147. Keen Instincts                           | Code: 18009    | Type: upgrade  | Tier: F
+148. Battery Pack                             | Code: 16034    | Type: upgrade  | Tier: F
+149. Resourceful                              | Code: 10032    | Type: upgrade  | Tier: F
+150. Biokinetic Polymer Suit                  | Code: 05009    | Type: upgrade  | Tier: F
+151. Endurance                                | Code: 05023    | Type: upgrade  | Tier: F
+152. Down Time                                | Code: 05033    | Type: upgrade  | Tier: F
+153. Protective Training                      | Code: 32013    | Type: upgrade  | Tier: F
+154. Prehensile Tail                          | Code: 48005    | Type: upgrade  | Tier: F
+155. Forced Amnesia                           | Code: 40010    | Type: upgrade  | Tier: F
+156. Supernova Helmet                         | Code: 28009    | Type: upgrade  | Tier: F
+157. X-Gene                                   | Code: 38019    | Type: upgrade  | Tier: F
+158. Power Within                             | Code: 27037    | Type: upgrade  | Tier: F
+159. Defense Mechanism                        | Code: 27038    | Type: upgrade  | Tier: F
+160. Web-Shooter                              | Code: 27039    | Type: upgrade  | Tier: F
+161. Unshakable                               | Code: 31024    | Type: upgrade  | Tier: F
+162. Make Me Angry                            | Code: 57034    | Type: upgrade  | Tier: F
+163. Expert Marksman                          | Code: 04010    | Type: upgrade  | Tier: F
+164. Mr. Hollywood                            | Code: 58009    | Type: upgrade  | Tier: F
+165. Grim Resolve                             | Code: 43010    | Type: upgrade  | Tier: F
+166. The Direct Approach                      | Code: 43020    | Type: upgrade  | Tier: F
+167. Avengers Mansion                         | Code: 01091    | Type: support  | Tier: F
+168. Ice Wall                                 | Code: 46008    | Type: support  | Tier: F
+169. The Pericles                             | Code: 50020    | Type: support  | Tier: F
+170. Jemma Simmons                            | Code: 50055    | Type: support  | Tier: F
+171. Quincarrier                              | Code: 08023    | Type: support  | Tier: F
+172. Pepper Potts                             | Code: 01033    | Type: support  | Tier: F
+173. Recruitment Drive                        | Code: 59023    | Type: support  | Tier: F
+174. The X-Jet                                | Code: 32020    | Type: support  | Tier: F
+175. Web of Life and Destiny                  | Code: 27023    | Type: support  | Tier: F
+176. Uncanny X-Men                            | Code: 36018    | Type: support  | Tier: F
+177. The Raft                                 | Code: 51018    | Type: support  | Tier: F
+178. Stark Tower                              | Code: 01034    | Type: support  | Tier: F
+179. Falcon's Flock                           | Code: 53006    | Type: support  | Tier: F
+180. Banner's Laboratory                      | Code: 10008    | Type: support  | Tier: F
+181. Nebula's Ship                            | Code: 22003    | Type: support  | Tier: F
+182. X-Bunker                                 | Code: 41023    | Type: support  | Tier: F
+183. Moira MacTaggert                         | Code: 38018    | Type: support  | Tier: F
+184. Knowhere                                 | Code: 17022    | Type: support  | Tier: F
+185. Team Training                            | Code: 04016    | Type: support  | Tier: F
+186. Jarvis                                   | Code: 58024    | Type: support  | Tier: F
+187. Limbo                                    | Code: 45032    | Type: support  | Tier: F
+188. Support Staff                            | Code: 50008    | Type: support  | Tier: F
+189. Queen Ramonda                            | Code: 51008    | Type: support  | Tier: F
+190. Target Spotter                           | Code: 51038    | Type: support  | Tier: F
+191. The Triskelion                           | Code: 01073    | Type: support  | Tier: F
+192. Resource Reserve                         | Code: 53021    | Type: support  | Tier: F
+193. Children of the Atom                     | Code: 49037    | Type: support  | Tier: F
+194. Soul World                               | Code: 21033    | Type: support  | Tier: F
+195. Kurt's Chapel                            | Code: 48003    | Type: support  | Tier: F
+196. Defensive Training                       | Code: 22034    | Type: support  | Tier: F
+197. IPAC                                     | Code: 41022    | Type: support  | Tier: F
+198. Med Lab                                  | Code: 38028    | Type: support  | Tier: F
+199. George Stacy                             | Code: 27007    | Type: support  | Tier: F
+200. Leadership Training                      | Code: 25034    | Type: support  | Tier: F
+201. Assault Training                         | Code: 26033    | Type: support  | Tier: F
+202. Vigilante Training                       | Code: 23033    | Type: support  | Tier: F
+203. X-Force Recruit                          | Code: 42032    | Type: upgrade  | Tier: F
+204. Bloodgem                                 | Code: 45050    | Type: upgrade  | Tier: F
+205. Stealth                                  | Code: 50035b   | Type: upgrade  | Tier: F
+206. Redemption                               | Code: 51036    | Type: upgrade  | Tier: F
+207. Honorary Avenger                         | Code: 03025    | Type: upgrade  | Tier: F
+208. No, You Move!                            | Code: 56207    | Type: upgrade  | Tier: F
+209. Priority Target                          | Code: 33007    | Type: upgrade  | Tier: F
+210. Marked                                   | Code: 33032    | Type: upgrade  | Tier: F
+211. Befuddle                                 | Code: 33033    | Type: upgrade  | Tier: F
+212. Honorary X-Men                           | Code: 33035    | Type: upgrade  | Tier: F
+213. Distraction                              | Code: 44054    | Type: upgrade  | Tier: F
+214. Frostbite                                | Code: 46002    | Type: upgrade  | Tier: F
+215. Solid                                    | Code: 32031a   | Type: upgrade  | Tier: F
+216. Phased                                   | Code: 32031b   | Type: upgrade  | Tier: F
+217. Honorary Guardian                        | Code: 22035    | Type: upgrade  | Tier: F
+218. Phoenix Force                            | Code: 34002a   | Type: upgrade  | Tier: F
+219. SP//dr                                   | Code: 31002b   | Type: upgrade  | Tier: F
+220. Overwatch                                | Code: 30019    | Type: upgrade  | Tier: F
+221. Basic Recovery Upgrade                   | Code: 04162a   | Type: upgrade  | Tier: F
+222. Side Holster                             | Code: 20021    | Type: upgrade  | Tier: F
+223. S.H.I.E.L.D. Deputy                      | Code: 54033    | Type: upgrade  | Tier: F
+224. Wolverine's Claws                        | Code: 35002    | Type: upgrade  | Tier: F
+225. Coordinated Effort                       | Code: 58032    | Type: upgrade  | Tier: F
+226. Front Organization                       | Code: 50028    | Type: support  | Tier: F
+227. Olympus                                  | Code: 59012    | Type: support  | Tier: F
+228. SP//dr Suit                              | Code: 31001b   | Type: support  | Tier: F
+229. Cameo                                    | Code: 58031    | Type: support  | Tier: F
+230. Avengers Compound                        | Code: 58034    | Type: support  | Tier: F

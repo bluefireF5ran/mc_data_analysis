@@ -1,0 +1,235 @@
+
+=== SPECIFIC CARDS BY CODE ===
+
+Card Code: 49022
+Name: Face the Past
+Type: event
+Cost: 0.0
+Text: Max 1 per deck.
+<b>Hero Action</b>: Search the encounter deck, discard pile, and set-aside area for your nemesis minion and reveal it -> ready your hero and draw 3 cards. You cannot attack the villain this phase. Remove this card from the game.
+--------------------------------------------------------------------------------
+Card Code: 48016
+Name: "Come Get Me, Bub!"
+Type: event
+Cost: 0.0
+Text: <b>Hero Action</b>: Discard cards from the encounter deck until you discard a minion. Put that minion into play engaged with you -> heal 3 damage from your identity and give your identity a tough status card.
+--------------------------------------------------------------------------------
+
+=== ALL CARDS WITH NEMESIS TEXT ===
+Found 49 cards with nemesis
+
+Card Code: 12027
+Name: Yellowjacket
+Text: While you are in [[Giant]] hero form, Yellowjacket gains the [[Giant]] trait and retaliate 1.
+While you are in [[Tiny]] hero form, Yellowjacket gains the [[Tiny]] trait and gets +1 ATK.
+(Ant-Man's nemesis minion.)...
+--------------------------------------------------------------------------------
+
+Card Code: 12029
+Name: Yellowjacket's Plan
+Text: <b>When Revealed:</b> Discard cards from the encounter deck until a card from the Ant-Man Nemesis set is discarded this way. Reveal that card....
+--------------------------------------------------------------------------------
+
+Card Code: 45026
+Name: Trevor Fitzroy
+Text: Quickstrike.
+<b>Forced Response</b>: After Trevor Fitzroy attacks and defeats an ally, if Portal Through Time is in play, place 2 threat on it. Otherwise, find it and reveal it.
+<i>(Bishop's nemesis minion.)</i>...
+--------------------------------------------------------------------------------
+
+Card Code: 45054
+Name: Belasco
+Text: Villainous.
+[star] <b>Forced Response</b>: After Belasco activates against you, discard the top 3 cards of your deck. If Ruler of Limbo is in play, attach those cards to it facedown.
+<i>(Magik's nemesis minion.)</i>...
+--------------------------------------------------------------------------------
+
+Card Code: 45075a
+Name: Pursued by the Past
+Text: Permanent. Setup.
+<b>Forced Response</b>: After you place a pursuit counter here, if the number of counters here is at least 3 more than the number of players, remove each counter here -> if your nemesis minion is in play, it activates against you. Otherwise, flip this card over....
+--------------------------------------------------------------------------------
+
+Card Code: 45075b
+Name: Pursued by the Past
+Text: Permanent.
+<b>Forced Response</b>: After you flip to this side, find your nemesis minion and reveal it. Search the set-aside area for your nemesis side scheme and reveal it. Shuffle your remaining set-aside nemesis set into the encounter deck. Flip this card over....
+--------------------------------------------------------------------------------
+
+Card Code: 45078
+Name: Evil Alliance
+Text: <b>When Revealed</b>: Each nemesis minion in play activates against you. If no minions activated this way, place 3 pursuit counters on Pursued by the Past.
+[star] <b>Boost</b>: After this activation resolves, place 1 pursuit counter on Pursued by the Past....
+--------------------------------------------------------------------------------
+
+Card Code: 50060
+Name: Orion
+Text: Toughness.
+Orion can have any number of tough status cards.
+<b>Forced Response</b>: After Orion takes any amount of damage, give him a tough status card.
+<i>(Nick Fury's nemesis minion.)</i>...
+--------------------------------------------------------------------------------
+
+Card Code: 08026
+Name: Taskmaster
+Text: [star] Taskmaster gets +1 SCH and +1 ATK for each upgrade you control.
+<i>(Black Widow's nemesis minion.)</i>
+<hr />[star] <b>Boost</b>: For this activation, the villain gets +1 SCH and +1 ATK for each upgrade you control....
+--------------------------------------------------------------------------------
+
+Card Code: 51032
+Name: Klaw
+Text: [star] <b>Forced Interrupt</b>: When Klaw attacks, give him 1 boost card for this activation.
+<i>(Black Panther's nemesis minion.)</i>...
+--------------------------------------------------------------------------------
+
+Card Code: 03028
+Name: Baron Zemo
+Text: Quickstrike.
+While Baron Zemo is engaged with you, you cannot thwart.
+<i>(Captain America's nemesis minion.)</i>...
+--------------------------------------------------------------------------------
+
+Card Code: 01190
+Name: Shadow of the Past
+Text: <b>When Revealed</b>: Reveal your set-aside nemesis minion and put it into play engaged with you. Reveal your set-aside nemesis side scheme and put it into play. Shuffle the rest of your set-aside nemesis encounter set into the encounter deck. If your nemesis minion does not enter the game this way,...
+--------------------------------------------------------------------------------
+
+Card Code: 56024
+Name: The Hood
+Text: Steady. Villainous.
+[star] <b>Forced Response</b>: After The Hood attacks, place 1 threat on the Criminal Underworld side scheme.
+<i>(Tigra's nemesis minion.)</i>...
+--------------------------------------------------------------------------------
+
+Card Code: 44033
+Name: Butler
+Text: [star] <b>Forced Interrupt</b>: When Butler schemes, place that threat on Involuntary Procedures, if able.
+<i>(Deadpool's nemesis minion.)</i>
+<hr />
+[star] <b>Boost</b>: You are confused....
+--------------------------------------------------------------------------------
+
+Card Code: 19027
+Name: Yotat the Destroyer
+Text: Guard. Retaliate 1.
+<i>(Drax's nemesis minion)</i>...
+--------------------------------------------------------------------------------
+
+Card Code: 53030
+Name: Viper
+Text: Quickstrike.
+[star] <b>Forced Response</b>: After Viper activates, discard the top 5 cards of the encounter deck.
+<i>(Falcon's nemesis minion.)</i>...
+--------------------------------------------------------------------------------
+
+Card Code: 37026
+Name: Belladonna
+Text: Quickstrike. Toughness.
+[star] <b>Forced Response</b>: After Belladonna attacks and defeats a character, place 2 threat on the main scheme.
+<i>(Gambit's nemesis minion.)</i>...
+--------------------------------------------------------------------------------
+
+Card Code: 18026
+Name: Nebula
+Text: Retaliate 2.
+<b>Forced Interrupt</b>: When this minion would enter play, discard the Nebula ally from play.
+<i>(Gamora's nemesis minion.)</i>...
+--------------------------------------------------------------------------------
+
+Card Code: 16027
+Name: Furnax
+Text: [star] <b>Forced Response</b>: After Furnax activates, deal 2 indirect damage to each player.
+<i>(Groot's nemesis minion.)</i>...
+--------------------------------------------------------------------------------
+
+Card Code: 16055
+Name: Blackjack O'Hare
+Text: Quickstrike.
+Villainous. (When this minion activates, give it a boost card.)
+<i>(Rocket Raccoon's nemesis minion.)</i>...
+--------------------------------------------------------------------------------
+
+=== CARDS THAT SPAWN MINIONS ===
+
+
+=== CARDS WITH "PUT INTO PLAY ENGAGED WITH YOU" ===
+Found: 0 cards
+
+=== CARDS WITH "SEARCH FOR YOUR NEMESIS" ===
+Found: 0 cards
+
+=== CARDS WITH "REVEAL YOUR NEMESIS" ===
+Found: 0 cards
+
+=== CARDS WITH "FIND YOUR NEMESIS" ===
+Found: 1 cards
+
+Card Code: 45075b
+Name: Pursued by the Past
+Type: environment
+Text: Permanent.
+<b>Forced Response</b>: After you flip to this side, find your nemesis minion and reveal it. Search the set-aside area for your nemesis side scheme and reveal it. Shuffle your remaining set-aside nemesis set into the encounter deck. Flip this card over.
+--------------------------------------------------------------------------------
+
+=== CARDS WITH "SEARCH FOR YOUR NEMESIS MINION" ===
+Found: 0 cards
+
+=== MINION SPAWNER SUMMARY ===
+put into play engaged with you: 0 cards
+search for your nemesis: 0 cards
+reveal your nemesis: 0 cards
+find your nemesis: 1 cards
+search for your nemesis minion: 0 cards
+
+
+=== MINION SPAWN COSTS FROM mechanic_values.json ===
+
+=== MINION SPAWN COSTS FROM mechanic_values.json ===
+
+From data/processed/mechanic_values.json:
+
+MINION_SPAWN_COSTS = {
+    "encounter_minion": {
+        "avg_hp": 4.53,
+        "clearance_cost_er": 6.038,
+        "threat_per_attack_er": 2.97,
+        "expected_attacks": 1,
+        "total_cost_er": 9.008,
+        "derivation": "Cost of an encounter minion spawned into play:\n  Clearance: avg_hp * damage_er = 4.53 * 1.333 = 6.038 ER\n  Threat from 1 attack (spawns on your turn, attacks next villain phase): ATK*block_er + SCH*threat_er = 1.76*1.0 + 1.21*1.0 = 2.970 ER\n  Total = clearance + 1 attack = 9.008 ER",
+        "confidence": "medium",
+        "assumptions": [
+            "Spawns on player's turn -> minion attacks once before being killed",
+            "Player can partially deal with minion using remaining hand resources"
+        ]
+    },
+    "nemesis_minion": {
+        "avg_hp": 4.43,
+        "clearance_cost_er": 5.905,
+        "threat_per_attack_er": 3.17,
+        "expected_attacks": 1,
+        "total_cost_er": 9.075,
+        "derivation": "Cost of a nemesis minion spawned into play:\n  Clearance: avg_hp * damage_er = 4.43 * 1.333 = 5.905 ER\n  Threat from 1 attack: ATK*block_er + SCH*threat_er = 1.87*1.0 + 1.30*1.0 = 3.170 ER\n  Total = clearance + 1 attack = 9.075 ER",
+        "confidence": "medium",
+        "assumptions": [
+            "Spawns on player's turn -> minion attacks once before being killed"
+        ]
+    }
+}
+
+From analytics/core/mechanic_values.py:
+MINION_STATS = {
+    "encounter": {
+        "count": 484,
+        "avg_hp": 4.53,
+        "avg_atk": 1.76,
+        "avg_sch": 1.21,
+    },
+    "nemesis": {
+        "count": 101,
+        "avg_hp": 4.43,
+        "avg_atk": 1.87,
+        "avg_sch": 1.30,
+    }
+}
+
