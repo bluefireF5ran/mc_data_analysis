@@ -1,0 +1,105 @@
+[
+  {
+    "action_id": "change_form",
+    "display_name": "Change Form",
+    "action_type": "change_form",
+    "cost": {
+      "exhaust_identity": null,
+      "resource_cost": null,
+      "other": null
+    },
+    "form_restriction": "any",
+    "frequency": "once_per_turn",
+    "valid_targets": "none",
+    "restrictions": [
+      "This option may only be performed once each turn",
+      "Once each round, during their turn, each player is permitted to change form"
+    ],
+    "source_term": "Change form from hero to alter-ego, or from alter-ego to hero."
+  },
+  {
+    "action_id": "play_card",
+    "display_name": "Play Card",
+    "action_type": "play_card",
+    "cost": {
+      "exhaust_identity": null,
+      "resource_cost": null,
+      "other": "so long as they are able to pay the required costs"
+    },
+    "form_restriction": "any",
+    "frequency": "unlimited",
+    "valid_targets": "An ally, upgrade, support, or player side scheme card from hand",
+    "restrictions": [
+      "In order to use an ability or play a card, all of its play restrictions must be observed"
+    ],
+    "source_term": "Play an ally, upgrade, support, or player side scheme card from hand."
+  },
+  {
+    "action_id": "use_basic_power",
+    "display_name": "Use Basic Power",
+    "action_type": "basic_power",
+    "cost": {
+      "exhaust_identity": null,
+      "resource_cost": null,
+      "other": "so long as they are able to pay the required costs"
+    },
+    "form_restriction": "any",
+    "frequency": "unlimited",
+    "valid_targets": "none",
+    "restrictions": [
+      "Use their alter-ego’s basic recovery (if in alter-ego form) or their hero’s basic attack or thwart power (if in hero form)"
+    ],
+    "source_term": "Use their alter-ego’s basic recovery (if in alter-ego form) or their hero’s basic attack or thwart power (if in hero form)."
+  },
+  {
+    "action_id": "use_ally",
+    "display_name": "Use Ally",
+    "action_type": "basic_power",
+    "cost": {
+      "exhaust_identity": null,
+      "resource_cost": null,
+      "other": "so long as they are able to pay the required costs"
+    },
+    "form_restriction": "any",
+    "frequency": "unlimited",
+    "valid_targets": "an enemy or a scheme",
+    "restrictions": [],
+    "source_term": "Use an ally card they control in play to attack an enemy or thwart a scheme."
+  },
+  {
+    "action_id": "trigger_action_ability",
+    "display_name": "Trigger Action Ability",
+    "action_type": "triggered_ability",
+    "cost": {
+      "exhaust_identity": null,
+      "resource_cost": null,
+      "other": "so long as they are able to pay the required costs"
+    },
+    "form_restriction": "any",
+    "frequency": "unlimited",
+    "valid_targets": "a card in play they control, an encounter card in play, a card with permission, or an event card in hand",
+    "restrictions": [
+      "Players can only trigger action abilities on cards they control or on encounter cards",
+      "If the action ability is preceded by “Hero” or “Alter-Ego”, the player must be in the specified form in order to trigger the ability",
+      "Each “ Forced Action ” ability must be resolved before the player phase can end"
+    ],
+    "source_term": "Trigger an “Action” ability on: a. A card in play they control. b. An encounter card in play. c. Any card in play with text that allows that player to trigger its action ability. d. An event card in their hand (by playing that event)."
+  },
+  {
+    "action_id": "ask_player",
+    "display_name": "Ask Player",
+    "action_type": "ask_player",
+    "cost": {
+      "exhaust_identity": null,
+      "resource_cost": null,
+      "other": "so long as they are able to pay the required costs"
+    },
+    "form_restriction": "any",
+    "frequency": "unlimited",
+    "valid_targets": "another player",
+    "restrictions": [
+      "Ask another player to trigger any “Action” ability that player could trigger on their own turn"
+    ],
+    "source_term": "Ask another player to trigger any “Action” ability that player could trigger on their own turn."
+  }
+]

@@ -1,0 +1,378 @@
+[
+  {
+    "type_id": "ally",
+    "display_name": "Ally",
+    "category": "player_card",
+    "card_back": "blue",
+    "play_zone": "player's play area",
+    "enters_play_via": [
+      "play",
+      "put_into_play"
+    ],
+    "cost_paid": false,
+    "resolves_from_out_of_play": false,
+    "on_enter_play": "faceup ally cards, support cards, and upgrade cards that have entered play (played, put into play, etc.) are in play.",
+    "on_leave_play": "When a card leaves play: Discard each card attached to or tucked under that card. Discard each boost card given to that card. Return each token and status card on that card to the supply.",
+    "defeated_goes_to": "discard",
+    "can_be_discarded_from_play": true,
+    "special_rules": [
+      "faceup ally cards, support cards, and upgrade cards that have entered play (played, put into play, etc.) are in play"
+    ],
+    "source_terms": [
+      "ALLY",
+      "PLAYER CARD"
+    ]
+  },
+  {
+    "type_id": "event",
+    "display_name": "Event",
+    "category": "player_card",
+    "card_back": "blue",
+    "play_zone": "n/a",
+    "enters_play_via": [],
+    "cost_paid": false,
+    "resolves_from_out_of_play": true,
+    "on_enter_play": "Event cards are NOT in play when resolving; they enter the discard pile after resolution.",
+    "on_leave_play": "enter the discard pile after resolution.",
+    "defeated_goes_to": "n/a",
+    "can_be_discarded_from_play": true,
+    "special_rules": [
+      "Event cards are NOT in play when resolving; they enter the discard pile after resolution",
+      "implicitly resolve from an out-of-play area"
+    ],
+    "source_terms": [
+      "EVENT",
+      "PLAYER CARD"
+    ]
+  },
+  {
+    "type_id": "identity",
+    "display_name": "Identity",
+    "category": "player_card",
+    "card_back": "double_sided",
+    "play_zone": "player's play area",
+    "enters_play_via": [
+      "play"
+    ],
+    "cost_paid": false,
+    "resolves_from_out_of_play": false,
+    "on_enter_play": "The faceup side of an identity card is considered to be in play.",
+    "on_leave_play": "When a card leaves play: Discard each card attached to or tucked under that card. Discard each boost card given to that card. Return each token and status card on that card to the supply.",
+    "defeated_goes_to": "n/a",
+    "can_be_discarded_from_play": false,
+    "special_rules": [
+      "double-sided card",
+      "faceup side of an identity card is considered to be in play",
+      "faceup side of an identity card is considered to be out of play",
+      "cannot be discarded from play",
+      "represents which character a player is playing",
+      "Each player begins the game in alter-ego form"
+    ],
+    "source_terms": [
+      "IDENTITY",
+      "PLAYER CARD"
+    ]
+  },
+  {
+    "type_id": "player_side_scheme",
+    "display_name": "Player Side Scheme",
+    "category": "player_card",
+    "card_back": "blue",
+    "play_zone": "next to the main scheme in the villain’s play area",
+    "enters_play_via": [
+      "play",
+      "put_into_play",
+      "setup"
+    ],
+    "cost_paid": false,
+    "resolves_from_out_of_play": false,
+    "on_enter_play": "When a player side scheme enters play, it is placed next to the main scheme in the villain’s play area. Each player side scheme enters play with an amount of threat on it equal to its starting threat value.",
+    "on_leave_play": "When a card leaves play: Discard each card attached to or tucked under that card. Discard each boost card given to that card. Return each token and status card on that card to the supply.",
+    "defeated_goes_to": "discard",
+    "can_be_discarded_from_play": true,
+    "special_rules": [
+      "placed next to the main scheme in the villain’s play area",
+      "enters play with an amount of threat on it equal to its starting threat value",
+      "limited by the player side scheme limit",
+      "defeated and either discarded or, if it has the victory X keyword, added to the victory display",
+      "Any rules or card effects that refer to 'schemes' or 'side schemes' also refer to player side schemes"
+    ],
+    "source_terms": [
+      "PLAYER SIDE SCHEME",
+      "PLAYER CARD"
+    ]
+  },
+  {
+    "type_id": "resource_card",
+    "display_name": "Resource Card",
+    "category": "player_card",
+    "card_back": "blue",
+    "play_zone": "n/a",
+    "enters_play_via": [],
+    "cost_paid": false,
+    "resolves_from_out_of_play": false,
+    "on_enter_play": null,
+    "on_leave_play": null,
+    "defeated_goes_to": "n/a",
+    "can_be_discarded_from_play": true,
+    "special_rules": [
+      "discarded from a player's hand to generate resources",
+      "Some resource cards have card text that is active while using the card to generate resources",
+      "considered to be an extension of an identity"
+    ],
+    "source_terms": [
+      "RESOURCE CARD",
+      "PLAYER CARD"
+    ]
+  },
+  {
+    "type_id": "support",
+    "display_name": "Support",
+    "category": "player_card",
+    "card_back": "blue",
+    "play_zone": "player's play area",
+    "enters_play_via": [
+      "play",
+      "put_into_play"
+    ],
+    "cost_paid": false,
+    "resolves_from_out_of_play": false,
+    "on_enter_play": "faceup ally cards, support cards, and upgrade cards that have entered play (played, put into play, etc.) are in play.",
+    "on_leave_play": "When a card leaves play: Discard each card attached to or tucked under that card. Discard each boost card given to that card. Return each token and status card on that card to the supply.",
+    "defeated_goes_to": "discard",
+    "can_be_discarded_from_play": true,
+    "special_rules": [
+      "faceup ally cards, support cards, and upgrade cards that have entered play (played, put into play, etc.) are in play"
+    ],
+    "source_terms": [
+      "SUPPORT",
+      "PLAYER CARD"
+    ]
+  },
+  {
+    "type_id": "upgrade",
+    "display_name": "Upgrade",
+    "category": "player_card",
+    "card_back": "blue",
+    "play_zone": "under a player's control",
+    "enters_play_via": [
+      "play"
+    ],
+    "cost_paid": false,
+    "resolves_from_out_of_play": false,
+    "on_enter_play": "Play under any player's control.",
+    "on_leave_play": "When a card leaves play: Discard each card attached to or tucked under that card. Discard each boost card given to that card. Return each token and status card on that card to the supply.",
+    "defeated_goes_to": "discard",
+    "can_be_discarded_from_play": true,
+    "special_rules": [
+      "Play under any player's control",
+      "Max 1 per player",
+      "Your hero gets +1 ATK"
+    ],
+    "source_terms": [
+      "UPGRADE",
+      "PLAYER CARD"
+    ]
+  },
+  {
+    "type_id": "attachment",
+    "display_name": "Attachment",
+    "category": "encounter_card",
+    "card_back": "orange",
+    "play_zone": "under a player's control",
+    "enters_play_via": [
+      "play",
+      "put_into_play"
+    ],
+    "cost_paid": false,
+    "resolves_from_out_of_play": false,
+    "on_enter_play": "Attach to Rhino.",
+    "on_leave_play": "When a card leaves play: Discard each card attached to or tucked under that card. Discard each boost card given to that card. Return each token and status card on that card to the supply.",
+    "defeated_goes_to": "n/a",
+    "can_be_discarded_from_play": true,
+    "special_rules": [
+      "Attach to Rhino",
+      "Forced Interrupt : When any amount of damage would be dealt to Rhino, place it here instead",
+      "if there is at least 5 damage here, discard Armored Rhino Suit"
+    ],
+    "source_terms": [
+      "ATTACHMENT",
+      "ENCOUNTER CARD"
+    ]
+  },
+  {
+    "type_id": "environment",
+    "display_name": "Environment",
+    "category": "encounter_card",
+    "card_back": "orange",
+    "play_zone": "player's play area",
+    "enters_play_via": [
+      "reveal",
+      "put_into_play"
+    ],
+    "cost_paid": false,
+    "resolves_from_out_of_play": false,
+    "on_enter_play": "faceup attachment cards, environment cards, minion cards, obligation cards, and side scheme cards that have entered play (revealed, put into play, etc.) are in play.",
+    "on_leave_play": "When a card leaves play: Discard each card attached to or tucked under that card. Discard each boost card given to that card. Return each token and status card on that card to the supply.",
+    "defeated_goes_to": "discard",
+    "can_be_discarded_from_play": true,
+    "special_rules": [
+      "faceup attachment cards, environment cards, minion cards, obligation cards, and side scheme cards that have entered play (revealed, put into play, etc.) are in play",
+      "After a facedown Drone minion is defeated, place that card in its owner's discard pile"
+    ],
+    "source_terms": [
+      "ENVIRONMENT",
+      "ENCOUNTER CARD"
+    ]
+  },
+  {
+    "type_id": "main_scheme",
+    "display_name": "Main Scheme",
+    "category": "encounter_card",
+    "card_back": "orange",
+    "play_zone": "villain’s play area",
+    "enters_play_via": [
+      "reveal"
+    ],
+    "cost_paid": false,
+    "resolves_from_out_of_play": false,
+    "on_enter_play": "faceup side of the top card of the main scheme deck are in play.",
+    "on_leave_play": "When a card leaves play: Discard each card attached to or tucked under that card. Discard each boost card given to that card. Return each token and status card on that card to the supply.",
+    "defeated_goes_to": "removed_from_game",
+    "can_be_discarded_from_play": false,
+    "special_rules": [
+      "faceup side of the top card of the main scheme deck are in play",
+      "If this stage is completed, the players lose the game."
+    ],
+    "source_terms": [
+      "MAIN SCHEME",
+      "ENCOUNTER CARD"
+    ]
+  },
+  {
+    "type_id": "scheme_card_type",
+    "display_name": "Scheme (Card Type)",
+    "category": "encounter_card",
+    "card_back": "orange",
+    "play_zone": "n/a",
+    "enters_play_via": [],
+    "cost_paid": false,
+    "resolves_from_out_of_play": false,
+    "on_enter_play": null,
+    "on_leave_play": null,
+    "defeated_goes_to": "n/a",
+    "can_be_discarded_from_play": false,
+    "special_rules": [
+      "denotes three different card types: main schemes, player side schemes, and side schemes",
+      "If a card ability places threat on or removes threat from 'a scheme,' the player resolving that ability chooses which scheme—main scheme or side schemes—that ability affects"
+    ],
+    "source_terms": [
+      "SCHEME (CARD TYPE)"
+    ]
+  },
+  {
+    "type_id": "minion",
+    "display_name": "Minion",
+    "category": "encounter_card",
+    "card_back": "orange",
+    "play_zone": "player's play area",
+    "enters_play_via": [
+      "reveal",
+      "play",
+      "put_into_play"
+    ],
+    "cost_paid": false,
+    "resolves_from_out_of_play": false,
+    "on_enter_play": "faceup minion cards, obligation cards, and side scheme cards that have entered play (revealed, put into play, etc.) are in play.",
+    "on_leave_play": "When a card leaves play: Discard each card attached to or tucked under that card. Discard each boost card given to that card. Return each token and status card on that card to the supply.",
+    "defeated_goes_to": "discard",
+    "can_be_discarded_from_play": true,
+    "special_rules": [
+      "engages the player who is revealing the card from the encounter deck or resolving the ability that put the minion into play",
+      "faceup minion cards, obligation cards, and side scheme cards that have entered play (revealed, put into play, etc.) are in play",
+      "defeated and discarded"
+    ],
+    "source_terms": [
+      "MINION",
+      "ENCOUNTER CARD"
+    ]
+  },
+  {
+    "type_id": "obligation",
+    "display_name": "Obligation",
+    "category": "encounter_card",
+    "card_back": "orange",
+    "play_zone": "player's play area",
+    "enters_play_via": [
+      "reveal",
+      "play",
+      "put_into_play"
+    ],
+    "cost_paid": false,
+    "resolves_from_out_of_play": false,
+    "on_enter_play": "faceup obligation cards, minion cards, and side scheme cards that have entered play (revealed, put into play, etc.) are in play.",
+    "on_leave_play": "When a card leaves play: Discard each card attached to or tucked under that card. Discard each boost card given to that card. Return each token and status card on that card to the supply.",
+    "defeated_goes_to": "removed_from_game",
+    "can_be_discarded_from_play": true,
+    "special_rules": [
+      "Give to the Tony Stark player",
+      "You may flip to alter-ego form",
+      "remove Business Problems from the game",
+      "Discard this obligation"
+    ],
+    "source_terms": [
+      "OBLIGATION",
+      "ENCOUNTER CARD"
+    ]
+  },
+  {
+    "type_id": "side_scheme",
+    "display_name": "Side Scheme",
+    "category": "encounter_card",
+    "card_back": "orange",
+    "play_zone": "player's play area",
+    "enters_play_via": [
+      "reveal",
+      "play",
+      "put_into_play"
+    ],
+    "cost_paid": false,
+    "resolves_from_out_of_play": false,
+    "on_enter_play": "faceup side scheme cards that have entered play (revealed, put into play, etc.) are in play.",
+    "on_leave_play": "When a card leaves play: Discard each card attached to or tucked under that card. Discard each boost card given to that card. Return each token and status card on that card to the supply.",
+    "defeated_goes_to": "discard",
+    "can_be_discarded_from_play": true,
+    "special_rules": [
+      "faceup side scheme cards that have entered play (revealed, put into play, etc.) are in play",
+      "When Revealed : Place an additional 1 threat here."
+    ],
+    "source_terms": [
+      "SIDE SCHEME",
+      "ENCOUNTER CARD"
+    ]
+  },
+  {
+    "type_id": "treachery",
+    "display_name": "Treachery",
+    "category": "encounter_card",
+    "card_back": "orange",
+    "play_zone": "n/a",
+    "enters_play_via": [
+      "reveal"
+    ],
+    "cost_paid": false,
+    "resolves_from_out_of_play": true,
+    "on_enter_play": null,
+    "on_leave_play": "go to the encounter discard pile after resolution.",
+    "defeated_goes_to": "n/a",
+    "can_be_discarded_from_play": true,
+    "special_rules": [
+      "implicitly resolve from an out-of-play area",
+      "go to the encounter discard pile after resolution"
+    ],
+    "source_terms": [
+      "TREACHERY",
+      "ENCOUNTER CARD"
+    ]
+  }
+]

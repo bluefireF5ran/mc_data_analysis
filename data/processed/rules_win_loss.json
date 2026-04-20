@@ -1,0 +1,57 @@
+{
+  "win_conditions": [
+    {
+      "condition_id": "final_villain_defeated",
+      "description": "If the final villain stage is defeated, the players win the game.",
+      "who_wins": "players",
+      "notes": "Alternate win or loss conditions cannot be blanked or canceled.",
+      "source_term": "WINNING THE GAME"
+    }
+  ],
+  "loss_conditions": [
+    {
+      "condition_id": "main_scheme_completed",
+      "description": "If the final stage of the main scheme deck is completed, the villain wins the game.",
+      "who_wins": "villain",
+      "notes": "Some scenarios have alternate win or loss conditions. If these conditions are met, the players win or lose accordingly.",
+      "source_term": "WINNING THE GAME"
+    },
+    {
+      "condition_id": "infinite_acceleration_loop",
+      "description": "If there are no cards in both the encounter deck and the encounter discard pile simultaneously, an infinite loop occurs with an infinite number of acceleration tokens being placed next to the main scheme deck. If this happens, the players lose.",
+      "who_wins": "villain",
+      "notes": "",
+      "source_term": "ENCOUNTER DECK"
+    }
+  ],
+  "villain_stage_transition": {
+    "general_reveal": "Remove the current stage of the villain deck from the game. The next sequential stage of the villain deck is revealed. Set the villain's hit point dial as indicated by that stage.",
+    "excess_damage": "Excess damage that is dealt to defeat a villain stage does not carry over to the new stage.",
+    "same_title_rules": {
+      "character_identity": "The new stage of the villain is considered the same character as the defeated stage for purposes of card abilities.",
+      "carried_over_elements": "Attachments, upgrades, status cards, counters, and non-damage tokens on a villain carry over to the new stage.",
+      "activation_continuation": "If the villain was defeated while activating, the villain resumes that activation using the new villain stage."
+    },
+    "different_title_rules": {
+      "character_identity": "The new stage of the villain is not considered the same character as the defeated stage for purposes of card abilities.",
+      "carried_over_elements": "Attachments, upgrades, status cards, counters, and non-damage tokens do not carry over to the new stage.",
+      "activation_continuation": "If the villain was defeated while activating, the activation ends without resolving."
+    },
+    "cancellation_rule": "The revealing of a villain cannot be canceled."
+  },
+  "main_scheme_advancement": {
+    "completion_rule": "If the final stage of the main scheme deck is completed, the villain wins the game.",
+    "threat_thresholds": null,
+    "excess_threat": null,
+    "when_completed_abilities": null,
+    "carry_over": null,
+    "notes": "The provided text does not contain specific rules regarding threat thresholds, excess threat, or card carry-over upon scheme completion."
+  },
+  "player_elimination_procedure": [
+    "If the eliminated player has the first player token, they pass it to the next clockwise player.",
+    "If there are minions engaged with the eliminated player, each of those minions engages the next clockwise player, retaining any tokens, attached cards, boost cards, tucked cards, and status cards on them.",
+    "For each card in the eliminated player's play area that are not owned by that player: If that card is an attachment with the permanent keyword, resolve its 'attach to' text. If it has none or that text does not have a valid target, remove the attachment from the game. Remove each non-attachment card with the permanent keyword from the game. Place each other card in its owner's discard pile.",
+    "Place each card owned by the eliminated player in the eliminated player's discard pile.",
+    "Remove the eliminated player's play area and each other game element within it (hand, deck, discard pile, cards in play, hit point dial, etc.) from the game."
+  ]
+}

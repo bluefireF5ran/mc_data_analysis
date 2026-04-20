@@ -1,0 +1,154 @@
+[
+  {
+    "interaction_id": "undefended_attack_overkill_combination",
+    "category": "damage",
+    "question": "How is overkill damage dealt when an attack is undefended?",
+    "ruling": "If an ally takes excess damage from an attack with overkill, that damage is dealt to the identity of the ally's controller. If a minion takes excess damage from an attack with overkill, that damage is dealt to the villain.",
+    "source_terms": [
+      "OVERKILL"
+    ],
+    "agent_guidance": "State that overkill damage from minions goes to the villain, while overkill damage from allies goes to the controller's identity."
+  },
+  {
+    "interaction_id": "ally_defence_vs_identity_defence",
+    "category": "damage",
+    "question": "Does the hero take damage if an ally defends against an attack?",
+    "ruling": "When an ally defends, the damage from the attack is dealt to the ally. When a hero defends (using basic defense or a defense-labeled ability), the damage is reduced by their DEF value (or the effect of the defense ability).",
+    "source_terms": [
+      "DEFEND, DEFENSE"
+    ],
+    "agent_guidance": "Distinguish between allies taking full damage and identities reducing damage via DEF or defense abilities."
+  },
+  {
+    "interaction_id": "tough_piercing_interaction",
+    "category": "damage",
+    "question": "Does an attack with piercing work against a character with a tough status card?",
+    "ruling": "An attack with the piercing keyword discards any tough status cards from the attacked character before dealing damage. If the attack would deal zero damage after the piercing discard, it does not discard tough status cards.",
+    "source_terms": [
+      "PIERCING"
+    ],
+    "agent_guidance": "Explain that piercing removes toughness before damage is applied, but if damage is reduced to zero, the toughness discard does not occur."
+  },
+  {
+    "interaction_id": "confused_stunned_labeled_abilities",
+    "category": "ability_type",
+    "question": "What happens if I trigger an attack ability while my identity is confused or stunned?",
+    "ruling": "The ability is canceled (except for its costs), and the identity is not considered to have attacked. Additionally, the status card(s) that canceled the ability are removed.",
+    "source_terms": [
+      "LABELED ABILITY"
+    ],
+    "agent_guidance": "Clarify that attacking or thwarting while confused/stunned removes the status card and cancels the ability."
+  },
+  {
+    "interaction_id": "costs_canceled_effects",
+    "category": "cost",
+    "question": "Are costs paid if an ability's effects are canceled?",
+    "ruling": "Yes. Anytime the effects of an ability are canceled, the ability is still regarded as initiated, and any costs are still paid.",
+    "source_terms": [
+      "CANCEL"
+    ],
+    "agent_guidance": "Remind the user that costs are paid regardless of whether the ability is canceled."
+  },
+  {
+    "interaction_id": "cannot_absolutes_golden_rules",
+    "category": "other",
+    "question": "Can a card ability override a rule that contains the word 'cannot'?",
+    "ruling": "Per the Golden Rules, the text of a card takes precedence over the text of the Rules Reference or Learn to Play book. Therefore, a card ability can override a rule with 'cannot'. However, the word 'cannot' is absolute in the sense that it stops other abilities or effects from changing the outcome unless the card explicitly overrides the rule.",
+    "source_terms": [
+      "CANNOT",
+      "THE GOLDEN RULES"
+    ],
+    "agent_guidance": "Explain that card text overrides base rules, even if the rule contains 'cannot'."
+  },
+  {
+    "interaction_id": "crisis_icon_targeting",
+    "category": "targeting",
+    "question": "Can I initiate a player card ability that removes threat if the main scheme has a crisis icon but another valid target exists?",
+    "ruling": "Yes. The ability can be initiated as long as it has at least one valid target. The crisis icon prevents the effect from removing threat from the main scheme, but the initiation itself is still allowed.",
+    "source_terms": [
+      "CRISIS ICON",
+      "TARGET"
+    ],
+    "agent_guidance": "An ability can be initiated even if its effect is prevented by the crisis icon, provided another valid target exists."
+  },
+  {
+    "interaction_id": "team_up_deck_vs_in_play",
+    "category": "ability_type",
+    "question": "How do the Team-Up restrictions work?",
+    "ruling": "A card with the Team-Up keyword restricts the player's chosen identity to match one of the named characters in the deckbuilding phase. Additionally, the card cannot be played unless both of the named friendly characters (identity or ally) are in play.",
+    "source_terms": [
+      "TEAM-UP"
+    ],
+    "agent_guidance": "Clarify that Team-Up restricts both deckbuilding (identity match) and play (presence of named allies)."
+  },
+  {
+    "interaction_id": "peril_solo_multiplayer",
+    "category": "ability_type",
+    "question": "Does the Peril keyword apply in solo games?",
+    "ruling": "Yes. The restriction applies to the player resolving the card, preventing them from consulting other players. In solo play, there are no other players to consult or play cards with, so the restriction is technically active but has no effect.",
+    "source_terms": [
+      "PERIL"
+    ],
+    "agent_guidance": "Explain that Peril prevents consultation and actions by others regardless of player count."
+  },
+  {
+    "interaction_id": "acceleration_token_persistence",
+    "category": "other",
+    "question": "What happens to acceleration tokens on the main scheme when it advances?",
+    "ruling": "Acceleration tokens on the main scheme cannot be removed from play. Unlike other tokens, when a main scheme card leaves play, the acceleration token does not get discarded. They persist across advances.",
+    "source_terms": [
+      "ACCELERATION TOKEN"
+    ],
+    "agent_guidance": "Tokens on the main scheme remain on it when it advances or leaves play."
+  },
+  {
+    "interaction_id": "player_elimination_minion_reengage",
+    "category": "ability_type",
+    "question": "Who do engaged minions attack when a player is eliminated?",
+    "ruling": "Minions engaged with an eliminated player engage the next clockwise player, retaining any tokens, attached cards, boost cards, tucked cards, and status cards.",
+    "source_terms": [
+      "PLAYER ELIMINATION"
+    ],
+    "agent_guidance": "Minions re-engage the next player clockwise upon elimination."
+  },
+  {
+    "interaction_id": "resource_overpay",
+    "category": "cost",
+    "question": "What happens if I generate more resources than I need to pay a cost?",
+    "ruling": "Resources generated beyond the specified cost are considered to have been overpaid for that cost and were not paid for that cost. Any resources that are generated beyond the specified cost are lost after paying that cost.",
+    "source_terms": [
+      "COST"
+    ],
+    "agent_guidance": "Resources generated beyond the cost are not paid and are lost."
+  },
+  {
+    "interaction_id": "indirect_damage_assignment",
+    "category": "damage",
+    "question": "Can I assign more indirect damage to a character than would defeat it?",
+    "ruling": "No. While assigning indirect damage, a character cannot be assigned more indirect damage than would cause it to be defeated.",
+    "source_terms": [
+      "INDIRECT DAMAGE"
+    ],
+    "agent_guidance": "Indirect damage cannot defeat a character; it must be assigned up to the point of defeat."
+  },
+  {
+    "interaction_id": "each_player_effect_incomplete_resolution",
+    "category": "ability_type",
+    "question": "What happens if a player cannot fully resolve an 'each player' effect?",
+    "ruling": "If a player cannot fully resolve that effect, they resolve it as fully as possible. The next player continues the resolution if there are remaining steps or targets.",
+    "source_terms": [
+      "EACH PLAYER"
+    ],
+    "agent_guidance": "Players resolve effects sequentially; a player stops if they cannot finish (e.g., empty deck)."
+  },
+  {
+    "interaction_id": "delayed_effect_timing",
+    "category": "timing",
+    "question": "When do 'until the end of the round' effects end relative to 'at the end of the round' abilities?",
+    "ruling": "An 'until the end of the round' lasting effect expires just before an 'at the end of the round' ability or delayed effect may initiate.",
+    "source_terms": [
+      "LASTING EFFECTS"
+    ],
+    "agent_guidance": "'Until the end of the round' effects expire just before 'at the end of the round' effects begin."
+  }
+]

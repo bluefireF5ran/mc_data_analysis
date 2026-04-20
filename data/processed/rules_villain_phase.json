@@ -1,0 +1,162 @@
+{
+  "villain_phase_steps": [
+    {
+      "step_number": 1,
+      "label": "Place Threat",
+      "description": "Place the amount of threat indicated in the main scheme’s acceleration field onto that scheme. If any acceleration icons or tokens are active, additional threat equal to the number of such icons and tokens is also placed at this time.",
+      "mandatory": true,
+      "triggers_abilities": false,
+      "source_term": "Villain Phase"
+    },
+    {
+      "step_number": 2,
+      "label": "Enemies Activate",
+      "description": "In player order, each player resolves the following: a. The villain activates against the player. b. Each minion engaged with the player activates against them, in the order of that player’s choice.",
+      "mandatory": true,
+      "triggers_abilities": true,
+      "source_term": "Villain Phase"
+    },
+    {
+      "step_number": 3,
+      "label": "Deal Encounter Cards",
+      "description": "Deal one encounter card to each player. Deal one additional card for each hazard icon on a card in play. Each hazard icon deals one player one additional card (not one card per player). These additional cards are dealt in player order.",
+      "mandatory": true,
+      "triggers_abilities": false,
+      "source_term": "Villain Phase"
+    },
+    {
+      "step_number": 4,
+      "label": "Reveal Encounter Cards",
+      "description": "The first player reveals each of their encounter cards, one card at a time in the order in which they were dealt, resolving each card based on its card type. Each player repeats this process in player order, until no dealt encounter cards remain.",
+      "mandatory": true,
+      "triggers_abilities": true,
+      "source_term": "Villain Phase"
+    },
+    {
+      "step_number": 5,
+      "label": "Pass First Player Token",
+      "description": "Pass the first player token to the next clockwise player.",
+      "mandatory": true,
+      "triggers_abilities": false,
+      "source_term": "Villain Phase"
+    },
+    {
+      "step_number": 6,
+      "label": "End of Villain Phase and Round",
+      "description": "a. Any effects that last 'until the end of the [villain] phase' or 'until the end of the round' end. b. Resolve any 'when/after the [villain] phase ends' or 'when/after the round ends' effects.",
+      "mandatory": true,
+      "triggers_abilities": true,
+      "source_term": "Villain Phase"
+    }
+  ],
+  "attack_activation_procedure": [
+    {
+      "step_number": 1,
+      "label": "Initiate Attack",
+      "description": "The enemy targets a specific player and a specific character (normally the player's hero, but can be an ally, alter-ego, or other). The player is considered attacked regardless of which character is targeted.",
+      "mandatory": true,
+      "triggers_abilities": true,
+      "source_term": "Attack (Enemy Activation)"
+    },
+    {
+      "step_number": 2,
+      "label": "Boost Card Dealing",
+      "description": "Give the activating enemy one boost card from the encounter deck for that activation. If the enemy is a minion without the villainous keyword, skip this step.",
+      "mandatory": true,
+      "triggers_abilities": false,
+      "source_term": "Activation"
+    },
+    {
+      "step_number": 3,
+      "label": "Defender Declaration",
+      "description": "The attacked player may declare a defender (a character they control) to defend. If a defender is declared, that character becomes the new target of the attack. If no defender is declared, the attack is undefended.",
+      "mandatory": false,
+      "triggers_abilities": true,
+      "source_term": "Attack (Enemy Activation)"
+    },
+    {
+      "step_number": 4,
+      "label": "Boost Card Resolution Loop",
+      "description": "Resolve each of the activating enemy's boost cards, one at a time and in the order in which they were dealt: Flip the boost card faceup. Resolve any 'Boost' abilities (indicated by the star icon). Increase the enemy's ATK by one for each boost icon on the card. Discard the boost card.",
+      "mandatory": true,
+      "triggers_abilities": true,
+      "source_term": "Scheme (Enemy Activation)"
+    },
+    {
+      "step_number": 5,
+      "label": "Damage Calculation",
+      "description": "Calculate damage based on the enemy's modified ATK value versus the defender's THW value. If a defending ally was defeated by a boost ability before damage is dealt in this step, the attack becomes undefended.",
+      "mandatory": true,
+      "triggers_abilities": false,
+      "source_term": "Attack (Enemy Activation)"
+    },
+    {
+      "step_number": 6,
+      "label": "Post-Attack Ability Windows",
+      "description": "Resolve abilities that trigger 'When/After [enemy] attacks you' for the attacked player, regardless of which character they control was attacked.",
+      "mandatory": true,
+      "triggers_abilities": true,
+      "source_term": "Attack (Enemy Activation)"
+    }
+  ],
+  "scheme_activation_procedure": [
+    {
+      "step_number": 1,
+      "label": "Boost Card Dealing",
+      "description": "If a villain, or a minion with the villainous keyword, is scheming, give it one facedown boost card from the encounter deck. If a minion without the villainous keyword is scheming, skip this step.",
+      "mandatory": true,
+      "triggers_abilities": false,
+      "source_term": "Scheme (Enemy Activation)"
+    },
+    {
+      "step_number": 2,
+      "label": "Boost Card Resolution Loop",
+      "description": "Resolve each of the scheming enemy's boost cards, one at a time and in the order in which they were dealt: Flip the boost card faceup. Resolve any 'Boost' abilities (indicated by the star icon). Increase the enemy's SCH value by one for each boost icon on the card. Discard the boost card.",
+      "mandatory": true,
+      "triggers_abilities": true,
+      "source_term": "Scheme (Enemy Activation)"
+    },
+    {
+      "step_number": 3,
+      "label": "Place Threat",
+      "description": "Place threat on the main scheme equal to the scheming enemy's modified SCH value.",
+      "mandatory": true,
+      "triggers_abilities": false,
+      "source_term": "Scheme (Enemy Activation)"
+    }
+  ],
+  "reveal_procedure": [
+    {
+      "step_number": 1,
+      "label": "Turn Faceup",
+      "description": "Turn the encounter card faceup.",
+      "mandatory": true,
+      "triggers_abilities": true,
+      "source_term": "Reveal"
+    },
+    {
+      "step_number": 2,
+      "label": "Placement",
+      "description": "Place the card in play according to its type: Attachment (attached to specified element), Environment (villain's play area), Minion (player's play area, engages player), Obligation (player's play area), Side Scheme (villain's play area), or Treachery/Other (on table in front of player).",
+      "mandatory": true,
+      "triggers_abilities": false,
+      "source_term": "Reveal"
+    },
+    {
+      "step_number": 3,
+      "label": "Resolve 'When Revealed' Abilities",
+      "description": "Resolve each 'When Revealed' ability on that card (including those provided by keywords). If the card has the Surge keyword, complete this process (and any response abilities triggered) before revealing the additional card.",
+      "mandatory": true,
+      "triggers_abilities": true,
+      "source_term": "Reveal"
+    },
+    {
+      "step_number": 4,
+      "label": "Discard Treachery",
+      "description": "If the card is a treachery, discard it.",
+      "mandatory": true,
+      "triggers_abilities": false,
+      "source_term": "Reveal"
+    }
+  ]
+}

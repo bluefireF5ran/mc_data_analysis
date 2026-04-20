@@ -1,0 +1,106 @@
+{
+  "status_cards": [
+    {
+      "status_id": "confused",
+      "display_name": "Confused",
+      "effect": "A confused status card cancels a character’s next scheme or thwart.",
+      "removed_when": "After that character’s attack, scheme, or thwart is canceled by a status card effect, remove all status cards of the corresponding type from that character.",
+      "stacks": false,
+      "steady_override": "A character with the steady keyword can have one additional confused status card and one additional stunned status card. That character is not confused unless they have two confused status cards.",
+      "stalwart_blocks": false,
+      "interactions": [
+        {
+          "with": "vulnerable",
+          "rule": "When a character with vulnerable becomes confused or stunned, that character is immediately discarded."
+        },
+        {
+          "with": "stalwart",
+          "rule": "If a character gains the stalwart keyword while they have a stunned and/or confused status card, each stunned and/or confused status card is removed from that character."
+        }
+      ],
+      "source_term": "Confused"
+    },
+    {
+      "status_id": "stunned",
+      "display_name": "Stunned",
+      "effect": "A stunned status card cancels a character’s next attack.",
+      "removed_when": "After that character’s attack, scheme, or thwart is canceled by a status card effect, remove all status cards of the corresponding type from that character.",
+      "stacks": false,
+      "steady_override": "A character with the steady keyword can have one additional confused status card and one additional stunned status card. That character is not stunned unless they have two stunned status cards.",
+      "stalwart_blocks": false,
+      "interactions": [
+        {
+          "with": "vulnerable",
+          "rule": "When a character with vulnerable becomes confused or stunned, that character is immediately discarded."
+        },
+        {
+          "with": "stalwart",
+          "rule": "If a character gains the stalwart keyword while they have a stunned and/or confused status card, each stunned and/or confused status card is removed from that character."
+        }
+      ],
+      "source_term": "Stunned"
+    },
+    {
+      "status_id": "tough",
+      "display_name": "Tough",
+      "effect": "If a character with a tough status card would take any amount of damage, prevent all of that damage and discard a tough status card from that character instead.",
+      "removed_when": "would take any amount of damage",
+      "stacks": false,
+      "steady_override": "",
+      "stalwart_blocks": false,
+      "interactions": [
+        {
+          "with": "piercing",
+          "rule": "An attack with the piercing keyword discards any tough status cards from the attacked character before dealing damage."
+        }
+      ],
+      "source_term": "Tough"
+    }
+  ],
+  "token_types": [
+    {
+      "token_id": "damage",
+      "tracks": "hit points",
+      "unlimited": true,
+      "removed_when": "zero or fewer remaining hit points",
+      "carries_over": "",
+      "source_term": "Damage"
+    },
+    {
+      "token_id": "threat",
+      "tracks": "scheme cards",
+      "unlimited": true,
+      "removed_when": "card leaves play",
+      "carries_over": "",
+      "source_term": "Threat"
+    },
+    {
+      "token_id": "acceleration",
+      "tracks": "main scheme threat",
+      "unlimited": true,
+      "removed_when": "removed from play when the card they are placed on leaves play (except on the main scheme)",
+      "carries_over": "",
+      "source_term": "Acceleration Token"
+    },
+    {
+      "token_id": "all-purpose_counter",
+      "tracks": "",
+      "unlimited": true,
+      "removed_when": "card leaves play",
+      "carries_over": "",
+      "source_term": "All-Purpose Counter"
+    }
+  ],
+  "damage_resolution_order": [
+    "Abilities that trigger “when [character] would deal/be dealt any amount of damage...”",
+    "Tough status cards",
+    "Abilities that trigger “when [character] would take any amount of damage...”",
+    "Abilities that trigger “when [character] takes any amount of damage...”",
+    "Placing of damage on the character",
+    "Abilities that trigger “when [character] would be defeated...”",
+    "Abilities that trigger “when [character] is defeated...”",
+    "“When Defeated” abilities",
+    "Discarding of a defeated character",
+    "Abilities that trigger “after [character] deals/is dealt/takes any amount of damage...” or “after [character] defeats/is defeated...”"
+  ]
+}

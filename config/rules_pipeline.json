@@ -1,0 +1,103 @@
+{
+  "version": "2.0",
+  "pipeline": {
+    "output_dir": "data/processed",
+    "input_dir": "data",
+    "log_level": "INFO",
+    "max_passes": 11,
+    "timeout_per_pass": 300,
+    "skip_validation": false,
+    "dry_run": false
+  },
+  "passes": {
+    "0": {
+      "name": "Glossary Normalization (Python only)",
+      "input": "data/processed/rules_glossary_v17.json",
+      "output": "rules_clean.json",
+      "description": "Converts rules_glossary_v17.json into schema-consistent array",
+      "llm": false
+    },
+    "1": {
+      "name": "Game Structure & Round Flow",
+      "input": "data/processed/rules_clean.json",
+      "output": "rules_round_flow.json",
+      "description": "Extracts complete turn sequence as machine-readable state machine",
+      "llm": true
+    },
+    "2": {
+      "name": "Player Turn Actions",
+      "input": "data/processed/rules_clean.json",
+      "output": "rules_player_actions.json",
+      "description": "Enumerates every legal action a player can take with costs and restrictions",
+      "llm": true
+    },
+    "3": {
+      "name": "Villain Phase & Enemy Activations",
+      "input": "data/processed/rules_clean.json",
+      "output": "rules_villain_phase.json",
+      "description": "Formalises villain phase as step-by-step procedure",
+      "llm": true
+    },
+    "4": {
+      "name": "Card Types Catalogue",
+      "input": "data/processed/rules_clean.json",
+      "output": "rules_card_types.json",
+      "description": "Produces complete type-system reference for all 15 card types",
+      "llm": true
+    },
+    "5": {
+      "name": "Keywords Reference",
+      "input": "data/processed/rules_clean.json",
+      "output": "rules_keywords.json",
+      "description": "Produces precise glossary of every keyword with trigger conditions",
+      "llm": true
+    },
+    "6": {
+      "name": "Ability Types & Timing",
+      "input": "data/processed/rules_clean.json",
+      "output": "rules_ability_timing.json",
+      "description": "Formalises full ability-type hierarchy with initiation rules and timing priority",
+      "llm": true
+    },
+    "7": {
+      "name": "Status Cards & Tokens",
+      "input": "data/processed/rules_clean.json",
+      "output": "rules_status_tokens.json",
+      "description": "Defines every token and status card type",
+      "llm": true
+    },
+    "8": {
+      "name": "Win / Loss Conditions",
+      "input": "data/processed/rules_clean.json",
+      "output": "rules_win_loss.json",
+      "description": "Lists every win and loss condition, including alternate scenarios",
+      "llm": true
+    },
+    "9": {
+      "name": "Rules Interactions & Edge Cases",
+      "input": "data/processed/rules_clean.json",
+      "output": "rules_interactions.json",
+      "description": "Builds indexed list of known interaction rules, errata, FAQs",
+      "llm": true
+    },
+    "10": {
+      "name": "Knowledge Base Synthesis",
+      "input": "data/processed/rules_*.json",
+      "output": "rules_knowledge_base.json",
+      "description": "Combines all pass outputs into single agent-loadable knowledge base",
+      "llm": false
+    }
+  },
+  "validation": {
+    "enabled": true,
+    "check_referential_integrity": true,
+    "check_schema_completeness": true,
+    "check_coverage": true,
+    "check_edge_cases": true
+  },
+  "output": {
+    "format": "json",
+    "indent": 2,
+    "encoding": "utf-8"
+  }
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "keyword_id": "quickstrike",
+    "display_name": "QUICKSTRIKE",
+    "keyword_type": "static",
+    "trigger": null,
+    "effect": "After a minion with the quickstrike keyword engages a player whose identity is in hero form, that minion attacks that player.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "other_keywords"
+    ],
+    "source_term": "QUICKSTRIKE"
+  },
+  {
+    "keyword_id": "ranged",
+    "display_name": "RANGED",
+    "keyword_type": "static",
+    "trigger": null,
+    "effect": "An attack with the ranged keyword ignores the retaliate keyword.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "other_keywords"
+    ],
+    "source_term": "RANGED"
+  },
+  {
+    "keyword_id": "toughness",
+    "display_name": "TOUGHNESS",
+    "keyword_type": "static",
+    "trigger": null,
+    "effect": "When a character with the toughness keyword enters play, place a tough status card on it.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "other_keywords"
+    ],
+    "source_term": "TOUGHNESS"
+  }
+]
