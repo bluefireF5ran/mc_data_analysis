@@ -1,0 +1,41 @@
+{
+  "villain_statistics": {
+    "standard_atk_mean": 3.285416121267293,
+    "standard_sch_mean": 1.1307643246512105,
+    "expert_atk_mean": 3.285416121267293,
+    "expert_sch_mean": 1.1307643246512105,
+    "total_villains": 56,
+    "source": "CORRECTED_augmented_villain_analysis"
+  },
+  "er_baseline_values": {
+    "damage": 1.333,
+    "threat_removal": 1.0,
+    "block": 1.0,
+    "draw": 1.0,
+    "heal": 1.0,
+    "tough_status": 0.5,
+    "confuse_status": 0.333,
+    "stun_status": 0.333,
+    "scout": 0.5,
+    "retaliate": 1.0
+  },
+  "contextual_values": {
+    "prevent_villain_attack": {
+      "er_cost": 3.285416121267293,
+      "villain_atk": 3.285416121267293,
+      "description": "Prevent 1 villain attack (3.3 DMG)"
+    },
+    "match_villain_attack": {
+      "er_cost": 4.379459689649302,
+      "villain_atk": 3.285416121267293,
+      "description": "Deal 1 villain attack worth (3.3 DMG)"
+    }
+  },
+  "metadata": {
+    "model_type": "final_corrected_er_model",
+    "correction_version": 3,
+    "correction_made": "Fixed encounter set analysis to properly count card quantities",
+    "rhino_verification": "17 cards, 19 augment (verified correct)",
+    "recommended_for_analysis": true
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "technique": {
+    "count": 5,
+    "with_damage": 1,
+    "all_amounts": [
+      4
+    ],
+    "mean": 4.0,
+    "median": 4.0
+  },
+  "cost_reduction": {
+    "total_player_cards": 1516,
+    "superpower_count": 164,
+    "cost_reduction_superpower": 0.108,
+    "any_trait_count": 1288,
+    "cost_reduction_any_trait": 0.85,
+    "top_traits": [
+      [
+        "Superpower",
+        164
+      ],
+      [
+        "Attack",
+        148
+      ],
+      [
+        "Tech",
+        97
+      ],
+      [
+        "Thwart",
+        93
+      ],
+      [
+        "Skill",
+        86
+      ],
+      [
+        "Avenger",
+        74
+      ],
+      [
+        "S",
+        73
+      ],
+      [
+        "H",
+        73
+      ],
+      [
+        "I",
+        73
+      ],
+      [
+        "E",
+        73
+      ]
+    ]
+  },
+  "status_market": {
+    "STUN_VALUE": 1.43,
+    "CONFUSE_VALUE": 1.859,
+    "stun": {
+      "er_total": 131.0,
+      "count": 51,
+      "card_count": 48,
+      "market_rate": 2.569,
+      "stun_base": 1.796,
+      "sample_cards": [
+        [
+          "Adaptive Plumage",
+          3.0,
+          1
+        ],
+        [
+          "Wrist Gauntlets",
+          1.0,
+          1
+        ],
+        [
+          "Soul Strike",
+          2.0,
+          1
+        ],
+        [
+          "Widow's Bite",
+          1.0,
+          1
+        ],
+        [
+          "Spider Bites",
+          2.0,
+          1
+        ],
+        [
+          "Heroic Strike",
+          3.0,
+          1
+        ]
+      ]
+    },
+    "confuse": {
+      "er_total": 124.0,
+      "count": 47,
+      "card_count": 46,
+      "market_rate": 2.638,
+      "confuse_base": 1.419,
+      "sample_cards": [
+        [
+          "Adaptive Plumage",
+          3.0,
+          1
+        ],
+        [
+          "Wrist Gauntlets",
+          1.0,
+          1
+        ],
+        [
+          "Exorcism",
+          2.0,
+          1
+        ],
+        [
+          "Prism Dust",
+          1.0,
+          1
+        ],
+        [
+          "Covert Ops",
+          3.0,
+          1
+        ],
+        [
+          "Kimoyo Beads",
+          2.0,
+          1
+        ]
+      ]
+    }
+  },
+  "search": {
+    "avg_deck_size": 40,
+    "avg_discard_mid": 10,
+    "avg_encounter_deck": 30,
+    "combined_pool": 50,
+    "deck_penalty_derived": 0.8,
+    "discard_fraction": 0.2,
+    "note": "discard_penalty kept CALIBRATED (visible pool = predictable find, pool math alone undershoots)"
+  }
+}

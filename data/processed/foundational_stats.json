@@ -1,0 +1,110 @@
+{
+  "hero_stats": {
+    "count": 70,
+    "avg_atk": 1.686,
+    "avg_thw": 1.529,
+    "avg_def": 1.971,
+    "avg_hp": 10.786,
+    "avg_hand_size": 4.8
+  },
+  "alter_ego_stats": {
+    "count": 67,
+    "avg_rec": 3.522,
+    "avg_hp": 10.746,
+    "avg_hand_size": 5.91
+  },
+  "ally_stats": {
+    "count": 319,
+    "atk_count": 317,
+    "thw_count": 315,
+    "avg_atk": 1.691,
+    "avg_thw": 1.486,
+    "avg_hp": 3.056,
+    "avg_cd": 1.124,
+    "avg_cost": 2.952,
+    "ally_limit": 3
+  },
+  "minion_stats": {
+    "encounter": {
+      "unique_count": 342,
+      "expanded_count": 484,
+      "avg_hp": 4.531,
+      "avg_atk": 1.757,
+      "avg_sch": 1.21
+    },
+    "nemesis": {
+      "unique_count": 87,
+      "expanded_count": 101,
+      "avg_hp": 4.426,
+      "avg_atk": 1.871,
+      "avg_sch": 1.297
+    },
+    "all": {
+      "unique_count": 429,
+      "expanded_count": 585,
+      "avg_hp": 4.513,
+      "avg_atk": 1.777,
+      "avg_sch": 1.225
+    }
+  },
+  "minion_keyword_rates": {
+    "guard_rate": 0.1637,
+    "retaliate_rate": 0.0819,
+    "avg_retaliate_amount": 1.111
+  },
+  "encounter_distribution": {
+    "minion": {
+      "fraction": 0.2336,
+      "count": 484
+    },
+    "treachery": {
+      "fraction": 0.3277,
+      "count": 679
+    },
+    "side_scheme": {
+      "fraction": 0.1959,
+      "count": 406
+    },
+    "attachment": {
+      "fraction": 0.1969,
+      "count": 408
+    },
+    "environment": {
+      "fraction": 0.0458,
+      "count": 95
+    }
+  },
+  "villain_keyword_rates": {
+    "stalwart": {
+      "count": 8,
+      "rate": 0.1429
+    },
+    "steady": {
+      "count": 8,
+      "rate": 0.1429
+    },
+    "piercing": {
+      "count": 5,
+      "rate": 0.0893
+    },
+    "overkill": {
+      "count": 5,
+      "rate": 0.0893
+    }
+  },
+  "encounter_rates": {
+    "surge_rate": 0.1766,
+    "side_scheme_avg_threat": 3.215,
+    "side_scheme_hinder_rate": 0.2589,
+    "side_scheme_avg_hinder": 1.842,
+    "side_scheme_hinder_threshold": 3.021,
+    "accel_rate_in_schemes": 0.0,
+    "hazard_rate_in_schemes": 0.0049,
+    "crisis_rate_in_schemes": 0.0049,
+    "accel_rate_in_encounter": 0.0,
+    "hazard_rate_in_encounter": 0.0014,
+    "crisis_rate_in_encounter": 0.001,
+    "avg_encounter_boost": 1.2901,
+    "total_expanded_encounter_cards": 2072
+  }
+}

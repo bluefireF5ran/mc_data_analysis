@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Stepping Disc",
+    "cost": 1.0,
+    "raw_score": 1.327,
+    "effects": {
+      "ready": 1.327
+    }
+  },
+  {
+    "name": "The Hard Call",
+    "cost": 2.0,
+    "raw_score": 4.495,
+    "effects": {
+      "damage": 4.495
+    }
+  },
+  {
+    "name": "Concussive Blast",
+    "cost": 3.0,
+    "raw_score": 5.818999999999999,
+    "effects": {
+      "damage": 4.3919999999999995,
+      "ready": 1.327
+    }
+  }
+]

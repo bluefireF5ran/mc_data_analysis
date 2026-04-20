@@ -1,0 +1,575 @@
+{
+  "metadata": {
+    "model_name": "Marvel_Champions_Mechanic_Values",
+    "version": "1.0.0",
+    "er_definition": "ER = printed_cost + 1",
+    "villain_stats_source": "villain_stats_corrected.csv (56 villains, standard mode)",
+    "rules_reference": "v1.7",
+    "date_generated": "2026-04-18",
+    "sign_convention": "Positive ER = beneficial to player. Negative ER = detrimental to player."
+  },
+  "foundational_constants": {
+    "villain_stats": {
+      "avg_atk": 3.07,
+      "avg_sch": 2.729,
+      "total_villains": 56,
+      "avg_augment_per_card": 1.131,
+      "source": "Raw villain stages + encounter deck augment analysis",
+      "stages": {
+        "I": {
+          "avg_hp": 13.93,
+          "avg_atk": 1.642,
+          "avg_sch": 1.463,
+          "count": 55
+        },
+        "II": {
+          "avg_hp": 17.24,
+          "avg_atk": 2.292,
+          "avg_sch": 1.878,
+          "count": 50
+        },
+        "III": {
+          "avg_hp": 19.77,
+          "avg_atk": 2.786,
+          "avg_sch": 2.535,
+          "count": 44
+        }
+      },
+      "standard": {
+        "avg_stage_hp": 15.44,
+        "total_hp_to_defeat": 30.0,
+        "base_atk": 1.939,
+        "base_sch": 1.598,
+        "aug_atk": 3.07,
+        "aug_sch": 2.729
+      },
+      "expert": {
+        "avg_stage_hp": 18.27,
+        "total_hp_to_defeat": 34.8,
+        "base_atk": 2.415,
+        "base_sch": 2.061,
+        "aug_atk": 3.546,
+        "aug_sch": 3.192
+      }
+    },
+    "er_baselines": {
+      "damage_er": 0.766,
+      "threat_er": 0.879,
+      "block_er": 0.766,
+      "draw_er": 1.0,
+      "heal_er": 1.148,
+      "prevent_er": 0.75
+    },
+    "minion_stats": {
+      "encounter": {
+        "count": 484,
+        "avg_hp": 4.53,
+        "avg_atk": 1.76,
+        "avg_sch": 1.21
+      },
+      "nemesis": {
+        "count": 101,
+        "avg_hp": 4.43,
+        "avg_atk": 1.87,
+        "avg_sch": 1.3
+      },
+      "all": {
+        "count": 585,
+        "avg_hp": 4.51,
+        "avg_atk": 1.78,
+        "avg_sch": 1.23
+      },
+      "guard_rate": 0.152,
+      "retaliate_rate": 0.082,
+      "avg_retaliate_amount": 1.0
+    },
+    "encounter_rates": {
+      "surge_rate": 0.175,
+      "side_scheme_avg_threat": 3.15,
+      "side_scheme_hinder_rate": 0.244,
+      "side_scheme_avg_hinder": 1.61,
+      "side_scheme_hinder_threshold": 2.91,
+      "accel_rate": 0.264,
+      "hazard_rate": 0.202,
+      "crisis_rate": 0.166
+    },
+    "encounter_distribution": {
+      "minion": 0.275,
+      "treachery": 0.321,
+      "attachment": 0.186,
+      "side_scheme": 0.185,
+      "environment": 0.033
+    },
+    "game_constants": {
+      "num_players": 2,
+      "avg_hand_size": 4.8,
+      "heal_effectiveness": 0.7,
+      "avg_encounter_boost": 1.344,
+      "avg_treachery_damage": 1.74,
+      "expected_active_minions": 0.55,
+      "form_lock_cost_per_turn": 2.574,
+      "hero_form_value": 2.639,
+      "ae_form_value": 2.464
+    },
+    "villain_keyword_rates": {
+      "stalwart": {
+        "rate": 0.1429,
+        "count": 8,
+        "total": 56
+      },
+      "steady": {
+        "rate": 0.1429,
+        "count": 8,
+        "total": 56
+      },
+      "piercing": {
+        "rate": 0.0893,
+        "count": 5,
+        "total": 56
+      },
+      "overkill": {
+        "rate": 0.0893,
+        "count": 5,
+        "total": 56
+      }
+    }
+  },
+  "mechanic_values": {
+    "basic_powers": {
+      "basic_attack": {
+        "value": 0.766,
+        "unit": "ER per ATK point",
+        "formula": "ATK * damage_er",
+        "derivation": "Dealing 1 damage is worth 1.333 ER (from priced event cards).",
+        "example": "ATK 2 hero (e.g. Spider-Man) = 2 * 1.333 = 2.667 ER per use",
+        "confidence": "high"
+      },
+      "basic_thwart": {
+        "value": 0.879,
+        "unit": "ER per THW point",
+        "formula": "THW * threat_er",
+        "derivation": "Removing 1 threat is worth 1.0 ER (from priced event cards).",
+        "example": "THW 2 hero = 2 * 1.0 = 2.0 ER per use",
+        "confidence": "high"
+      },
+      "basic_defense_per_def": {
+        "value": 0.766,
+        "unit": "ER per DEF point",
+        "formula": "DEF * block_er",
+        "derivation": "Preventing 1 damage is worth 1.0 ER (symmetric with threat).",
+        "example": "DEF 2 hero defending 5 ATK attack: prevents 2 damage = 2.0 ER, takes 3",
+        "confidence": "high"
+      },
+      "basic_defense_full": {
+        "value": 2.302,
+        "unit": "ER per full villain attack defended",
+        "formula": "avg_villain_ATK * prevent_er",
+        "derivation": "Defending a full villain attack prevents 3.070 damage. Value = ER cost to prevent that damage through cards = 3.070 * prevent_er (0.75) = 2.302 ER.",
+        "confidence": "high"
+      },
+      "basic_recovery": {
+        "value": 0.804,
+        "unit": "ER per REC point (effective)",
+        "formula": "REC * heal_er * heal_effectiveness",
+        "derivation": "Healing 1 HP baseline = 1.148 ER. However, healing is only needed when damaged. Effectiveness factor = 0.7 (healing is valuable ~70% of the time in practice).",
+        "example": "REC 3 alter-ego = 3 * 1.148 * 0.7 = 2.41 ER effective",
+        "confidence": "medium",
+        "assumptions": [
+          "heal_effectiveness = 0.7"
+        ]
+      },
+      "change_form": {
+        "value": 0.0,
+        "unit": "ER",
+        "formula": "0 (free once per round)",
+        "derivation": "Changing form is free once per round. The cost is the opportunity cost of not having access to one form's powers (see Form Economy section).",
+        "confidence": "high"
+      }
+    },
+    "status_effects": {
+      "stun_villain": {
+        "value": 1.809,
+        "unit": "ER (game-wide average)",
+        "formula": "avg_villain_ATK * prevent_er * keyword_factor",
+        "derivation": "Stun cancels the villain's next attack, preventing 3.070 damage. Value = ER cost to prevent that damage through cards = 3.070 * prevent_er (0.75) = 2.302 ER. Keyword factor = 0.7857 (14.29% stalwart -> 0, 14.29% steady -> 0.5x). Result: 1.809 ER.",
+        "keyword_modifiers": {
+          "normal": "full value",
+          "steady": "0.5x (villain removes status instead of attacking)",
+          "stalwart": "0.0x (immune to stun)"
+        },
+        "confidence": "high"
+      },
+      "confuse_villain": {
+        "value": 1.885,
+        "unit": "ER (game-wide average)",
+        "formula": "avg_villain_SCH * threat_er * keyword_factor",
+        "derivation": "Confuse cancels the villain's next scheme, preventing 2.729 threat. Value = ER cost to remove that threat through cards = 2.729 * threat_er (0.879) = 2.399 ER. Keyword factor = 0.7857. Result: 1.885 ER.",
+        "keyword_modifiers": {
+          "normal": "full value",
+          "steady": "0.5x",
+          "stalwart": "0.0x (immune to confuse)"
+        },
+        "confidence": "high"
+      },
+      "stun_minion": {
+        "value": 1.32,
+        "unit": "ER",
+        "formula": "minion_avg_ATK * prevent_er",
+        "derivation": "Stun cancels a minion's next attack, preventing 1.76 damage. Value = 1.76 * prevent_er (0.75) = 1.320 ER.",
+        "confidence": "high"
+      },
+      "confuse_minion": {
+        "value": 1.064,
+        "unit": "ER",
+        "formula": "minion_avg_SCH * threat_er",
+        "derivation": "Confuse cancels a minion's next scheme, preventing 1.21 threat. Value = 1.21 * threat_er (0.879) = 1.064 ER.",
+        "confidence": "high"
+      },
+      "tough": {
+        "value": 2.097,
+        "unit": "ER (game-wide average)",
+        "formula": "avg_villain_ATK * prevent_er * piercing_factor",
+        "derivation": "Tough prevents ALL damage from one attack. Against an average villain attack (3.070 damage), value = ER cost to prevent that damage = 3.070 * prevent_er (0.75) = 2.302 ER. Piercing factor = 0.9107 (8.93% piercing -> tough = 0). Result: 2.097 ER.",
+        "confidence": "high"
+      },
+      "piercing": {
+        "value": 2.097,
+        "unit": "ER (counters tough status)",
+        "formula": "tough_value (piercing negates tough)",
+        "derivation": "Piercing bypasses tough status cards. Its value equals the tough value it negates: 2.097 ER per attack where tough would have been used.",
+        "note": "Primarily relevant for villain piercing vs player tough.",
+        "confidence": "medium"
+      }
+    },
+    "card_effects": {
+      "draw_1": {
+        "value": 1.277,
+        "unit": "ER per card",
+        "formula": "draw_market_price (weighted mean: 83 ER / 65 draws, 49 events)",
+        "derivation": "Drawing 1 card = 1.277 ER (market-weighted price from card pool data).",
+        "confidence": "high"
+      },
+      "draw_2": {
+        "value": 2.554,
+        "unit": "ER total for 2 cards",
+        "formula": "2 × draw_market_price",
+        "derivation": "Each card drawn is valued at flat market price. No optionality staircase.",
+        "confidence": "high"
+      },
+      "draw_3": {
+        "value": 3.831,
+        "unit": "ER total for 3 cards",
+        "formula": "3 × draw_market_price",
+        "derivation": "Flat pricing: each card = 1.277 ER.",
+        "confidence": "high"
+      },
+      "draw_4": {
+        "value": 5.108,
+        "unit": "ER total for 4 cards",
+        "formula": "4 × draw_market_price",
+        "derivation": "Flat pricing: each card = 1.277 ER.",
+        "confidence": "high"
+      },
+      "search_deck": {
+        "value": 2.0,
+        "unit": "ER",
+        "formula": "2.0 ER (specificity premium)",
+        "derivation": "Searching for a specific card is more valuable than drawing a random card because you get exactly what you need. Premium over draw = 2x.",
+        "confidence": "medium"
+      },
+      "search_put_into_play": {
+        "value": 2.5,
+        "unit": "ER",
+        "formula": "2.5 ER (saves cost + play action)",
+        "derivation": "Putting a card directly into play bypasses both the resource cost and the play action. More valuable than search alone.",
+        "confidence": "medium"
+      },
+      "search_top_x": {
+        "value": 0.75,
+        "unit": "ER",
+        "formula": "0.75 ER (limited selection pool)",
+        "derivation": "Searching only the top X cards has reduced value because the desired card may not be in the searched range.",
+        "confidence": "medium"
+      },
+      "ready_character": {
+        "value": 2.0,
+        "unit": "ER (general purpose)",
+        "formula": "2.0 ER",
+        "derivation": "Readying a character allows one additional use of a basic power or ability. Value approximates an average basic power use (ATK or THW). Ready for defense specifically is worth block_full_attack = 2.302 ER.",
+        "ready_for_defense": 2.302,
+        "confidence": "medium"
+      },
+      "heal_per_hp": {
+        "value": 0.804,
+        "unit": "ER per HP healed (effective)",
+        "formula": "heal_er * heal_effectiveness (1.148 * 0.7)",
+        "derivation": "Healing 1 HP = 1.148 ER baseline (data-driven). Effectiveness factor = 0.7 because healing is only useful when damaged. In practice, heroes take damage most rounds, but overhealing wastes the effect.",
+        "confidence": "high",
+        "assumptions": [
+          "heal_effectiveness = 0.7"
+        ]
+      },
+      "prevent_per_hp": {
+        "value": 0.525,
+        "unit": "ER per HP prevented (effective)",
+        "formula": "prevent_er * heal_effectiveness (0.75 * 0.7)",
+        "derivation": "Preventing 1 HP = 0.75 ER baseline (data-driven). Prevention is cheaper than healing per HP — blocking damage before it happens is far more efficient than recovering after. Effectiveness factor = 0.7.",
+        "confidence": "high",
+        "assumptions": [
+          "heal_effectiveness = 0.7"
+        ]
+      },
+      "discard_from_deck": {
+        "value": -0.5,
+        "unit": "ER per card (negative = bad for player)",
+        "formula": "-0.5 * draw_er",
+        "derivation": "Losing a card from the deck reduces future draw options. The factor of 0.5 accounts for the card not being in hand yet (probability of drawing it).",
+        "confidence": "low"
+      }
+    },
+    "keywords": {
+      "overkill": {
+        "value": 0.4,
+        "unit": "ER per point of excess damage potential",
+        "formula": "excess_damage * damage_er * P(excess_exists)",
+        "derivation": "Overkill converts excess damage beyond a minion's HP into hero damage. Average excess when attacking a minion with avg stats: small but nonzero. Baseline: ~0.4 ER per point of overkill potential (highly situational).",
+        "confidence": "low"
+      },
+      "retaliate": {
+        "value": 0.383,
+        "unit": "ER (average per retaliate instance)",
+        "formula": "avg_retaliate_X * damage_er * P(attacked)",
+        "derivation": "Retaliate deals 1.0 damage back to the attacker after being attacked. Valued at damage_er (0.766 ER/dmg) with ~50% probability of the character being attacked each turn. Minion retaliate rate: 8.2%.",
+        "confidence": "medium"
+      },
+      "quickstrike": {
+        "value": -1.348,
+        "unit": "ER (negative = damage to player)",
+        "formula": "-minion_avg_ATK * damage_er",
+        "derivation": "Quickstrike causes a minion to immediately attack when engaging a hero-form player. Average damage = 1.76 * 0.766 ER/dmg = 1.348 ER (negative for player).",
+        "confidence": "high"
+      },
+      "guard": {
+        "value": 2.302,
+        "unit": "ER (delay cost to player)",
+        "formula": "avg_villain_ATK * prevent_er (one turn of villain safety)",
+        "derivation": "Guard forces the player to attack the minion before the villain. This costs one turn of villain damage = 2.302 ER. The player must spend ~3.5 ER in damage to clear the guard minion.",
+        "confidence": "medium"
+      },
+      "patrol": {
+        "value": 2.399,
+        "unit": "ER per turn of patrol active",
+        "formula": "avg_villain_SCH * threat_er",
+        "derivation": "Patrol prevents thwarting the main scheme. Each turn patrol is active, the main scheme accumulates ~2.729 extra threat that can't be removed. = 2.399 ER/turn.",
+        "confidence": "high"
+      },
+      "surge": {
+        "value": -2.342,
+        "unit": "ER (negative = extra encounter card)",
+        "formula": "encounter_base_EV / (1 - surge_rate)",
+        "derivation": "Surge reveals an additional encounter card. The expected value of one encounter card (base, before surge chain) = -1.932 ER. With surge rate 17.5%, the chain EV = -1.932 / (1 - 0.175) = -2.342 ER.",
+        "confidence": "medium"
+      },
+      "accelerate": {
+        "value": -1.0,
+        "unit": "ER per round (negative for player)",
+        "formula": "-1.0 * threat_er",
+        "derivation": "Acceleration adds 1 threat to the main scheme each round. Each threat requires 1.0 ER of thwarting to remove.",
+        "confidence": "high"
+      },
+      "hazard": {
+        "value": -2.342,
+        "unit": "ER per round (negative for player)",
+        "formula": "= encounter_card_EV (deals 1 extra card to a player)",
+        "derivation": "Hazard deals one additional encounter card per hazard icon. Value = encounter card EV = -2.342 ER.",
+        "confidence": "medium"
+      },
+      "crisis": {
+        "value": -4.798,
+        "unit": "ER per round active (negative for player)",
+        "formula": "-avg_villain_SCH * threat_er * threat_accumulation_factor",
+        "derivation": "Crisis prevents removing threat from the main scheme by player cards. The main scheme accumulates threat each round that can't be dealt with except by encounter card effects. Factor of 2x because crisis affects both current and future thwarting.",
+        "confidence": "low"
+      },
+      "amplify": {
+        "value": -0.766,
+        "unit": "ER per activation (negative for player)",
+        "formula": "-1.0 * block_er",
+        "derivation": "Amplify adds +1 boost icon to all boost cards. Each boost icon adds +1 to villain ATK or SCH for that activation. This translates to +1 damage or threat = 0.766 ER per activation.",
+        "confidence": "high"
+      }
+    },
+    "ally_economy": {
+      "ally_attack_per_atk": {
+        "value": 0.766,
+        "unit": "ER per ATK point (before CD cost)",
+        "formula": "ATK * damage_er",
+        "derivation": "Ally attack deals damage valued at damage_er per point.",
+        "confidence": "high"
+      },
+      "ally_thwart_per_thw": {
+        "value": 0.879,
+        "unit": "ER per THW point (before CD cost)",
+        "formula": "THW * threat_er",
+        "derivation": "Ally thwart removes threat valued at threat_er per point.",
+        "confidence": "high"
+      },
+      "ally_block_full": {
+        "value": 3.299,
+        "unit": "ER per full villain attack absorbed",
+        "formula": "(block_value + ready_value) * (1 - overkill_rate)",
+        "derivation": "Ally chump-blocking absorbs the ENTIRE attack (2.302 ER of damage prevented) and saves the hero from exhausting (ready_value = 1.320 ER of basic power preserved). Penalized by Overkill: against overkill villains, excess damage bleeds to the identity. Overkill factor = 0.9107 (8.93% of villains have overkill). Result: (2.302 + 1.320) * 0.9107 = 3.299 ER.",
+        "note": "Ally takes all damage. Overkill bleeds excess to identity.",
+        "confidence": "high"
+      },
+      "consequential_damage_cost": {
+        "value": 0.372,
+        "unit": "ER per CD point (lifespan reduction)",
+        "formula": "CD / ally_HP * total_ally_value",
+        "derivation": "Each point of consequential damage reduces the ally's remaining uses. Average ally: 3.01 HP / 1.12 CD = 2.7 uses. CD cost per use = 1 / 2.7 = 0.372 of total ally value.",
+        "confidence": "medium"
+      },
+      "ally_slot_opportunity_cost": {
+        "value": 0.333,
+        "unit": "fraction of ally capacity per slot",
+        "formula": "1 / ally_limit",
+        "derivation": "With ally limit = 3, each slot represents 1/3 of total ally capacity. Playing a low-value ally costs the opportunity to play a higher-value one.",
+        "confidence": "medium"
+      },
+      "ally_tempo_tax": {
+        "value": 0.5,
+        "unit": "ER per extra HP beyond 1",
+        "formula": "0.5 ER/HP (CALIBRATED, see er_model.py TEMPO_TAX)",
+        "derivation": "Active tempo tax is in analytics/mathematical/er_model.py TEMPO_TAX. Each extra HP means the ally stays in play longer, delaying its block value. Calibrated: ~28% of per-turn block value.",
+        "confidence": "medium"
+      }
+    },
+    "resource_economy": {
+      "wild_resource": {
+        "value": 1.0,
+        "unit": "ER",
+        "formula": "1.0 ER (pays any cost)",
+        "derivation": "Wild resources can pay any resource requirement without restriction.",
+        "confidence": "high"
+      },
+      "typed_resource": {
+        "value": 0.95,
+        "unit": "ER",
+        "formula": "0.95 ER (slight restriction penalty)",
+        "derivation": "Energy/mental/physical resources are slightly less valuable than wild because they can't satisfy specific-type requirements outside their type. ~5% penalty from restriction.",
+        "confidence": "medium"
+      },
+      "double_resource_card": {
+        "value": 1.0,
+        "unit": "ER net gain",
+        "formula": "2.0 * wild_value - 1.0 (card itself) = 1.0 ER",
+        "derivation": "A card that generates 2 resources when discarded produces 2.0 ER of resources but costs 1.0 ER (the card itself). Net gain = 1.0 ER.",
+        "confidence": "high"
+      },
+      "resource_requirement_penalty": {
+        "value": 0.15,
+        "unit": "ER per requirement",
+        "formula": "~0.15 ER per specific resource type required",
+        "derivation": "Cards with 'Requirement (Resources)' need specific types to be played. This restriction slightly reduces their effective value because not all discard cards will satisfy the requirement.",
+        "confidence": "low"
+      }
+    },
+    "encounter_economy": {
+      "encounter_card_ev": {
+        "value": -1.932,
+        "unit": "ER (negative for player, per card)",
+        "formula": "sum(card_type_prob * type_avg_negative_value) for each encounter type",
+        "derivation": "Weighted by encounter card distribution:\n  Minion (27.5%): -(avg_atk * block_er + avg_sch * threat_er) = -(1.76*1.0 + 1.21*1.0) = -2.412\n  Treachery (32.1%): -1.74 * 0.8 = -1.333\n  Side Scheme (18.5%): -3.15*0.879 = -2.769\n  Attachment (18.6%): -1.500 (estimated)\n  Environment (3.3%): -1.500 (estimated)\nTotal base EV = -1.932 ER",
+        "confidence": "medium"
+      },
+      "surge_chain_ev": {
+        "value": -2.342,
+        "unit": "ER (per card including surge chain)",
+        "formula": "base_EV / (1 - surge_rate)",
+        "derivation": "Surge creates a geometric series: each card has 17.5% chance of revealing another. EV = base / (1 - rate). -1.932 / 0.825 = -2.342 ER.",
+        "confidence": "medium"
+      },
+      "boost_card_value": {
+        "value": 1.03,
+        "unit": "ER per boost card (negative for player)",
+        "formula": "avg_boost_augment * block_er",
+        "derivation": "Average boost adds 1.3 to villain ATK/SCH. Each point = 0.766 ER of additional damage/threat. = 1.030 ER.",
+        "confidence": "high"
+      },
+      "encounter_deck_cycle": {
+        "value": -1.0,
+        "unit": "ER per cycle (acceleration token cost)",
+        "formula": "-1.0 * threat_er",
+        "derivation": "Each time the encounter deck cycles, an acceleration token is placed. This adds 1 threat per round = 1.0 ER negative per round thereafter. In 2-player mode, the deck cycles ~2x faster (2 cards revealed per round), making this penalty more impactful.",
+        "confidence": "high"
+      }
+    },
+    "form_turn_economy": {
+      "hero_form_per_atk": {
+        "value": 0.766,
+        "unit": "ER per ATK point accessible",
+        "derivation": "Hero form grants access to ATK and THW basic powers."
+      },
+      "hero_form_per_thw": {
+        "value": 0.879,
+        "unit": "ER per THW point accessible"
+      },
+      "hero_form_per_def": {
+        "value": 0.766,
+        "unit": "ER per DEF point for defending"
+      },
+      "alter_ego_form_per_rec": {
+        "value": 0.7,
+        "unit": "ER per REC point (effective)",
+        "derivation": "Alter-ego form grants recovery. Same 0.7 effectiveness factor as basic_recovery."
+      },
+      "change_form_opportunity_cost": {
+        "value": 0.0,
+        "unit": "ER",
+        "formula": "0 (once per round is free)",
+        "derivation": "Changing form once per round is free. The opportunity cost is NOT being in the other form. Hero form value = ATK*1.333 + THW*1.0. Alter-ego form value = REC*0.7 + alter-ego ability value.",
+        "example": "Spider-Man: hero = 2*1.333 + 2*1.0 = 4.667, alter-ego = 3*0.7 = 2.1. Switching cost = 0, but staying alter-ego costs 4.667 - 2.1 = 2.567 ER/turn in lost hero value."
+      },
+      "avg_hero_form_value": {
+        "value": 2.639,
+        "unit": "ER per turn (average hero)",
+        "formula": "avg_ATK * damage_er + avg_THW * threat_er",
+        "derivation": "1.69 * 0.766 + 1.53 * 0.879 = 2.639"
+      },
+      "avg_alter_ego_form_value": {
+        "value": 2.464,
+        "unit": "ER per turn (average alter-ego)",
+        "formula": "avg_REC * heal_effectiveness",
+        "derivation": "3.52 * 0.7 = 2.464 (before alter-ego ability value)",
+        "note": "Alter-ego abilities add variable value not captured here."
+      }
+    },
+    "minion_spawn_costs": {
+      "encounter_minion": {
+        "avg_hp": 4.53,
+        "clearance_cost_er": 3.47,
+        "threat_per_attack_er": 2.412,
+        "expected_attacks": 1,
+        "total_cost_er": 5.882,
+        "derivation": "Cost of an encounter minion spawned into play:\n  Clearance: avg_hp * damage_er = 4.53 * 0.766 = 3.470 ER\n  Threat from 1 attack (spawns on your turn, attacks next villain phase): ATK*block_er + SCH*threat_er = 1.76*0.8 + 1.21*0.9 = 2.412 ER\n  Total = clearance + 1 attack = 5.882 ER",
+        "confidence": "medium",
+        "assumptions": [
+          "Spawns on player's turn → minion attacks once before being killed",
+          "Player can partially deal with minion using remaining hand resources"
+        ]
+      },
+      "nemesis_minion": {
+        "avg_hp": 4.43,
+        "clearance_cost_er": 3.393,
+        "threat_per_attack_er": 2.575,
+        "expected_attacks": 1,
+        "total_cost_er": 5.969,
+        "derivation": "Cost of a nemesis minion spawned into play:\n  Clearance: avg_hp * damage_er = 4.43 * 0.766 = 3.393 ER\n  Threat from 1 attack: ATK*block_er + SCH*threat_er = 1.87*0.8 + 1.30*0.9 = 2.575 ER\n  Total = clearance + 1 attack = 5.969 ER",
+        "confidence": "medium",
+        "assumptions": [
+          "Spawns on player's turn → minion attacks once before being killed"
+        ]
+      }
+    }
+  }
+}

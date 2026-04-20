@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Crisis Interdiction",
+    "text_length": 147,
+    "parsed_damages": 0,
+    "parsed_threats": 2,
+    "damage_targets": [],
+    "threat_target": "scheme",
+    "self_costs": {
+      "threat": 0,
+      "discard": 0,
+      "sacrifice": 0,
+      "exhaust": 0
+    }
+  },
+  {
+    "name": "In Harm's Way",
+    "text_length": 94,
+    "parsed_damages": 0,
+    "parsed_threats": 1,
+    "damage_targets": [],
+    "threat_target": "scheme",
+    "self_costs": {
+      "threat": 0,
+      "discard": 0,
+      "sacrifice": 0,
+      "exhaust": 0
+    }
+  },
+  {
+    "name": "Noble Sacrifice",
+    "text_length": 156,
+    "parsed_damages": 0,
+    "parsed_threats": 0,
+    "damage_targets": [],
+    "threat_target": "",
+    "self_costs": {
+      "threat": 0,
+      "discard": 0,
+      "sacrifice": 0,
+      "exhaust": 0
+    }
+  },
+  {
+    "name": "Go All Out",
+    "text_length": 200,
+    "parsed_damages": 0,
+    "parsed_threats": 0,
+    "damage_targets": [],
+    "threat_target": "",
+    "self_costs": {
+      "threat": 0,
+      "discard": 0,
+      "sacrifice": 0,
+      "exhaust": 0
+    }
+  },
+  {
+    "name": "Arctic Attack",
+    "text_length": 172,
+    "parsed_damages": 2,
+    "parsed_threats": 0,
+    "damage_targets": [],
+    "threat_target": "",
+    "self_costs": {
+      "threat": 0,
+      "discard": 0,
+      "sacrifice": 0,
+      "exhaust": 0
+    }
+  }
+]

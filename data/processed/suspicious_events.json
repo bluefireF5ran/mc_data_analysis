@@ -1,0 +1,2540 @@
+{
+  "total_suspicious": 217,
+  "events": [
+    {
+      "name": "Razor Dive",
+      "cost": 3.0,
+      "score": 6.8727599999999995,
+      "ratio": 1.7181899999999999,
+      "num_effects": 3,
+      "effects": {
+        "damage": 5.07276,
+        "keyword_grants": 0.5,
+        "": 1.0
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 6 damage to an enemy. If you are Archangel, this attack gains overkill and piercing."
+    },
+    {
+      "name": "Bombs Away",
+      "cost": 2.0,
+      "score": 4.495,
+      "ratio": 1.4983333333333333,
+      "num_effects": 1,
+      "effects": {
+        "damage": 4.495
+      },
+      "text": "<b>Hero Action</b>: Exhaust an [[AERIAL]] character you control and choose a player \u2192 deal 3 damage to the villain and each minion engaged with that player."
+    },
+    {
+      "name": "Giant Stomp",
+      "cost": 3.0,
+      "score": 5.06583,
+      "ratio": 1.2664575,
+      "num_effects": 1,
+      "effects": {
+        "damage": 6.622
+      },
+      "text": "Play only if you are in [[Giant]] hero form.\n<b>Hero Action</b> <i>(attack)</i>: Deal 1 damage to each minion. Deal 8 damage to an enemy."
+    },
+    {
+      "name": "Hive Mind",
+      "cost": 2.0,
+      "score": 2.7530200000000002,
+      "ratio": 0.9176733333333335,
+      "num_effects": 2,
+      "effects": {
+        "threat": 1.734,
+        "event_threat_boost": 1.734
+      },
+      "text": "Play only if you are in [[Tiny]] hero form.\n<b>Hero Action</b> <i>(thwart)</i>: Remove 2 threat from a scheme. Remove 1 additional threat from that scheme for each Army of Ants support you control."
+    },
+    {
+      "name": "Swarm Tactics",
+      "cost": 1.0,
+      "score": 1.4976550000000002,
+      "ratio": 0.7488275000000001,
+      "num_effects": 2,
+      "effects": {
+        "ready": 1.327,
+        "form_flip": 0.5
+      },
+      "text": "Team-Up (Ant-Man and Wasp). Max 1 per deck.\n<b>Hero Action:</b> Change to your other hero form. Ready your hero."
+    },
+    {
+      "name": "Muster Courage",
+      "cost": 3.0,
+      "score": 3.056168017857143,
+      "ratio": 0.7640420044642857,
+      "num_effects": 2,
+      "effects": {
+        "damage": 1.464,
+        "tough": 1.4921680178571428
+      },
+      "text": "Play only if your identity has the [[Avenger]] trait.\n<b>Hero Action:</b> Give up to X friendly characters a tough status card (to a maximum of 3 characters), where X is equal to the villain's stage number."
+    },
+    {
+      "name": "Concussive Blast",
+      "cost": 3.0,
+      "score": 5.818999999999999,
+      "ratio": 1.4547499999999998,
+      "num_effects": 2,
+      "effects": {
+        "damage": 4.3919999999999995,
+        "ready": 1.327
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 6 damage to an enemy. If you paid for this event with a resource card, ready Bishop."
+    },
+    {
+      "name": "Command Authority",
+      "cost": 2.0,
+      "score": 3.978,
+      "ratio": 1.326,
+      "num_effects": 2,
+      "effects": {
+        "threat": 2.601,
+        "draw": 1.277
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 3 threat from a scheme. If you paid for this event with a resource card, draw 1 card."
+    },
+    {
+      "name": "Suit Up",
+      "cost": 2.0,
+      "score": 2.5480000000000005,
+      "ratio": 0.8493333333333335,
+      "num_effects": 2,
+      "effects": {
+        "search": 2.0,
+        "recursion": 1.2
+      },
+      "text": "<b>Alter-Ego Action</b>: Search your deck and discard pile for an ally and an upgrade that can be attached to that ally. Add them to your hand. <i>(Shuffle.)</i>"
+    },
+    {
+      "name": "Stepping Disc",
+      "cost": 1.0,
+      "score": 1.327,
+      "ratio": 0.6635,
+      "num_effects": 1,
+      "effects": {
+        "ready": 1.327
+      },
+      "text": "<b>Hero Action</b>: Ready your hero. Choose a Magik card in your discard pile not named Stepping Disc and put it on top of your deck."
+    },
+    {
+      "name": "Soul Strike",
+      "cost": 2.0,
+      "score": 4.172320571428571,
+      "ratio": 1.3907735238095238,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.928,
+        "stun": 1.1443205714285714
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy. If the top card of your deck has a [physical] or [wild] resource icon, stun that enemy."
+    },
+    {
+      "name": "All-Points Bulletin",
+      "cost": 2.0,
+      "score": 2.601,
+      "ratio": 0.867,
+      "num_effects": 1,
+      "effects": {
+        "threat": 2.601
+      },
+      "text": "<b>Hero Action</b>: For each [[S.H.I.E.L.D.]] support you control, choose:\n\u2022 Remove 1 threat from a scheme.\n\u2022 Deal 1 damage to an enemy."
+    },
+    {
+      "name": "The Hard Call",
+      "cost": 2.0,
+      "score": 4.495,
+      "ratio": 1.4983333333333333,
+      "num_effects": 1,
+      "effects": {
+        "damage": 4.495
+      },
+      "text": "<b>Hero Action</b>: Discard a [[S.H.I.E.L.D.]] support you control \u2192 deal X damage to each enemy, where X is the printed cost of the discarded support."
+    },
+    {
+      "name": "Spray Fire",
+      "cost": 3.0,
+      "score": 4.895,
+      "ratio": 1.22375,
+      "num_effects": 2,
+      "effects": {
+        "damage": 4.495,
+        "keyword_grants": 0.3
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Choose a player. Deal 3 damage to the villain and each minion engaged with that player. This attack gains ranged."
+    },
+    {
+      "name": "Covert Ops",
+      "cost": 3.0,
+      "score": 6.723130407142857,
+      "ratio": 1.6807826017857141,
+      "num_effects": 3,
+      "effects": {
+        "threat": 3.468,
+        "confuse": 1.6731304071428572,
+        "remove_status": 1.282
+      },
+      "text": "<b>Action</b> <i>(thwart)</i>: Remove 4 threat from a scheme. Confuse the villain."
+    },
+    {
+      "name": "Dance of Death",
+      "cost": 3.0,
+      "score": 4.3919999999999995,
+      "ratio": 1.0979999999999999,
+      "num_effects": 1,
+      "effects": {
+        "damage": 4.3919999999999995
+      },
+      "text": "<b>Hero Action</b>: Make the following 3 attacks in order:\n- Deal 1 damage to an enemy.\n- Deal 2 damage to an enemy.\n- Deal 3 damage to an enemy."
+    },
+    {
+      "name": "Stealth Strike",
+      "cost": 3.0,
+      "score": 4.762,
+      "ratio": 1.1905,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.928,
+        "threat": 1.734
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy. If that enemy is defeated by this attack, remove 2 threat from a scheme."
+    },
+    {
+      "name": "Heroic Strike",
+      "cost": 3.0,
+      "score": 5.636320571428571,
+      "ratio": 1.4090801428571427,
+      "num_effects": 2,
+      "effects": {
+        "damage": 4.3919999999999995,
+        "stun": 1.1443205714285714
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 6 damage to an enemy. If you paid for this card using a [physical] resource, stun that enemy."
+    },
+    {
+      "name": "Swinging Web Kick",
+      "cost": 3.0,
+      "score": 5.856,
+      "ratio": 1.464,
+      "num_effects": 1,
+      "effects": {
+        "damage": 5.856
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 8 damage to an enemy."
+    },
+    {
+      "name": "Crisis Interdiction",
+      "cost": 2.0,
+      "score": 3.468,
+      "ratio": 1.156,
+      "num_effects": 1,
+      "effects": {
+        "threat": 3.468
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 2 threat from a scheme. Then, if you have the [[Aerial]] trait, remove 2 threat from a different scheme."
+    },
+    {
+      "name": "Photonic Blast",
+      "cost": 3.0,
+      "score": 5.037,
+      "ratio": 1.25925,
+      "num_effects": 2,
+      "effects": {
+        "damage": 3.66,
+        "draw": 1.277
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 5 damage to an enemy. If you paid for this card using a [energy] resource, draw 1 card."
+    },
+    {
+      "name": "Ground Stomp",
+      "cost": 2.0,
+      "score": 1.498,
+      "ratio": 0.49933333333333335,
+      "num_effects": 1,
+      "effects": {
+        "damage": 1.498
+      },
+      "text": "<b>Hero Action</b>: Deal 1 damage to each enemy."
+    },
+    {
+      "name": "Split Personality",
+      "cost": 3.0,
+      "score": 3.154,
+      "ratio": 0.7885,
+      "num_effects": 2,
+      "effects": {
+        "hand_redraw": 2.554,
+        "form_flip": 0.5
+      },
+      "text": "<b>Action</b>: Change your form <i>(flip your identity card)</i>. Then, draw up to your printed hand size."
+    },
+    {
+      "name": "Supersonic Punch",
+      "cost": 2.0,
+      "score": 4.3919999999999995,
+      "ratio": 1.4639999999999997,
+      "num_effects": 1,
+      "effects": {
+        "damage": 4.3919999999999995
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy (8 damage instead if you have the [[Aerial]] trait)."
+    },
+    {
+      "name": "Ancestral Knowledge",
+      "cost": 1.0,
+      "score": 1.1475,
+      "ratio": 0.57375,
+      "num_effects": 1,
+      "effects": {
+        "deck_recovery": 1.5
+      },
+      "text": "<b>Alter-Ego Action</b>: Choose up to 3 different cards in your discard pile and shuffle them into your deck."
+    },
+    {
+      "name": "Uppercut",
+      "cost": 3.0,
+      "score": 3.66,
+      "ratio": 0.915,
+      "num_effects": 1,
+      "effects": {
+        "damage": 3.66
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 5 damage to an enemy."
+    },
+    {
+      "name": "For Justice!",
+      "cost": 2.0,
+      "score": 2.601,
+      "ratio": 0.867,
+      "num_effects": 1,
+      "effects": {
+        "threat": 2.601
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 3 threat from a scheme (4 threat instead if you paid for this card using a [mental] resource)."
+    },
+    {
+      "name": "Lead from the Front",
+      "cost": 2.0,
+      "score": 3.298,
+      "ratio": 1.0993333333333333,
+      "num_effects": 2,
+      "effects": {
+        "hero_atk_boost": 1.464,
+        "hero_thw_boost": 1.734
+      },
+      "text": "<b>Hero Action</b>: Choose a player. Each character that player controls gets +1 THW and +1 ATK until the end of the phase."
+    },
+    {
+      "name": "Haymaker",
+      "cost": 2.0,
+      "score": 2.1959999999999997,
+      "ratio": 0.7319999999999999,
+      "num_effects": 1,
+      "effects": {
+        "damage": 2.1959999999999997
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 3 damage to an enemy."
+    },
+    {
+      "name": "Coup de Gr\u00e2ce",
+      "cost": 2.0,
+      "score": 2.8186,
+      "ratio": 0.9395333333333333,
+      "num_effects": 1,
+      "effects": {
+        "defeat_minion": 3.316
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Defeat a non-[[Elite]] minion with an upgrade attached. Ignore any \"<b>When Defeated</b>\" abilities on that minion."
+    },
+    {
+      "name": "Savage Strike",
+      "cost": 3.0,
+      "score": 6.329000000000001,
+      "ratio": 1.5822500000000002,
+      "num_effects": 3,
+      "effects": {
+        "hero_atk_boost": 4.392,
+        "extra_activation": 1.237,
+        "keyword_grants": 0.4
+      },
+      "text": "<b>Hero Interrupt</b>: When you make a basic attack, you get +6 ATK for this attack. This attack gains piercing."
+    },
+    {
+      "name": "Shapeshifter Strike",
+      "cost": 2.0,
+      "score": 4.33895,
+      "ratio": 1.4463166666666665,
+      "num_effects": 2,
+      "effects": {
+        "damage": 3.66,
+        "ready": 1.327
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 5 damage to an enemy. Ready your [[Shapeshift]] upgrade."
+    },
+    {
+      "name": "Impersonation",
+      "cost": 2.0,
+      "score": 4.068,
+      "ratio": 1.3559999999999999,
+      "num_effects": 2,
+      "effects": {
+        "threat": 3.468,
+        "form_flip": 0.5
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 4 threat from a scheme. If this removes the last threat from that scheme, you may change to alter-ego form."
+    },
+    {
+      "name": "\"I Can Do This All Day\"",
+      "cost": 1.0,
+      "score": 0.663,
+      "ratio": 0.3315,
+      "num_effects": 1,
+      "effects": {
+        "ready": 0.663
+      },
+      "text": "<b>Hero Interrupt</b> <i>(defense)</i>: When an enemy attacks, declare your hero as the defender without exhausting them."
+    },
+    {
+      "name": "The Futurist",
+      "cost": 2.0,
+      "score": 2.778,
+      "ratio": 0.926,
+      "num_effects": 2,
+      "effects": {
+        "threat": 1.734,
+        "cancel_boost": 0.944
+      },
+      "text": "<b>Action</b>: Your Iron Man leader schemes. Do not give him a boost card for this activation."
+    },
+    {
+      "name": "Target Lock",
+      "cost": 2.0,
+      "score": 4.236,
+      "ratio": 1.412,
+      "num_effects": 2,
+      "effects": {
+        "damage": 1.464,
+        "remove_attachment": 2.672
+      },
+      "text": "<b>Action</b>: Your Iron Man leader attacks the enemy leader. If you spent a [mental] resource to pay for this event, choose an attachment on the enemy leader with the text \"<b>Hero Response</b>\" or \"<b>Hero Interrupt</b>\" and discard it."
+    },
+    {
+      "name": "You Started This",
+      "cost": 2.0,
+      "score": 3.7832270285714285,
+      "ratio": 1.2610756761904762,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.1959999999999997,
+        "confuse": 1.4872270285714286
+      },
+      "text": "<b>Action</b>: Your Captain Marvel leader attacks the enemy leader. If you spent a [energy] resource to pay for this event, confuse the enemy leader."
+    },
+    {
+      "name": "Fighting Dirty",
+      "cost": 2.0,
+      "score": 3.4403205714285714,
+      "ratio": 1.1467735238095238,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.1959999999999997,
+        "stun": 1.1443205714285714
+      },
+      "text": "<b>Action</b>: Your Captain America leader attacks the enemy leader. If you spent a [physical] resource to pay for this event, stun the enemy leader."
+    },
+    {
+      "name": "Recruited by Cap",
+      "cost": 3.0,
+      "score": 6.784,
+      "ratio": 1.696,
+      "num_effects": 1,
+      "effects": {
+        "leader_minion_move": 6.784
+      },
+      "text": "<b>Action<b/>: Choose a minion engaged with you and choose a player on the enemy team. That minion engages that player."
+    },
+    {
+      "name": "Double Agent",
+      "cost": 2.0,
+      "score": 3.468,
+      "ratio": 1.156,
+      "num_effects": 1,
+      "effects": {
+        "threat": 3.468
+      },
+      "text": "<b>Action</b>: Remove 2 threat from the main scheme. Place 2 threat on your leader's main scheme."
+    },
+    {
+      "name": "Spider-Blast",
+      "cost": 2.0,
+      "score": 3.0512270285714287,
+      "ratio": 1.0170756761904762,
+      "num_effects": 2,
+      "effects": {
+        "damage": 1.464,
+        "confuse": 1.4872270285714286
+      },
+      "text": "<b>Action</b>: Your Spider-Woman leader attacks the enemy leader. If you spent a [mental] resource to pay for this event, confuse the enemy leader."
+    },
+    {
+      "name": "Ricochet Beam",
+      "cost": 2.0,
+      "score": 4.3919999999999995,
+      "ratio": 1.4639999999999997,
+      "num_effects": 1,
+      "effects": {
+        "damage": 4.3919999999999995
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 3 damage to an enemy. Deal 3 damage to an enemy with an upgrade attached."
+    },
+    {
+      "name": "Tactical Brilliance",
+      "cost": 2.0,
+      "score": 3.3308500000000003,
+      "ratio": 1.1102833333333335,
+      "num_effects": 2,
+      "effects": {
+        "threat": 2.601,
+        "recursion": 1.2
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 3 threat from a scheme. Choose a [[TACTIC]] card in your discard pile and add it to your hand."
+    },
+    {
+      "name": "\"Yoo-Hoo!\"",
+      "cost": 1.0,
+      "score": 1.384,
+      "ratio": 0.692,
+      "num_effects": 2,
+      "effects": {
+        "threat": 5.202,
+        "self_damage_cost": -3.918
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Take any amount of damage up to your remaining hit points \u2192 remove an equal amount of threat from a scheme."
+    },
+    {
+      "name": "This Card is Fire",
+      "cost": 3.0,
+      "score": 7.32,
+      "ratio": 1.83,
+      "num_effects": 1,
+      "effects": {
+        "damage_sustained": 7.32
+      },
+      "text": "<b>Forced Response</b>: After your turn ends, if this card is in your hand, take 1 damage.\n<b>Hero Action</b> <i>(attack)</i>: Deal X damage to an enemy. X is the amount of damage you have sustained."
+    },
+    {
+      "name": "Cutupper",
+      "cost": 3.0,
+      "score": 4.904320571428571,
+      "ratio": 1.2260801428571428,
+      "num_effects": 2,
+      "effects": {
+        "damage": 3.66,
+        "stun": 1.1443205714285714
+      },
+      "text": "Max 1 per deck.\n<b>Hero Action</b> <i>(attack)</i>: Deal 5 damage to an enemy. Stun that enemy."
+    },
+    {
+      "name": "Mulligan",
+      "cost": 3.0,
+      "score": 2.554,
+      "ratio": 0.6385,
+      "num_effects": 1,
+      "effects": {
+        "hand_redraw": 2.554
+      },
+      "text": "You cannot play this card if you have played another card this phase.\n<b>Action</b>: Discard your hand. Draw a new hand. <i>(Draw up to your hand size.)</i>"
+    },
+    {
+      "name": "Intimidation",
+      "cost": 1.0,
+      "score": 1.734,
+      "ratio": 0.867,
+      "num_effects": 1,
+      "effects": {
+        "threat": 1.734
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove X threat from a scheme, where X is equal to your ATK."
+    },
+    {
+      "name": "Knife Leap",
+      "cost": 3.0,
+      "score": 5.697,
+      "ratio": 1.42425,
+      "num_effects": 3,
+      "effects": {
+        "hero_atk_boost": 3.66,
+        "extra_activation": 1.237,
+        "keyword_grants": 0.5
+      },
+      "text": "Reduce the cost to play this card by 1 for each vengeance counter on Drax.\n<b>Hero Interrupt</b>: When you make a basic attack, you get +5 ATK for that attack. That attack gains overkill and piercing."
+    },
+    {
+      "name": "Deflection",
+      "cost": 2.0,
+      "score": 2.965,
+      "ratio": 0.9883333333333333,
+      "num_effects": 1,
+      "effects": {
+        "prevent": 2.965
+      },
+      "text": "<b>Hero Interrupt</b>: When an identity would take any amount of damage from an attack, prevent up to 5 of that damage. Discard cards from the top of your deck equal to the amount prevented this way."
+    },
+    {
+      "name": "Hard Knocks",
+      "cost": 3.0,
+      "score": 4.520168017857142,
+      "ratio": 1.1300420044642856,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.928,
+        "tough": 1.4921680178571428
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy. If that enemy is defeated by this attack, give your hero a tough status card."
+    },
+    {
+      "name": "Subdue",
+      "cost": 1.0,
+      "score": 1.601,
+      "ratio": 0.8005,
+      "num_effects": 1,
+      "effects": {
+        "prevent": 1.601
+      },
+      "text": "<b>Hero Interrupt</b>: When an enemy initiates an attack, that enemy gets -3 ATK for that attack."
+    },
+    {
+      "name": "\"Think Fast!\"",
+      "cost": 1.0,
+      "score": 1.6731304071428572,
+      "ratio": 0.8365652035714286,
+      "num_effects": 1,
+      "effects": {
+        "confuse": 1.6731304071428572
+      },
+      "text": "Play only if your identity has the [[guardian]] trait.\n<b>Hero Action</b>: Take 1 damage. Confuse the villain."
+    },
+    {
+      "name": "Magic Blast",
+      "cost": 3.0,
+      "score": 8.0555476,
+      "ratio": 2.0138869,
+      "num_effects": 3,
+      "effects": {
+        "damage": 5.124,
+        "stun": 1.1443205714285714,
+        "confuse": 1.4872270285714286
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 5 damage to an enemy and discard the top card of your deck. If that card's printed resource has:\n[physical] - Stun that enemy.\n[energy] - Deal 2 damage to that enemy.\n[mental] - Confuse that enemy.\n[wild] - All of the above."
+    },
+    {
+      "name": "Momentum Shift",
+      "cost": 2.0,
+      "score": 3.7640000000000002,
+      "ratio": 1.2546666666666668,
+      "num_effects": 2,
+      "effects": {
+        "damage": 1.464,
+        "heal": 2.2
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Heal 2 damage from your hero \u2192 deal 2 damage to an enemy."
+    },
+    {
+      "name": "Seven Rings of Raggadorr",
+      "cost": 1.0,
+      "score": 1.2683428151785714,
+      "ratio": 0.6341714075892857,
+      "num_effects": 1,
+      "effects": {
+        "tough": 1.4921680178571428
+      },
+      "text": "<b>Special</b>: Give up to 3 characters each a tough status card. Place this card in the [[Invocation]] deck discard pile."
+    },
+    {
+      "name": "Bird of Prey",
+      "cost": 2.0,
+      "score": 4.491999999999999,
+      "ratio": 1.497333333333333,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.928,
+        "event_damage_boost": 1.464
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy. You may discard the top card of the encounter deck to deal 1 additional damage to that enemy for each icon ([star] and [boost]) in the discarded card's boost area."
+    },
+    {
+      "name": "Bird's-Eye View",
+      "cost": 2.0,
+      "score": 4.435,
+      "ratio": 1.4783333333333333,
+      "num_effects": 2,
+      "effects": {
+        "threat": 2.601,
+        "event_threat_boost": 1.734
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 3 threat from a scheme. You may discard the top card of the encounter deck to remove 1 additional threat from that scheme for each icon ([star] and [boost]) in the discarded card's boost area."
+    },
+    {
+      "name": "Strength in Diversity",
+      "cost": 2.0,
+      "score": 2.3958500000000003,
+      "ratio": 0.7986166666666668,
+      "num_effects": 2,
+      "effects": {
+        "threat": 2.601,
+        "alliance": 0.1
+      },
+      "text": "Alliance.\n<b>Hero Action</b>: For each different [[Trait]] on friendly characters in play, choose:\n\u2022 Remove 1 threat from a scheme.\n\u2022 Deal 1 damage to an enemy."
+    },
+    {
+      "name": "Royal Flush",
+      "cost": 3.0,
+      "score": 5.223999999999999,
+      "ratio": 1.3059999999999998,
+      "num_effects": 2,
+      "effects": {
+        "damage": 4.3919999999999995,
+        "charge_counter": 0.732
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Place 1 charge counter on Gambit. Deal 0 damage to an enemy. Deal 0 damage to an enemy. Deal 0 damage to an enemy."
+    },
+    {
+      "name": "Breaking and Entering",
+      "cost": 2.0,
+      "score": 2.601,
+      "ratio": 0.867,
+      "num_effects": 1,
+      "effects": {
+        "threat": 2.601
+      },
+      "text": "Play only if your identity has the [[SPY]] or [[THIEF]] trait.\n<b>Action</b> <i>(thwart)</i>: Remove 3 threat from a scheme."
+    },
+    {
+      "name": "Decisive Blow",
+      "cost": 2.0,
+      "score": 4.3919999999999995,
+      "ratio": 1.4639999999999997,
+      "num_effects": 1,
+      "effects": {
+        "damage": 4.3919999999999995
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy (7 damage instead if you have played a [[thwart]] event this turn)."
+    },
+    {
+      "name": "Forward Momentum",
+      "cost": 2.0,
+      "score": 2.601,
+      "ratio": 0.867,
+      "num_effects": 1,
+      "effects": {
+        "threat": 2.601
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 3 threat from a scheme (5 threat instead if you have played an [[attack]] event this turn)."
+    },
+    {
+      "name": "Clobber",
+      "cost": 2.0,
+      "score": 3.5959999999999996,
+      "ratio": 1.1986666666666665,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.1959999999999997,
+        "recursion": 1.3
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 3 damage to an enemy. If this is the first card you have played this round, return this card to your hand."
+    },
+    {
+      "name": "Impede",
+      "cost": 2.0,
+      "score": 4.0009999999999994,
+      "ratio": 1.3336666666666666,
+      "num_effects": 2,
+      "effects": {
+        "threat": 2.601,
+        "recursion": 1.3
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 3 threat from the main scheme. If this is the first card you have played this round, return this card to your hand."
+    },
+    {
+      "name": "Hit and Run",
+      "cost": 3.0,
+      "score": 3.298,
+      "ratio": 0.8245,
+      "num_effects": 2,
+      "effects": {
+        "damage": 1.464,
+        "threat": 1.734
+      },
+      "text": "<b>Hero Action</b> <i>(attack/thwart)</i>: Deal 2 damage to an enemy. Remove 2 threat from a scheme."
+    },
+    {
+      "name": "Pivotal Moment",
+      "cost": 2.0,
+      "score": 2.928,
+      "ratio": 0.976,
+      "num_effects": 1,
+      "effects": {
+        "damage": 2.928
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 2 damage to the villain (5 damage instead if there is no threat on the main scheme)."
+    },
+    {
+      "name": "True Grit",
+      "cost": 1.0,
+      "score": 1.464,
+      "ratio": 0.732,
+      "num_effects": 1,
+      "effects": {
+        "damage": 1.464
+      },
+      "text": "<b>Response</b> <i>(thwart)</i>: After your hero defends against an enemy attack, remove threat from a scheme equal to your hero's THW."
+    },
+    {
+      "name": "\"I am Groot\"",
+      "cost": 3.0,
+      "score": 5.202,
+      "ratio": 1.3005,
+      "num_effects": 1,
+      "effects": {
+        "threat": 5.202
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove threat from a scheme equal to the number of growth counters on Groot."
+    },
+    {
+      "name": "Fighting Fit",
+      "cost": 2.0,
+      "score": 2.928,
+      "ratio": 0.976,
+      "num_effects": 1,
+      "effects": {
+        "damage": 2.928
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 2 damage to the villain (5 damage instead if your hero's remaining hit points are equal to or greater than your hero's starting hit points)."
+    },
+    {
+      "name": "Reload",
+      "cost": 1.0,
+      "score": 1.275,
+      "ratio": 0.6375,
+      "num_effects": 1,
+      "effects": {
+        "ready": 1.5
+      },
+      "text": "<b>Hero Action</b>: Ready each [[tech]] upgrade you control."
+    },
+    {
+      "name": "Schadenfreude",
+      "cost": 2.0,
+      "score": 3.3000000000000003,
+      "ratio": 1.1,
+      "num_effects": 1,
+      "effects": {
+        "heal": 3.3000000000000003
+      },
+      "text": "<b>Hero Action</b>: Until the end of the turn, heal 2 damage from Rocket Raccoon each time you deal any amount of damage to an enemy."
+    },
+    {
+      "name": "Defy Danger",
+      "cost": 1.0,
+      "score": 0.944,
+      "ratio": 0.472,
+      "num_effects": 1,
+      "effects": {
+        "damage_equals_boost": 0.944
+      },
+      "text": "Unit Cost 3.\n<b>Hero Action</b> <i>(attack)</i>: Deal 5 damage to an enemy and discard the top card of the encounter deck? Take 1 damage for each boost icon <i>(</i>[boost]<i>)</i> discarded this way."
+    },
+    {
+      "name": "The Gift of Battle",
+      "cost": 3.0,
+      "score": 3.111,
+      "ratio": 0.77775,
+      "num_effects": 1,
+      "effects": {
+        "damage": 3.66
+      },
+      "text": "Reduce the cost to play this card by 1 for each [[Gift]] card you control.\n<b>Hero Action</b> <i>(attack)</i>: Deal 5 damage to an enemy."
+    },
+    {
+      "name": "Son of Zeus",
+      "cost": 2.0,
+      "score": 3.6447197946428567,
+      "ratio": 1.2149065982142855,
+      "num_effects": 3,
+      "effects": {
+        "tough": 1.657964464285714,
+        "draw": 1.277,
+        "ready": 1.0
+      },
+      "text": "<b>Hero Action</b>: Ready Hercules. If you control at least:\n\u2022 1 [[Gift]] card, ready an identity-specific upgrade you control.\n\u2022 2 [[Gift]] cards, gain a tough status card.\n\u2022 3 [[Gift]] cards, draw 1 card."
+    },
+    {
+      "name": "Wisdom of Athena",
+      "cost": 3.0,
+      "score": 2.9478,
+      "ratio": 0.73695,
+      "num_effects": 1,
+      "effects": {
+        "threat": 3.468
+      },
+      "text": "Reduce the cost to play this card by 1 for each [[Gift]] card you control.\n<b>Hero Action</b> <i>(thwart)</i>: Remove 4 threat from a scheme."
+    },
+    {
+      "name": "Hulk Smash",
+      "cost": 3.0,
+      "score": 9.357000000000001,
+      "ratio": 2.3392500000000003,
+      "num_effects": 3,
+      "effects": {
+        "hero_atk_boost": 7.32,
+        "extra_activation": 1.237,
+        "keyword_grants": 0.5
+      },
+      "text": "<b>Hero Interrupt</b>: When you make a basic attack, you get +10 ATK for that attack. If you paid for this card using only [physical] resources, that attack gains overkill."
+    },
+    {
+      "name": "Sub-Orbital Leap",
+      "cost": 3.0,
+      "score": 2.601,
+      "ratio": 0.65025,
+      "num_effects": 1,
+      "effects": {
+        "threat": 2.601
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 3 threat from a scheme (5 threat instead if you paid for this card using only [physical] resources)."
+    },
+    {
+      "name": "Thunderclap",
+      "cost": 3.0,
+      "score": 6.795,
+      "ratio": 1.69875,
+      "num_effects": 1,
+      "effects": {
+        "damage": 6.795
+      },
+      "text": "<b>Hero Action</b>: Choose up to 3 different enemies. Deal 3 damage to each of them."
+    },
+    {
+      "name": "Unstoppable Force",
+      "cost": 2.0,
+      "score": 2.704,
+      "ratio": 0.9013333333333334,
+      "num_effects": 2,
+      "effects": {
+        "draw": 1.277,
+        "ready": 1.327
+      },
+      "text": "<b>Hero Action</b>: Ready Hulk. If you paid for this card using only [physical] resources, draw 1 card."
+    },
+    {
+      "name": "Drop Kick",
+      "cost": 3.0,
+      "score": 5.649320571428571,
+      "ratio": 1.4123301428571426,
+      "num_effects": 3,
+      "effects": {
+        "damage": 2.928,
+        "stun": 1.1443205714285714,
+        "draw": 1.277
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy. If you paid for this card using only [physical] resources, stun that enemy and draw 1 card."
+    },
+    {
+      "name": "\"You'll Pay for That!\"",
+      "cost": 1.0,
+      "score": 1.384,
+      "ratio": 0.692,
+      "num_effects": 2,
+      "effects": {
+        "threat": 5.202,
+        "self_damage_cost": -3.918
+      },
+      "text": "<b>Hero Response</b> <i>(thwart)</i>: After the villain attacks you, remove 1 threat from a scheme for each damage you took from the attack (to a maximum of 5)."
+    },
+    {
+      "name": "To the Rescue!",
+      "cost": 2.0,
+      "score": 1.734,
+      "ratio": 0.578,
+      "num_effects": 1,
+      "effects": {
+        "threat": 1.734
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 2 threat from a scheme."
+    },
+    {
+      "name": "Inspiring Presence",
+      "cost": 1.0,
+      "score": 1.9250000000000003,
+      "ratio": 0.9625000000000001,
+      "num_effects": 2,
+      "effects": {
+        "heal": 0.8250000000000001,
+        "ready": 1.0
+      },
+      "text": "Play only if your identity has the [[Avenger]] trait.\n<b>Hero Action</b>: Heal 1 damage from an ally and ready it."
+    },
+    {
+      "name": "Ice Blast",
+      "cost": 3.0,
+      "score": 4.495,
+      "ratio": 1.12375,
+      "num_effects": 1,
+      "effects": {
+        "damage": 4.495
+      },
+      "text": "<b>Hero Action</b>: Choose a player. Attach a set-aside copy of Frostbite to the villain and each minion engaged with that player. Deal 3 damage to each enemy with a copy of Frostbite attached."
+    },
+    {
+      "name": "Chill Out!",
+      "cost": 2.0,
+      "score": 2.601,
+      "ratio": 0.867,
+      "num_effects": 1,
+      "effects": {
+        "threat": 2.601
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 3 threat from a scheme. Attach a set-aside copy of Frostbite to an enemy."
+    },
+    {
+      "name": "Take That!",
+      "cost": 3.0,
+      "score": 5.124,
+      "ratio": 1.281,
+      "num_effects": 1,
+      "effects": {
+        "damage": 5.124
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 7 damage to an enemy with an upgrade attached."
+    },
+    {
+      "name": "Fly Over",
+      "cost": 2.0,
+      "score": 3.4330000000000003,
+      "ratio": 1.1443333333333334,
+      "num_effects": 2,
+      "effects": {
+        "threat": 2.601,
+        "progress_counter": 0.732
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 3 threat from a scheme and place 1 progress counter on Ironheart (2 progress counters instead if this thwart removes the last threat from that scheme)."
+    },
+    {
+      "name": "New and Improved",
+      "cost": 3.0,
+      "score": 5.2762928151785715,
+      "ratio": 1.3190732037946429,
+      "num_effects": 4,
+      "effects": {
+        "tough": 1.4921680178571428,
+        "search": 1.6,
+        "ready": 1.327,
+        "recursion": 1.2
+      },
+      "text": "<b>Hero Action</b>: Choose X different options, where X is equal to Ironheart's [[version]] number:\n\u2022 Search your deck for an Ironheart card and add it to your hand. <i>(Shuffle.)</i>\n\u2022 Give Ironheart a tough status card.\n\u2022 Ready Ironheart."
+    },
+    {
+      "name": "Sector Scan",
+      "cost": 3.0,
+      "score": 3.2875,
+      "ratio": 0.821875,
+      "num_effects": 2,
+      "effects": {
+        "scout": 0.75,
+        "scout_continuous": 3.0
+      },
+      "text": "Reduce the cost to play Sector Scan by X, where X is equal to Ironheart's [[version]] number.\n<b>Hero Action</b>: Until the end of the round, you may look at the top card of the encounter deck at any time."
+    },
+    {
+      "name": "Push Ahead",
+      "cost": 3.0,
+      "score": 5.202,
+      "ratio": 1.3005,
+      "num_effects": 1,
+      "effects": {
+        "threat": 5.202
+      },
+      "text": "Requirement ([mental]). <i>(While paying for this card, spend the listed resources.)</i>\n<b>Hero Action</b> <i>(thwart)</i>: Exhaust your hero \u2192 remove threat from a scheme equal to the total of your hero's THW, ATK, and DEF values."
+    },
+    {
+      "name": "\"Go for Champions!\"",
+      "cost": 3.0,
+      "score": 4.974,
+      "ratio": 1.2435,
+      "num_effects": 1,
+      "effects": {
+        "team_immunity": 4.974
+      },
+      "text": "Max 1 per deck.\nPlay only if your identity has the [[Champion]] trait.\n<b>Hero Action</b>: Remove \"Go for Champions!\" from the game \u2192 Each [[champion]] character in play cannot take damage until the end of the round."
+    },
+    {
+      "name": "Blinding Flash",
+      "cost": 3.0,
+      "score": 2.7315476000000003,
+      "ratio": 0.6828869000000001,
+      "num_effects": 2,
+      "effects": {
+        "stun": 1.1443205714285714,
+        "confuse": 1.4872270285714286
+      },
+      "text": "<b>Hero Action</b>: Choose X enemies, where X is the number of different resource types <i>([energy], [mental], [physical], and [wild])</i> used to pay for this event. Stun and confuse each chosen enemy."
+    },
+    {
+      "name": "Firecracker",
+      "cost": 2.0,
+      "score": 4.172320571428571,
+      "ratio": 1.3907735238095238,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.928,
+        "stun": 1.1443205714285714
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy. If you paid for this card using 2 different resource types, stun that enemy."
+    },
+    {
+      "name": "Firecracker",
+      "cost": 2.0,
+      "score": 4.172320571428571,
+      "ratio": 1.3907735238095238,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.928,
+        "stun": 1.1443205714285714
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy. If you paid for this card using 2 different resource types, stun that enemy."
+    },
+    {
+      "name": "Firecracker",
+      "cost": 2.0,
+      "score": 4.172320571428571,
+      "ratio": 1.3907735238095238,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.928,
+        "stun": 1.1443205714285714
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy. If you paid for this card using 2 different resource types, stun that enemy."
+    },
+    {
+      "name": "Grande Finale",
+      "cost": 3.0,
+      "score": 4.3919999999999995,
+      "ratio": 1.0979999999999999,
+      "num_effects": 1,
+      "effects": {
+        "damage": 4.3919999999999995
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 2 damage to an enemy. For each different resource type <i>([energy], [mental], [physical], and [wild])</i> you used to pay for this card, choose an enemy and deal 2 damage to it."
+    },
+    {
+      "name": "Waylay",
+      "cost": 3.0,
+      "score": 4.3919999999999995,
+      "ratio": 1.0979999999999999,
+      "num_effects": 1,
+      "effects": {
+        "damage": 4.3919999999999995
+      },
+      "text": "<b>Hero Response</b> <i>(attack)</i>: After your hero thwarts, deal 4 damage to an enemy (7 damage instead if that thwart removed the last threat from a scheme)."
+    },
+    {
+      "name": "Three Steps Ahead",
+      "cost": 3.0,
+      "score": 3.468,
+      "ratio": 0.867,
+      "num_effects": 1,
+      "effects": {
+        "threat": 3.468
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: For each different resource type <i>([energy], [mental], [physical], and [wild])</i> you used to pay for this card, choose a scheme and remove 2 threat from it."
+    },
+    {
+      "name": "Multitalented",
+      "cost": 3.0,
+      "score": 4.818,
+      "ratio": 1.2045,
+      "num_effects": 3,
+      "effects": {
+        "damage": 1.464,
+        "threat": 1.734,
+        "heal": 1.32
+      },
+      "text": "<b>Hero Action</b> <i>(attack/thwart)</i>: If you paid for this event using at least 1:\n[physical] \u2014 Deal 2 damage to an enemy.\n[mental] \u2014 Remove 2 threat from a scheme.\n[energy] \u2014 Heal 2 damage from your identity."
+    },
+    {
+      "name": "Mutant Mayhem",
+      "cost": 3.0,
+      "score": 5.999999999999999,
+      "ratio": 1.4999999999999998,
+      "num_effects": 2,
+      "effects": {
+        "ally_replay": 5.8,
+        "alliance": 0.1
+      },
+      "text": "Alliance.\n<b>Hero Action</b>: Choose an [[X-Force]] ally and an [[X-Men]] ally and return them to their owners' hands \u2192 those players play those allies, ignoring their resource costs."
+    },
+    {
+      "name": "Noble Sacrifice",
+      "cost": 1.0,
+      "score": 1.4921680178571428,
+      "ratio": 0.7460840089285714,
+      "num_effects": 1,
+      "effects": {
+        "tough": 1.4921680178571428
+      },
+      "text": "<b>Hero Action</b>: Discard an ally you control \u2192 heal damage from your hero equal to that ally's printed hit points and give your hero a tough status card."
+    },
+    {
+      "name": "Big Hands",
+      "cost": 2.0,
+      "score": 2.928,
+      "ratio": 0.976,
+      "num_effects": 1,
+      "effects": {
+        "damage": 2.928
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy."
+    },
+    {
+      "name": "Sneak By",
+      "cost": 2.0,
+      "score": 2.601,
+      "ratio": 0.867,
+      "num_effects": 1,
+      "effects": {
+        "threat": 2.601
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 3 threat from a scheme."
+    },
+    {
+      "name": "Preemptive Strike",
+      "cost": 1.0,
+      "score": 1.988,
+      "ratio": 0.994,
+      "num_effects": 2,
+      "effects": {
+        "cancel_boost": 0.944,
+        "damage_equals_boost": 0.944
+      },
+      "text": "<b>Hero Interrupt</b> <i>(defense)</i>: When a boost card is turned face up while the villain attacks, cancel all boost icons ([boost]) on that card. Then deal 1 damage to the villain for each boost icon cancelled this way."
+    },
+    {
+      "name": "Tackle",
+      "cost": 3.0,
+      "score": 3.4403205714285714,
+      "ratio": 0.8600801428571428,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.1959999999999997,
+        "stun": 1.1443205714285714
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Stun an enemy. If you paid for this card using a [physical] resource, deal 3 damage to that enemy."
+    },
+    {
+      "name": "Melee",
+      "cost": 3.0,
+      "score": 4.3919999999999995,
+      "ratio": 1.0979999999999999,
+      "num_effects": 1,
+      "effects": {
+        "damage": 4.3919999999999995
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 3 damage to an enemy. Deal 3 damage to another enemy."
+    },
+    {
+      "name": "Concussive Blow",
+      "cost": 3.0,
+      "score": 3.7832270285714285,
+      "ratio": 0.9458067571428571,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.1959999999999997,
+        "confuse": 1.4872270285714286
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Confuse an enemy. If you paid for this card using a [physical] resource, deal 3 damage to that enemy."
+    },
+    {
+      "name": "Gamma Blast",
+      "cost": 3.0,
+      "score": 6.9364,
+      "ratio": 1.7341,
+      "num_effects": 3,
+      "effects": {
+        "damage": 5.6364,
+        "form_flip": 0.5,
+        "keyword_grants": 0.5
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Change to Gamma energy form and deal 7 damage to an enemy. If you were already in Gamma energy form, this attack gains overkill."
+    },
+    {
+      "name": "Photon Speed",
+      "cost": 2.0,
+      "score": 4.068,
+      "ratio": 1.3559999999999999,
+      "num_effects": 2,
+      "effects": {
+        "threat": 3.468,
+        "form_flip": 0.5
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Change to Photon energy form and remove 4 threat from a scheme. If you were already in Photon energy form, ignore crisis icon for this thwart."
+    },
+    {
+      "name": "Mass Attack",
+      "cost": 3.0,
+      "score": 3.8026,
+      "ratio": 0.95065,
+      "num_effects": 2,
+      "effects": {
+        "exhaust_ally": -1.5,
+        "combined_atk_damage": 5.856
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Exhaust 3 allies you control that share a [[Trait]] with your hero \u2192 deal X damage to an enemy, where X is the total ATK of those allies and your hero."
+    },
+    {
+      "name": "Cosmic Awareness",
+      "cost": 2.0,
+      "score": 4.435,
+      "ratio": 1.4783333333333333,
+      "num_effects": 2,
+      "effects": {
+        "threat": 2.601,
+        "event_threat_boost": 1.734
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 3 threat from a scheme and discard up to 4 cards from the top of your deck \u2192 remove 1 additional threat from that scheme for each different aspect discarded this way (Aggression, Justice, Leadership and Protection)"
+    },
+    {
+      "name": "Quantum Magic",
+      "cost": 1.0,
+      "score": 1.2,
+      "ratio": 0.6,
+      "num_effects": 1,
+      "effects": {
+        "recursion": 1.2
+      },
+      "text": "<b>Action</b>: Choose a card in your discard pile \u2192 add that card to your hand"
+    },
+    {
+      "name": "In-Betweener",
+      "cost": 2.0,
+      "score": 0.754,
+      "ratio": 0.25133333333333335,
+      "num_effects": 5,
+      "effects": {
+        "damage": 0.843,
+        "shuffle_encounter": 0.006,
+        "remove_from_game": 0.046,
+        "cannot_be_canceled": 0.069,
+        "random_effect_penalty": -0.71
+      },
+      "text": "<b>Action</b>: Shuffle this card into the encounter deck (without looking)\n<b>When Revealed</b>: Deal 2 damage to the villain and remove this card from the game. This effect cannot be canceled."
+    },
+    {
+      "name": "Living Tribunal",
+      "cost": 2.0,
+      "score": 0.796,
+      "ratio": 0.26533333333333337,
+      "num_effects": 5,
+      "effects": {
+        "threat": 0.999,
+        "shuffle_encounter": 0.006,
+        "remove_from_game": 0.046,
+        "cannot_be_canceled": 0.069,
+        "random_effect_penalty": -0.824
+      },
+      "text": "<b>Action</b>: Shuffle this card into the encounter deck (without looking)\n<b>When Revealed</b>: Remove 2 threat from the main scheme and remove this card from the game. This effect cannot be canceled."
+    },
+    {
+      "name": "Eternity",
+      "cost": 2.0,
+      "score": 0.727,
+      "ratio": 0.24233333333333332,
+      "num_effects": 5,
+      "effects": {
+        "draw": 0.736,
+        "shuffle_encounter": 0.006,
+        "remove_from_game": 0.046,
+        "cannot_be_canceled": 0.069,
+        "random_effect_penalty": -0.63
+      },
+      "text": "<b>Action</b>: Shuffle this card into the encounter deck (without looking)\n<b>When Revealed</b>: Draw 1 card and remove this card from the game. This effect cannot be canceled."
+    },
+    {
+      "name": "Summoning Spell",
+      "cost": 2.0,
+      "score": 1.5,
+      "ratio": 0.5,
+      "num_effects": 1,
+      "effects": {
+        "search": 1.5
+      },
+      "text": "Play only if your identity has the [[Mystic]] trait. Max 1 per deck.\n<b>Hero Action</b>: Discard cards from the top of your deck until you discard an ally \u2192 put that ally into play under your control."
+    },
+    {
+      "name": "The Gardener",
+      "cost": 2.0,
+      "score": 0.732,
+      "ratio": 0.244,
+      "num_effects": 5,
+      "effects": {
+        "heal": 0.76,
+        "shuffle_encounter": 0.006,
+        "remove_from_game": 0.046,
+        "cannot_be_canceled": 0.069,
+        "random_effect_penalty": -0.649
+      },
+      "text": "<b>Action</b>: Shuffle this card into the encounter deck (without looking)\n<b>When Revealed</b>: Heal 2 damage from your identity and remove this card from the game. This effect cannot be canceled."
+    },
+    {
+      "name": "Powerful Punch",
+      "cost": 2.0,
+      "score": 2.928,
+      "ratio": 0.976,
+      "num_effects": 1,
+      "effects": {
+        "damage": 2.928
+      },
+      "text": "<b>Hero Interrupt</b> <i>(attack/defense)</i>: When an enemy initiates an attack, deal 4 damage to that enemy."
+    },
+    {
+      "name": "Shadowcat Surprise",
+      "cost": 2.0,
+      "score": 3.6229999999999998,
+      "ratio": 1.2076666666666667,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.1959999999999997,
+        "ready": 1.327
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 3 damage to an enemy. Ready your hero."
+    },
+    {
+      "name": "Phase Strike",
+      "cost": 3.0,
+      "score": 7.164,
+      "ratio": 1.791,
+      "num_effects": 2,
+      "effects": {
+        "damage": 4.3919999999999995,
+        "remove_attachment": 2.672
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 6 damage to an enemy. If you are in Phased mass form, you may discard an attachment with the text \"<b>Hero Action</b>\" or \"<b>Hero Response</b>\" from that enemy."
+    },
+    {
+      "name": "Airwalk",
+      "cost": 1.0,
+      "score": 1.734,
+      "ratio": 0.867,
+      "num_effects": 1,
+      "effects": {
+        "threat": 1.734
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 2 threat from a scheme (4 threat instead if you are in Phased mass form)."
+    },
+    {
+      "name": "'Port and Punch",
+      "cost": 2.0,
+      "score": 4.495,
+      "ratio": 1.4983333333333333,
+      "num_effects": 1,
+      "effects": {
+        "damage": 4.495
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 3 damage to an enemy. Deal 3 damage to each enemy with Bamf! attached."
+    },
+    {
+      "name": "Brains Over Brawn",
+      "cost": 2.0,
+      "score": 1.464,
+      "ratio": 0.488,
+      "num_effects": 1,
+      "effects": {
+        "damage": 1.464
+      },
+      "text": "<b>Hero Response</b> <i>(attack)</i>: After your hero makes a basic thwart, deal damage to an enemy equal to your hero's THW."
+    },
+    {
+      "name": "Mind Scan",
+      "cost": 2.0,
+      "score": 3.915,
+      "ratio": 1.305,
+      "num_effects": 2,
+      "effects": {
+        "threat": 2.081,
+        "event_threat_boost": 1.734
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 3 threat from a scheme. Remove 1 additional threat from that scheme for each side scheme in the victory display."
+    },
+    {
+      "name": "Telekinetic Blast",
+      "cost": 3.0,
+      "score": 5.9559999999999995,
+      "ratio": 1.4889999999999999,
+      "num_effects": 2,
+      "effects": {
+        "damage": 4.3919999999999995,
+        "event_damage_boost": 1.464
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 6 damage to an enemy. Deal 1 additional damage to that enemy for each side scheme in the victory display."
+    },
+    {
+      "name": "Mission Planning",
+      "cost": 2.0,
+      "score": 0.5,
+      "ratio": 0.16666666666666666,
+      "num_effects": 1,
+      "effects": {
+        "prevent_consequential": 0.5
+      },
+      "text": "Play only if there is a side scheme in the victory display.\n<b>Hero Action</b>: Until the end of the phase, allies you control do not take consequential damage."
+    },
+    {
+      "name": "A Good Workout",
+      "cost": 2.0,
+      "score": 4.491999999999999,
+      "ratio": 1.497333333333333,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.928,
+        "event_damage_boost": 1.464
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy and discard the top card of your deck. For each resource icon discarded this way, deal 1 additional damage to an enemy."
+    },
+    {
+      "name": "Right Place, Right Time",
+      "cost": 2.0,
+      "score": 4.435,
+      "ratio": 1.4783333333333333,
+      "num_effects": 2,
+      "effects": {
+        "threat": 2.601,
+        "event_threat_boost": 1.734
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 3 threat from a scheme and discard the top card of your deck. For each resource icon discarded this way, remove 1 additional threat from that scheme."
+    },
+    {
+      "name": "Team Investigation",
+      "cost": 2.0,
+      "score": 4.361999999999999,
+      "ratio": 1.4539999999999997,
+      "num_effects": 2,
+      "effects": {
+        "threat": 4.162,
+        "alliance": 0.1
+      },
+      "text": "Alliance. <i>(The players can pay this card's costs as a group.)</i>\n<b>Hero Action</b>: Remove 3[per_hero] threat from a side scheme."
+    },
+    {
+      "name": "The Posse",
+      "cost": 2.0,
+      "score": 2.7600000000000002,
+      "ratio": 0.92,
+      "num_effects": 2,
+      "effects": {
+        "heal": 0.66,
+        "ready": 2.0
+      },
+      "text": "Max 1 per deck.\nPlay only if you control at least 3 characters with the [[POSSE]] trait.\n<b>Hero Action</b>: Heal 1 damage from each [[POSSE]] character and ready them."
+    },
+    {
+      "name": "Lightspeed Flight",
+      "cost": 2.0,
+      "score": 2.601,
+      "ratio": 0.867,
+      "num_effects": 1,
+      "effects": {
+        "threat": 2.601
+      },
+      "text": "Double the number of [wild] resources generated while paying for this card.\n<b>Hero Action</b> <i>(thwart)</i>: Remove 3 threat from a scheme."
+    },
+    {
+      "name": "Pot Shot",
+      "cost": 2.0,
+      "score": 2.928,
+      "ratio": 0.976,
+      "num_effects": 1,
+      "effects": {
+        "damage": 2.928
+      },
+      "text": "Double the number of [wild] resources generated while paying for this card.\n<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy."
+    },
+    {
+      "name": "Telekinetic Attack",
+      "cost": 3.0,
+      "score": 9.3644,
+      "ratio": 2.3411,
+      "num_effects": 3,
+      "effects": {
+        "damage": 5.6364,
+        "event_damage_boost": 2.928,
+        "keyword_grants": 0.5
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 7 damage to an enemy. If you have the [[UNLEASHED]] trait, this attack deals 2 additional damage and gains overkill."
+    },
+    {
+      "name": "Psychic Manipulation",
+      "cost": 3.0,
+      "score": 4.732,
+      "ratio": 1.183,
+      "num_effects": 1,
+      "effects": {
+        "scheme_cancel": 4.732
+      },
+      "text": "Play only if your identity has the [[PSIONIC]] trait.\n<b>Interrupt</b> <i>(thwart)</i>: When the villain schemes, this activation removes threat instead of placing it."
+    },
+    {
+      "name": "Psychic Assault",
+      "cost": 2.0,
+      "score": 3.7832270285714285,
+      "ratio": 1.2610756761904762,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.1959999999999997,
+        "confuse": 1.4872270285714286
+      },
+      "text": "Play only if your identity has the [[PSIONIC]] trait.\n<b>Hero Action</b> <i>(attack)</i>: Deal 3 damage to an enemy. Confuse that enemy."
+    },
+    {
+      "name": "Psychic Misdirection",
+      "cost": 2.0,
+      "score": 4.068,
+      "ratio": 1.3559999999999999,
+      "num_effects": 1,
+      "effects": {
+        "redirect_attack": 4.068
+      },
+      "text": "Play only if your identity has the [[PSIONIC]] trait.\n<b>Hero Interrupt</b> <i>(defense)</i>: When an enemy attacks you, choose a different enemy \u2192 damage from that attack is dealt to the chosen enemy instead of you."
+    },
+    {
+      "name": "Flurry of Blades",
+      "cost": 3.0,
+      "score": 4.515227028571428,
+      "ratio": 1.128806757142857,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.928,
+        "confuse": 1.4872270285714286
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 2 damage to an enemy. For each Psi-Knife you control, choose an enemy and confuse it. For each Psi-Katana you control, choose an enemy and deal 2 damage to it."
+    },
+    {
+      "name": "Psionic Redirect",
+      "cost": 2.0,
+      "score": 2.7732270285714287,
+      "ratio": 0.9244090095238096,
+      "num_effects": 2,
+      "effects": {
+        "confuse": 1.4872270285714286,
+        "prevent": 1.186
+      },
+      "text": "<b>Hero Interrupt</b> <i>(defense)</i>: When you would take any amount of damage from an enemy attack, prevent 2 of that damage. For each Psi-Katana you control, prevent 2 additional damage. For each Psi-Knife you control, confuse that enemy."
+    },
+    {
+      "name": "Soaring Hearts",
+      "cost": 2.0,
+      "score": 3.8999999999999995,
+      "ratio": 1.2999999999999998,
+      "num_effects": 3,
+      "effects": {
+        "search": 1.4,
+        "ready": 1.0,
+        "recursion": 1.2
+      },
+      "text": "Team-Up (Angel and Psylocke). Max 1 per deck.\n<b>Hero Action</b>: Search your discard pile for an identity-specific event and add it to your hand. Ready Angel and Psylocke."
+    },
+    {
+      "name": "Psi-Flail Strike",
+      "cost": 2.0,
+      "score": 3.4403205714285714,
+      "ratio": 1.1467735238095238,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.1959999999999997,
+        "stun": 1.1443205714285714
+      },
+      "text": "Play only if your hero has the [[PSIONIC]] trait.\n<b>Hero Response</b> <i>(attack)</i>: After you defend against an enemy attack, deal 3 damage to that enemy and stun it."
+    },
+    {
+      "name": "Always Be Running",
+      "cost": 1.0,
+      "score": 1.327,
+      "ratio": 0.6635,
+      "num_effects": 1,
+      "effects": {
+        "ready": 1.327
+      },
+      "text": "<b>Hero Action:</b> Ready Quicksilver."
+    },
+    {
+      "name": "Double Time",
+      "cost": 2.0,
+      "score": 3.298,
+      "ratio": 1.0993333333333333,
+      "num_effects": 2,
+      "effects": {
+        "damage": 1.464,
+        "threat": 1.734
+      },
+      "text": "<b>Hero Action</b>: Choose two of the following (you may choose the same option twice):\n- Deal 2 damage to an enemy.\n- Remove 2 threat from a scheme."
+    },
+    {
+      "name": "Beat 'Em Up",
+      "cost": 2.0,
+      "score": 1.498,
+      "ratio": 0.49933333333333335,
+      "num_effects": 1,
+      "effects": {
+        "damage": 1.498
+      },
+      "text": "<b>Hero Action</b>: Deal 1 damage to the villain and each minion engaged with you."
+    },
+    {
+      "name": "Energy Transfer",
+      "cost": 2.0,
+      "score": 4.264399999999999,
+      "ratio": 1.4214666666666664,
+      "num_effects": 3,
+      "effects": {
+        "damage": 1.464,
+        "heal": 2.2,
+        "ready": 1.0
+      },
+      "text": "<b>Hero Action</b>: Attach Touched to a character other than Rogue and deal 2 damage to that character \u2192 heal 2 damage from Rogue and ready her. You gain each of the attached character's [[TRAITS]] until the end of the round."
+    },
+    {
+      "name": "Molecular Decay",
+      "cost": 3.0,
+      "score": 6.367999999999999,
+      "ratio": 1.5919999999999999,
+      "num_effects": 3,
+      "effects": {
+        "damage": 3.66,
+        "damage_equals_boost": 0.944,
+        "event_damage_boost": 1.464
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 5 damage to an enemy and discard the top 2 cards of the encounter deck. For each boost icon discarded this way, deal 1 additional damage to that enemy."
+    },
+    {
+      "name": "Crisis Averted",
+      "cost": 3.0,
+      "score": 5.202,
+      "ratio": 1.3005,
+      "num_effects": 1,
+      "effects": {
+        "threat": 5.202
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 6 threat from the main scheme. If you paid for this card using a [mental] resource, this thwart ignores the crisis icon ([crisis])."
+    },
+    {
+      "name": "Browbeat",
+      "cost": 2.0,
+      "score": 2.928,
+      "ratio": 0.976,
+      "num_effects": 1,
+      "effects": {
+        "damage": 2.928
+      },
+      "text": "Play only if your identity has the [[Avenger]] trait.\n<b>Hero Action</b> <i>(attack)</i>: Deal 2 damage to the villain. Deal X additional damage to the villain (to a maximum of 3), where X is equal to the villain's stage number."
+    },
+    {
+      "name": "Recuperation",
+      "cost": 2.0,
+      "score": 3.3660000000000005,
+      "ratio": 1.122,
+      "num_effects": 1,
+      "effects": {
+        "heal": 4.4
+      },
+      "text": "<b>Alter-Ego Action</b>: Heal damage from your alter-ego equal to your REC."
+    },
+    {
+      "name": "\"Stop Hitting Yourself\"",
+      "cost": 2.0,
+      "score": 1.464,
+      "ratio": 0.488,
+      "num_effects": 1,
+      "effects": {
+        "damage": 1.464
+      },
+      "text": "<b>Hero Response</b> <i>(attack)</i>: After you defend against an enemy attack and take no damage, deal damage to that enemy equal to your DEF for that attack."
+    },
+    {
+      "name": "Investigative Journalism",
+      "cost": 2.0,
+      "score": 2.630793676857143,
+      "ratio": 0.8769312256190477,
+      "num_effects": 2,
+      "effects": {
+        "confuse": 1.4872270285714286,
+        "cancel_attack": 1.821
+      },
+      "text": "Team-Up (Cindy Moon and Peter Parker). Max 1 per deck.\n<b>Alter-Ego Interrupt</b>: When an enemy would scheme, cancel that activation and confuse that enemy."
+    },
+    {
+      "name": "Quick Quip",
+      "cost": 2.0,
+      "score": 2.319227028571429,
+      "ratio": 0.7730756761904763,
+      "num_effects": 2,
+      "effects": {
+        "damage": 0.732,
+        "confuse": 1.4872270285714286
+      },
+      "text": "Requirement ([mental]).\n<b>Hero Action</b>: Deal 1 damage to a [[Web-Warrior]] character you control \u2192 place a total of 2 confused status cards on up to 2 enemies."
+    },
+    {
+      "name": "Ghost Kick",
+      "cost": 2.0,
+      "score": 4.3919999999999995,
+      "ratio": 1.4639999999999997,
+      "num_effects": 1,
+      "effects": {
+        "damage": 4.3919999999999995
+      },
+      "text": "<b>Hero Response</b> <i>(attack)</i>: After Ghost-Spider uses a basic power, deal 6 damage to an enemy. (Max 1 per basic power use.)"
+    },
+    {
+      "name": "Phantom Flip",
+      "cost": 2.0,
+      "score": 4.335,
+      "ratio": 1.445,
+      "num_effects": 1,
+      "effects": {
+        "threat": 4.335
+      },
+      "text": "<b>Hero Response</b> <i>(thwart)</i>: After Ghost-Spider uses a basic power, remove 5 threat from a scheme. (Max 1 per basic power use.)"
+    },
+    {
+      "name": "Web Binding",
+      "cost": 2.0,
+      "score": 3.6778,
+      "ratio": 1.2259333333333333,
+      "num_effects": 2,
+      "effects": {
+        "damage": 1.7568,
+        "cancel_attack": 1.821
+      },
+      "text": "Requirement ([mental]). <i>(While paying for this card, spend the listed resources.)</i>\n<b>Hero Interrupt</b>: When an enemy would activate, cancel that activation. If a minion's activation was cancelled this way, deal 4 damage to that minion."
+    },
+    {
+      "name": "What Doesn't Kill Me",
+      "cost": 2.0,
+      "score": 1.8630000000000002,
+      "ratio": 0.6210000000000001,
+      "num_effects": 2,
+      "effects": {
+        "heal": 1.1,
+        "ready": 0.663
+      },
+      "text": "Requirement ([physical]) <i>(While paying for this card, spend the listed resources.)</i>\n<b>Hero Action</b>: Heal 2 damage from your hero \u2192 ready your hero."
+    },
+    {
+      "name": "Across the Spider-Verse",
+      "cost": 2.0,
+      "score": 2.4,
+      "ratio": 0.7999999999999999,
+      "num_effects": 1,
+      "effects": {
+        "search": 2.4
+      },
+      "text": "Max 1 per deck.\n<b>Hero Action</b>: Exhaust a [[Web-Warrior]] card you control \u2192 search your discard pile for a [[Web-Warrior]] ally and put it into play, then choose a player. That player may spend 3 resources of any type to repeat this ability."
+    },
+    {
+      "name": "Young Love",
+      "cost": 1.0,
+      "score": 1.5147,
+      "ratio": 0.75735,
+      "num_effects": 1,
+      "effects": {
+        "heal": 1.98
+      },
+      "text": "Team-Up (Gwen Stacy and Miles Morales). Max 1 per deck.\n<b>Alter-Ego Action</b>: Heal 3 damage each from Gwen Stacy and Miles Morales."
+    },
+    {
+      "name": "Double Life",
+      "cost": 1.0,
+      "score": 1.927,
+      "ratio": 0.9635,
+      "num_effects": 2,
+      "effects": {
+        "ready": 1.327,
+        "form_flip": 0.5
+      },
+      "text": "Max 1 per round.\n<b>Action</b>: Change your form. If you paid for this card using a [physical] resource, ready your identity."
+    },
+    {
+      "name": "Swing In",
+      "cost": 2.0,
+      "score": 3.468,
+      "ratio": 1.156,
+      "num_effects": 1,
+      "effects": {
+        "threat": 3.468
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 4 threat from a scheme. If you paid for this card using a [mental] resource, resolve Spider-Man's <i>\"Spider Camouflage\"</i> ability."
+    },
+    {
+      "name": "Web-Shot",
+      "cost": 2.0,
+      "score": 2.928,
+      "ratio": 0.976,
+      "num_effects": 1,
+      "effects": {
+        "damage": 2.928
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy. If you paid for this card using a [energy] resource, resolve Spider-Man's <i>\"Venom Blast\"</i> ability."
+    },
+    {
+      "name": "Thwip Thwip!",
+      "cost": 2.0,
+      "score": 1.9763205714285714,
+      "ratio": 0.6587735238095238,
+      "num_effects": 2,
+      "effects": {
+        "damage": 0.732,
+        "stun": 1.1443205714285714
+      },
+      "text": "<b>Hero Action</b>: Deal 1 damage to a [[Web-Warrior]] character you control \u2192 place a total of 2 stun status cards on up to 2 enemies."
+    },
+    {
+      "name": "Limitless Stamina",
+      "cost": 1.0,
+      "score": 1.327,
+      "ratio": 0.6635,
+      "num_effects": 1,
+      "effects": {
+        "ready": 1.327
+      },
+      "text": "Play only if your identity has at least 14 printed hit points.\n<b>Hero Action</b>: Ready your hero."
+    },
+    {
+      "name": "Swinging Web Pig",
+      "cost": 3.0,
+      "score": 5.979227028571428,
+      "ratio": 1.494806757142857,
+      "num_effects": 2,
+      "effects": {
+        "damage": 4.3919999999999995,
+        "confuse": 1.4872270285714286
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 6 damage to an enemy. Confuse that enemy."
+    },
+    {
+      "name": "Even the Odds",
+      "cost": 2.0,
+      "score": 2.219,
+      "ratio": 0.7396666666666666,
+      "num_effects": 2,
+      "effects": {
+        "damage": 0.732,
+        "threat": 1.387
+      },
+      "text": "Requirement ([energy]).\n<b>Hero Action</b> <i>(thwart)</i>: Remove 1[per_hero] threat from each side scheme. Deal 1 damage to the villain for each side scheme defeated this way."
+    },
+    {
+      "name": "Sliding Shot",
+      "cost": 3.0,
+      "score": 6.688,
+      "ratio": 1.672,
+      "num_effects": 2,
+      "effects": {
+        "damage": 3.66,
+        "event_damage_boost": 2.928
+      },
+      "text": "Play only if you control an Element Gun.\n<b>Hero Action</b> <i>(attack)</i>: Deal 5 damage to an enemy. Deal 2 additional damage to that enemy for each facedown encounter card in front of you."
+    },
+    {
+      "name": "Air Supremacy",
+      "cost": 2.0,
+      "score": 2.1959999999999997,
+      "ratio": 0.7319999999999999,
+      "num_effects": 1,
+      "effects": {
+        "damage": 2.1959999999999997
+      },
+      "text": "<b>Hero Action</b>: Choose up to X enemies, where X is equal to the number of [[aerial]] characters you control \u2192 deal 3 damage to each chosen enemy."
+    },
+    {
+      "name": "Agile Flight",
+      "cost": 3.0,
+      "score": 4.335,
+      "ratio": 1.08375,
+      "num_effects": 1,
+      "effects": {
+        "threat": 4.335
+      },
+      "text": "Play only if your identity has the [[aerial]] trait.\n<b>Hero Action</b> <i>(thwart)</i>: Remove a total of up to 5 threat from among schemes (as you choose)."
+    },
+    {
+      "name": "Ever Vigilant",
+      "cost": 2.0,
+      "score": 3.161,
+      "ratio": 1.0536666666666668,
+      "num_effects": 2,
+      "effects": {
+        "threat": 1.734,
+        "ready": 1.327
+      },
+      "text": "Play only if your identity has the [[aerial]] trait.\n<b>Hero Action</b>: Ready your hero and remove 2 threat from the main scheme."
+    },
+    {
+      "name": "Lightning Bolt",
+      "cost": 3.0,
+      "score": 8.883999999999999,
+      "ratio": 2.2209999999999996,
+      "num_effects": 2,
+      "effects": {
+        "damage": 5.856,
+        "technique_resolve": 2.928
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 8 damage to an enemy. If Thunderstorm is in play, resolve its \"<b>Special</b>\" ability."
+    },
+    {
+      "name": "Blast of Wind",
+      "cost": 3.0,
+      "score": 6.409549999999999,
+      "ratio": 1.6023874999999999,
+      "num_effects": 2,
+      "effects": {
+        "damage": 4.495,
+        "technique_resolve": 2.928
+      },
+      "text": "<b>Hero Action</b>: Choose a player \u2192 deal 3 damage to the villain and each minion engaged with that player. Resolve the \"<b>Special</b>\" ability of your [[WEATHER]] support."
+    },
+    {
+      "name": "You're Out of Order!",
+      "cost": 1.0,
+      "score": 1.779,
+      "ratio": 0.8895,
+      "num_effects": 1,
+      "effects": {
+        "prevent": 1.779
+      },
+      "text": "<b>Interrupt</b>: When any amount of threat would be placed on the main scheme, say \"I object!\" and prevent 3 of that threat."
+    },
+    {
+      "name": "She-Hulk Smash",
+      "cost": 2.0,
+      "score": 4.172320571428571,
+      "ratio": 1.3907735238095238,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.928,
+        "stun": 1.1443205714285714
+      },
+      "text": "<b>Action</b>: Your She-Hulk leader attacks the enemy leader. If you spent a [physical] resource to pay for this event, stun the enemy leader."
+    },
+    {
+      "name": "Calculated Risk",
+      "cost": 2.0,
+      "score": 2.0,
+      "ratio": 0.6666666666666666,
+      "num_effects": 1,
+      "effects": {
+        "pvp_encounter_burden": 2.0
+      },
+      "text": "<b>Action</b>: Search the top 5 cards of your leader's encounter deck for an encounter card and deal it to the first player on the enemy team as a facedown encounter card."
+    },
+    {
+      "name": "Synthezoid Strike",
+      "cost": 2.0,
+      "score": 2.896,
+      "ratio": 0.9653333333333333,
+      "num_effects": 3,
+      "effects": {
+        "damage": 1.464,
+        "hero_atk_boost": 0.732,
+        "keyword_grants": 0.4
+      },
+      "text": "<b>Action</b>: Your Vision leader attacks the enemy leader. If Vision's mass form attachment is:\n\u2022 Dense, Vision gets +1 ATK for this attack and this attack gains piercing.\n\u2022 Intangible, flip it to Dense before resolving this attack."
+    },
+    {
+      "name": "Hammer Throw",
+      "cost": 3.0,
+      "score": 8.5416,
+      "ratio": 2.1354,
+      "num_effects": 3,
+      "effects": {
+        "damage": 6.4416,
+        "recursion": 1.3,
+        "keyword_grants": 0.5
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Exhaust Mjolnir \u2192 deal 8 damage to an enemy and return Mjolnir to your hand. This attack gains overkill."
+    },
+    {
+      "name": "Lightning Strike",
+      "cost": 1.0,
+      "score": 1.657964464285714,
+      "ratio": 0.828982232142857,
+      "num_effects": 1,
+      "effects": {
+        "tough": 1.657964464285714
+      },
+      "text": "<b>Hero Action</b>: Spend X [energy] resources \u2192 deal X damage to the villain and each minion engaged with you. This damage ignores tough status card if you have the [[Aerial]] trait."
+    },
+    {
+      "name": "Invulnerability",
+      "cost": 3.0,
+      "score": 1.4921680178571428,
+      "ratio": 0.3730420044642857,
+      "num_effects": 1,
+      "effects": {
+        "tough": 1.4921680178571428
+      },
+      "text": "<b>Hero Action</b>: Give your hero a tough status card."
+    },
+    {
+      "name": "Second Wind",
+      "cost": 3.0,
+      "score": 4.4,
+      "ratio": 1.1,
+      "num_effects": 1,
+      "effects": {
+        "heal": 4.4
+      },
+      "text": "<b>Action</b>: Heal 4 damage from an identity (5 damage instead if you paid for this card using a [mental] resource)."
+    },
+    {
+      "name": "Electric Arrow",
+      "cost": 2.0,
+      "score": 4.172320571428571,
+      "ratio": 1.3907735238095238,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.928,
+        "stun": 1.1443205714285714
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Exhaust Hawkeye's Bow \u2192 stun an enemy and deal 3 damage to it (5 damage instead if it is already stunned)."
+    },
+    {
+      "name": "Ready for Action",
+      "cost": 1.0,
+      "score": 1.4921680178571428,
+      "ratio": 0.7460840089285714,
+      "num_effects": 1,
+      "effects": {
+        "tough": 1.4921680178571428
+      },
+      "text": "<b>Hero Action</b>: Give an ally you control a tough status card."
+    },
+    {
+      "name": "Venom Blast",
+      "cost": 2.0,
+      "score": 3.66,
+      "ratio": 1.22,
+      "num_effects": 1,
+      "effects": {
+        "damage": 3.66
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 5 damage to an enemy."
+    },
+    {
+      "name": "Pheromones",
+      "cost": 2.0,
+      "score": 2.7315476000000003,
+      "ratio": 0.9105158666666667,
+      "num_effects": 2,
+      "effects": {
+        "stun": 1.1443205714285714,
+        "confuse": 1.4872270285714286
+      },
+      "text": "<b>Hero Action</b>: Stun and confuse an enemy."
+    },
+    {
+      "name": "Contaminant Immunity",
+      "cost": 2.0,
+      "score": 3.572168017857143,
+      "ratio": 1.1907226726190476,
+      "num_effects": 2,
+      "effects": {
+        "tough": 1.4921680178571428,
+        "heal": 1.98
+      },
+      "text": "<b>Hero Action</b>: Heal 3 damage from Spider-Woman and give her a tough status card."
+    },
+    {
+      "name": "Self-Propelled Glide",
+      "cost": 1.0,
+      "score": 1.327,
+      "ratio": 0.6635,
+      "num_effects": 1,
+      "effects": {
+        "ready": 1.327
+      },
+      "text": "<b>Hero Action</b>: Ready Spider-Woman. She gains [[aerial]] until the end of the round."
+    },
+    {
+      "name": "Piercing Strike",
+      "cost": 2.0,
+      "score": 2.8057999999999996,
+      "ratio": 0.9352666666666666,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.3057999999999996,
+        "keyword_grants": 0.4
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 3 damage to an enemy. This attack gains piercing."
+    },
+    {
+      "name": "Have at Thee!",
+      "cost": 3.0,
+      "score": 6.2364,
+      "ratio": 1.5591,
+      "num_effects": 2,
+      "effects": {
+        "damage": 5.6364,
+        "keyword_grants": 0.5
+      },
+      "text": "<b>Hero Action</b>(attack): Deal 7 damage to an enemy. If that enemy has Death-Glow attached, this attack gains overkill."
+    },
+    {
+      "name": "Quick Strike",
+      "cost": 2.0,
+      "score": 3.298,
+      "ratio": 1.0993333333333333,
+      "num_effects": 2,
+      "effects": {
+        "damage": 1.464,
+        "threat": 1.734
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal damage to an enemy equal to your ATK."
+    },
+    {
+      "name": "Smash the Problem",
+      "cost": 1.0,
+      "score": 1.734,
+      "ratio": 0.867,
+      "num_effects": 1,
+      "effects": {
+        "threat": 1.734
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Exhaust your hero \u2192 remove threat from a scheme equal to your hero's ATK."
+    },
+    {
+      "name": "Cosmic Alliance",
+      "cost": 3.0,
+      "score": 2.2,
+      "ratio": 0.55,
+      "num_effects": 2,
+      "effects": {
+        "ready": 2.0,
+        "alliance": 0.1
+      },
+      "text": "Alliance. <i>(The players can pay this card's costs as a group.)</i>\n<b>Hero Action</b>: Choose an [[avenger]] character and a [[guardian]] character \u2192 ready each of those characters."
+    },
+    {
+      "name": "Solar Beam",
+      "cost": 3.0,
+      "score": 9.559,
+      "ratio": 2.38975,
+      "num_effects": 2,
+      "effects": {
+        "damage": 5.124,
+        "threat": 4.335
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: If Vision is in Dense mass form, deal 7 damage to an enemy.\n<b>Hero Action</b> <i>(thwart)</i>: If Vision is in Intangible mass form, remove 5 threat from a scheme."
+    },
+    {
+      "name": "Superdense Strike",
+      "cost": 2.0,
+      "score": 4.343,
+      "ratio": 1.4476666666666667,
+      "num_effects": 2,
+      "effects": {
+        "damage": 3.8430000000000004,
+        "keyword_grants": 0.4
+      },
+      "text": "Play only if Vision is in Dense mass form.\n<b>Hero Action</b> <i>(attack)</i>: Deal 5 damage to an enemy. This attack gains piercing."
+    },
+    {
+      "name": "Phase Disruption",
+      "cost": 2.0,
+      "score": 4.259227028571429,
+      "ratio": 1.419742342857143,
+      "num_effects": 2,
+      "effects": {
+        "confuse": 1.4872270285714286,
+        "remove_attachment": 2.672
+      },
+      "text": "Play only if Vision is in Intangible mass form.\n<b>Hero Action:</b> Confuse an enemy. Choose an attachment on that enemy with the text \"<b>Hero Action</b>\" or \"<b>Hero Response</b>\" and discard that attachment."
+    },
+    {
+      "name": "Reboot",
+      "cost": 1.0,
+      "score": 1.7600000000000002,
+      "ratio": 0.8800000000000001,
+      "num_effects": 2,
+      "effects": {
+        "heal": 0.66,
+        "ready": 1.0
+      },
+      "text": "<b>Action:</b> Ready a friendly [[Android]] character and heal 1 damage from it."
+    },
+    {
+      "name": "Grasping Tendrils",
+      "cost": 2.0,
+      "score": 3.208360642857143,
+      "ratio": 1.0694535476190477,
+      "num_effects": 2,
+      "effects": {
+        "stun": 1.287360642857143,
+        "cancel_attack": 1.821
+      },
+      "text": "<b>Hero Interrupt</b> <i>(defense)</i>: When the villain initiates an attack against you, cancel that attack. If you paid for this card using only [physical] resources, stun the villain."
+    },
+    {
+      "name": "Run and Gun",
+      "cost": 3.0,
+      "score": 2.55,
+      "ratio": 0.6375,
+      "num_effects": 1,
+      "effects": {
+        "ready": 3.0
+      },
+      "text": "<b>Hero Action</b>: Ready Venom and each [[weapon]] upgrade you control."
+    },
+    {
+      "name": "Fusillade",
+      "cost": 2.0,
+      "score": 3.111,
+      "ratio": 1.0370000000000001,
+      "num_effects": 1,
+      "effects": {
+        "damage": 3.66
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Exhaust a [[weapon]] upgrade you control \u2192 deal 5 damage to an enemy."
+    },
+    {
+      "name": "Shake it Off",
+      "cost": 1.0,
+      "score": 1.4921680178571428,
+      "ratio": 0.7460840089285714,
+      "num_effects": 1,
+      "effects": {
+        "tough": 1.4921680178571428
+      },
+      "text": "<b>Hero Response</b>: After a [[guardian]] character takes any amount of damage from an attack, give that character a tough status card."
+    },
+    {
+      "name": "Scorched Earth",
+      "cost": 3.0,
+      "score": 4.495,
+      "ratio": 1.12375,
+      "num_effects": 1,
+      "effects": {
+        "damage": 4.495
+      },
+      "text": "<b>Hero Action</b>: Remove 3 ammo counters from War Machine \u2192 deal 3 damage to each enemy in play."
+    },
+    {
+      "name": "Save the Day",
+      "cost": 1.0,
+      "score": 1.201,
+      "ratio": 0.6005,
+      "num_effects": 2,
+      "effects": {
+        "threat": 2.601,
+        "sacrifice_ally": -1.5
+      },
+      "text": "<b>Hero Action</b>: Discard an ally your control \u2192 remove threat from a scheme equal to that ally's printed cost."
+    },
+    {
+      "name": "Two Against the World",
+      "cost": 3.0,
+      "score": 2.65,
+      "ratio": 0.6625,
+      "num_effects": 2,
+      "effects": {
+        "search": 2.0,
+        "ready": 1.0
+      },
+      "text": "Team-Up (Iron Man and War Machine). Max 1 per deck.\n<b>Hero Action</b>: Search your deck for a [[tech]] upgrade and put it into play. Shuffle your deck. Ready Iron Man and War Machine."
+    },
+    {
+      "name": "Metal Punch",
+      "cost": 3.0,
+      "score": 6.2364,
+      "ratio": 1.5591,
+      "num_effects": 2,
+      "effects": {
+        "damage": 5.6364,
+        "keyword_grants": 0.5
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 7 damage to en enemy. If you exhausted Cybernetic Arm to pay for this event, this attack gains overkill."
+    },
+    {
+      "name": "Electrical Discharge",
+      "cost": 2.0,
+      "score": 4.172320571428571,
+      "ratio": 1.3907735238095238,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.928,
+        "stun": 1.1443205714285714
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy. If you paid for this event using a [energy] resource, stun that enemy."
+    },
+    {
+      "name": "Super-Soldiers",
+      "cost": 3.0,
+      "score": 5.984168017857142,
+      "ratio": 1.4960420044642855,
+      "num_effects": 2,
+      "effects": {
+        "damage": 4.3919999999999995,
+        "tough": 1.4921680178571428
+      },
+      "text": "Team-Up (Captain America and Winter Soldier). Max 1 per deck.\n<b>Hero Action</b> <i>(attack)</i>: Deal 6 damage to an enemy. Give Captain America and Winter Soldier each a tough status card."
+    },
+    {
+      "name": "Winter, Widow, Soldier, Spy",
+      "cost": 2.0,
+      "score": 2.4888,
+      "ratio": 0.8296,
+      "num_effects": 1,
+      "effects": {
+        "damage": 2.928
+      },
+      "text": "Team-Up (Black Widow and Winter Soldier). Max 1 per deck.\n<b>Hero Action</b> <i>(attack)</i>: Put a [[Preparation]] upgrade from your discard pile into play. Deal 4 damage to an enemy."
+    },
+    {
+      "name": "Slice and Dice",
+      "cost": 3.0,
+      "score": 4.3919999999999995,
+      "ratio": 1.0979999999999999,
+      "num_effects": 1,
+      "effects": {
+        "damage": 4.3919999999999995
+      },
+      "text": "<b>Hero Action</b>: Make the following 2 attacks in order:\n\u2022 Deal 3 damage to an enemy.\n\u2022 Deal 3 damage to an enemy."
+    },
+    {
+      "name": "Lunging Strike",
+      "cost": 3.0,
+      "score": 7.0416,
+      "ratio": 1.7604,
+      "num_effects": 2,
+      "effects": {
+        "damage": 6.4416,
+        "keyword_grants": 0.5
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 8 damage to an enemy. If you exhausted Wolverine's Claws to play this card, this attack gains overkill."
+    },
+    {
+      "name": "Outta My Way!",
+      "cost": 2.0,
+      "score": 2.928,
+      "ratio": 0.976,
+      "num_effects": 1,
+      "effects": {
+        "damage": 2.928
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 3 damage to an enemy (5 damage instead if that enemy has the guard or patrol keyword)."
+    },
+    {
+      "name": "Giant Help",
+      "cost": 2.0,
+      "score": 1.989765,
+      "ratio": 0.663255,
+      "num_effects": 1,
+      "effects": {
+        "threat": 2.601
+      },
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 3 threat from a scheme (remove a total of 4 threat divided among schemes as you choose instead if you are in [[Giant]] hero form)."
+    },
+    {
+      "name": "Pinpoint Strike",
+      "cost": 3.0,
+      "score": 6.114306,
+      "ratio": 1.5285765,
+      "num_effects": 3,
+      "effects": {
+        "damage": 5.6364,
+        "event_damage_boost": 1.464,
+        "keyword_grants": 0.5
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 7 damage to an enemy. If you are in [[Tiny]] hero form, this attack deals 1 additional damage to that enemy and gains overkill."
+    },
+    {
+      "name": "Wasp Sting",
+      "cost": 2.0,
+      "score": 2.7999,
+      "ratio": 0.9333,
+      "num_effects": 1,
+      "effects": {
+        "damage": 3.66
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: If you are in [[Giant]] hero form, deal a total of 4 damage divided among enemies you choose.\n<b>Hero Action</b> <i>(attack)</i>: If you are in [[Tiny]] hero form, deal 5 damage to an enemy."
+    },
+    {
+      "name": "Into the Fray",
+      "cost": 3.0,
+      "score": 3.6022,
+      "ratio": 0.90055,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.6351999999999998,
+        "threat": 0.867
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 6 damage to a minion. For each point of excess damage dealt by this attack, remove 1 threat from the main scheme."
+    },
+    {
+      "name": "Running Interference",
+      "cost": 2.0,
+      "score": 3.298,
+      "ratio": 1.0993333333333333,
+      "num_effects": 2,
+      "effects": {
+        "damage": 1.464,
+        "threat": 1.734
+      },
+      "text": "Play only if your identity has the [[Avenger]] trait.\n<b>Hero Action</b> <i>(thwart)</i>: Remove 2 threat from the main scheme. Remove X additional threat from the main scheme (to a maximum of 3), where X is equal to the villain's stage number."
+    },
+    {
+      "name": "All for One",
+      "cost": 2.0,
+      "score": 3.76,
+      "ratio": 1.2533333333333332,
+      "num_effects": 2,
+      "effects": {
+        "damage": 2.1959999999999997,
+        "event_damage_boost": 1.464
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 3 damage to an enemy and exhaust any number of [[Avenger]] characters you control. Deal 1 additional damage to that enemy for each character exhausted this way."
+    },
+    {
+      "name": "Critical Hit",
+      "cost": 2.0,
+      "score": 1.1443205714285714,
+      "ratio": 0.38144019047619043,
+      "num_effects": 1,
+      "effects": {
+        "stun": 1.1443205714285714
+      },
+      "text": "Play only if there is a side scheme in the victory display.\n<b>Hero Response</b>: After you attack an enemy, stun it."
+    },
+    {
+      "name": "Predictable Ploy",
+      "cost": 2.0,
+      "score": 3.565,
+      "ratio": 1.1883333333333332,
+      "num_effects": 1,
+      "effects": {
+        "cancel_treachery": 3.565
+      },
+      "text": "Play only if there is a side scheme in the victory display.\n<b>Hero Interrupt</b>: When a treachery card is revealed from the encounter deck, cancel its \"<b>When Revealed</b>\" effects."
+    },
+    {
+      "name": "Anticipated Attack",
+      "cost": 2.0,
+      "score": 1.4921680178571428,
+      "ratio": 0.49738933928571427,
+      "num_effects": 1,
+      "effects": {
+        "tough": 1.4921680178571428
+      },
+      "text": "Play only if there is a side scheme in the victory display.\n<b>Hero Interrupt</b> <i>(defense)</i>: When an enemy initiates an attack, give your hero a tough status card."
+    }
+  ]
+}

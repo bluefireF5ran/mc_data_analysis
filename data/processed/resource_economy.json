@@ -1,0 +1,113 @@
+{
+  "n_player_cards": 1555,
+  "n_req_cards": 11,
+  "req_rate": 0.00707,
+  "icon_fractions": {
+    "wild": 0.1106,
+    "mental": 0.272,
+    "physical": 0.2521,
+    "energy": 0.274
+  },
+  "total_icons": {
+    "wild": 181,
+    "mental": 425,
+    "physical": 396,
+    "energy": 429,
+    "all": 1431
+  },
+  "hand_size_at_payment": 5,
+  "tempo_cost_per_miss": 0.75,
+  "p_fail_by_type": {
+    "energy": 0.08829,
+    "mental": 0.08968,
+    "physical": 0.10513
+  },
+  "p_fail_average": 0.09437,
+  "typed_resource_value": 1.0,
+  "typed_resource_restriction_penalty": 0.0005,
+  "resource_requirement_penalty": 0.071,
+  "req_cards": [
+    {
+      "name": "Go All Out",
+      "faction_code": "leadership",
+      "types": [
+        "energy"
+      ]
+    },
+    {
+      "name": "Push Ahead",
+      "faction_code": "leadership",
+      "types": [
+        "mental"
+      ]
+    },
+    {
+      "name": "R&D Facility",
+      "faction_code": "leadership",
+      "types": [
+        "mental",
+        "mental"
+      ]
+    },
+    {
+      "name": "No Quarter",
+      "faction_code": "aggression",
+      "types": [
+        "physical"
+      ]
+    },
+    {
+      "name": "Honed Technique",
+      "faction_code": "aggression",
+      "types": [
+        "mental",
+        "mental",
+        "mental"
+      ]
+    },
+    {
+      "name": "Ready for a Fight",
+      "faction_code": "protection",
+      "types": [
+        "physical"
+      ]
+    },
+    {
+      "name": "Quick Quip",
+      "faction_code": "justice",
+      "types": [
+        "mental"
+      ]
+    },
+    {
+      "name": "Web Binding",
+      "faction_code": "hero",
+      "types": [
+        "mental"
+      ]
+    },
+    {
+      "name": "What Doesn't Kill Me",
+      "faction_code": "protection",
+      "types": [
+        "physical"
+      ]
+    },
+    {
+      "name": "Spider-Man",
+      "faction_code": "basic",
+      "types": [
+        "energy",
+        "mental",
+        "physical"
+      ]
+    },
+    {
+      "name": "Even the Odds",
+      "faction_code": "justice",
+      "types": [
+        "energy"
+      ]
+    }
+  ]
+}

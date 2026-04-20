@@ -1,0 +1,335 @@
+{
+  "threat_loss": [],
+  "discard_cost": [],
+  "discard_top_card": [],
+  "sacrifice": [],
+  "exhaust_and_reattack": [],
+  "self_judge_effect": [],
+  "other_patterns": [
+    {
+      "name": "Taunt",
+      "text": "<b>Hero Action</b>: The villain attacks you. Other characters cannot defend against this attack. Draw 3 cards.",
+      "patterns": [
+        "draw"
+      ]
+    },
+    {
+      "name": "Bombs Away",
+      "text": "<b>Hero Action</b>: Exhaust an [[AERIAL]] character you control and choose a player \u2192 deal 3 damage to the villain and each minion engaged with that player.",
+      "patterns": [
+        "damage"
+      ]
+    },
+    {
+      "name": "Stepping Disc",
+      "text": "<b>Hero Action</b>: Ready your hero. Choose a Magik card in your discard pile not named Stepping Disc and put it on top of your deck.",
+      "patterns": [
+        "ready"
+      ]
+    },
+    {
+      "name": "All-Points Bulletin",
+      "text": "<b>Hero Action</b>: For each [[S.H.I.E.L.D.]] support you control, choose:\n\u2022 Remove 1 threat from a scheme.\n\u2022 Deal 1 damage to an enemy.",
+      "patterns": [
+        "damage",
+        "threat"
+      ]
+    },
+    {
+      "name": "The Hard Call",
+      "text": "<b>Hero Action</b>: Discard a [[S.H.I.E.L.D.]] support you control \u2192 deal X damage to each enemy, where X is the printed cost of the discarded support.",
+      "patterns": [
+        "damage"
+      ]
+    },
+    {
+      "name": "Wakanda Forever!",
+      "text": "<b>Hero Action</b>: Resolve the \"<b>Special</b>\" ability on each [[Black Panther]] upgrade you control in any order.",
+      "patterns": []
+    },
+    {
+      "name": "Enhanced Spider-Sense",
+      "text": "<b>Hero Interrupt</b>: When a treachery card is revealed from the encounter deck, cancel its \"<b>When Revealed</b>\" effects.",
+      "patterns": []
+    },
+    {
+      "name": "Crisis Interdiction",
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 2 threat from a scheme. Then, if you have the [[Aerial]] trait, remove 2 threat from a different scheme.",
+      "patterns": [
+        "threat"
+      ]
+    },
+    {
+      "name": "Ground Stomp",
+      "text": "<b>Hero Action</b>: Deal 1 damage to each enemy.",
+      "patterns": [
+        "damage"
+      ]
+    },
+    {
+      "name": "Supersonic Punch",
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy (8 damage instead if you have the [[Aerial]] trait).",
+      "patterns": [
+        "damage"
+      ]
+    },
+    {
+      "name": "Ancestral Knowledge",
+      "text": "<b>Alter-Ego Action</b>: Choose up to 3 different cards in your discard pile and shuffle them into your deck.",
+      "patterns": []
+    },
+    {
+      "name": "Wakanda Forever!",
+      "text": "<b>Hero Action</b>: Resolve the \"<b>Special</b>\" ability on each [[Black Panther]] upgrade you control in any order.",
+      "patterns": []
+    },
+    {
+      "name": "Wakanda Forever!",
+      "text": "<b>Hero Action</b>: Resolve the \"<b>Special</b>\" ability on each [[Black Panther]] upgrade you control in any order.",
+      "patterns": []
+    },
+    {
+      "name": "Wakanda Forever!",
+      "text": "<b>Hero Action</b>: Resolve the \"<b>Special</b>\" ability on each [[Black Panther]] upgrade you control in any order.",
+      "patterns": []
+    },
+    {
+      "name": "Wakanda Forever!",
+      "text": "<b>Hero Action</b>: Resolve the \"<b>Special</b>\" ability on each [[Black Panther]] upgrade you control in any order.",
+      "patterns": []
+    },
+    {
+      "name": "For Justice!",
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 3 threat from a scheme (4 threat instead if you paid for this card using a [mental] resource).",
+      "patterns": [
+        "threat"
+      ]
+    },
+    {
+      "name": "First Aid",
+      "text": "<b>Action</b>: Heal 2 damage from any character.",
+      "patterns": [
+        "damage"
+      ]
+    },
+    {
+      "name": "Haymaker",
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 3 damage to an enemy.",
+      "patterns": [
+        "damage"
+      ]
+    },
+    {
+      "name": "Coup de Gr\u00e2ce",
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Defeat a non-[[Elite]] minion with an upgrade attached. Ignore any \"<b>When Defeated</b>\" abilities on that minion.",
+      "patterns": []
+    },
+    {
+      "name": "\"I Can Do This All Day\"",
+      "text": "<b>Hero Interrupt</b> <i>(defense)</i>: When an enemy attacks, declare your hero as the defender without exhausting them.",
+      "patterns": []
+    },
+    {
+      "name": "Double Agent",
+      "text": "<b>Action</b>: Remove 2 threat from the main scheme. Place 2 threat on your leader's main scheme.",
+      "patterns": [
+        "threat"
+      ]
+    },
+    {
+      "name": "Ricochet Beam",
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 3 damage to an enemy. Deal 3 damage to an enemy with an upgrade attached.",
+      "patterns": [
+        "damage"
+      ]
+    },
+    {
+      "name": "Metaknowledge",
+      "text": "<b>Hero Interrupt</b>: When an encounter card is revealed, cancel all of its effects and discard it. Take 1 damage for each icon ([star] and [boost]) in that card's boost area.",
+      "patterns": [
+        "damage"
+      ]
+    },
+    {
+      "name": "Intimidation",
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove X threat from a scheme, where X is equal to your ATK.",
+      "patterns": [
+        "threat"
+      ]
+    },
+    {
+      "name": "Deflection",
+      "text": "<b>Hero Interrupt</b>: When an identity would take any amount of damage from an attack, prevent up to 5 of that damage. Discard cards from the top of your deck equal to the amount prevented this way.",
+      "patterns": [
+        "damage"
+      ]
+    },
+    {
+      "name": "Subdue",
+      "text": "<b>Hero Interrupt</b>: When an enemy initiates an attack, that enemy gets -3 ATK for that attack.",
+      "patterns": []
+    },
+    {
+      "name": "\"Think Fast!\"",
+      "text": "Play only if your identity has the [[guardian]] trait.\n<b>Hero Action</b>: Take 1 damage. Confuse the villain.",
+      "patterns": [
+        "damage"
+      ]
+    },
+    {
+      "name": "Master of the Mystic Arts",
+      "text": "<b>Hero Action</b>: Pay the printed cost of the top card of the [[Invocation]] deck \u2192 resolve its \"<b>Special</b>\" ability. Then, place it back on top of the [[Invocation]] deck faceup.",
+      "patterns": []
+    },
+    {
+      "name": "Protective Ward",
+      "text": "<b>Hero Interrupt</b>: When a treachery is revealed from the encounter deck, cancel all of its effects and discard it.",
+      "patterns": []
+    },
+    {
+      "name": "Seven Rings of Raggadorr",
+      "text": "<b>Special</b>: Give up to 3 characters each a tough status card. Place this card in the [[Invocation]] deck discard pile.",
+      "patterns": []
+    },
+    {
+      "name": "Breaking and Entering",
+      "text": "Play only if your identity has the [[SPY]] or [[THIEF]] trait.\n<b>Action</b> <i>(thwart)</i>: Remove 3 threat from a scheme.",
+      "patterns": [
+        "threat"
+      ]
+    },
+    {
+      "name": "Decisive Blow",
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy (7 damage instead if you have played a [[thwart]] event this turn).",
+      "patterns": [
+        "damage"
+      ]
+    },
+    {
+      "name": "Forward Momentum",
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 3 threat from a scheme (5 threat instead if you have played an [[attack]] event this turn).",
+      "patterns": [
+        "threat"
+      ]
+    },
+    {
+      "name": "First Hit",
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 2 damage to the villain.\n<b>Hero Interrupt</b> <i>(attack)</i>: When a minion initiates an attack, deal 2 damage to that minion.",
+      "patterns": [
+        "damage"
+      ]
+    },
+    {
+      "name": "Pivotal Moment",
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 2 damage to the villain (5 damage instead if there is no threat on the main scheme).",
+      "patterns": [
+        "damage",
+        "threat"
+      ]
+    },
+    {
+      "name": "True Grit",
+      "text": "<b>Response</b> <i>(thwart)</i>: After your hero defends against an enemy attack, remove threat from a scheme equal to your hero's THW.",
+      "patterns": [
+        "threat"
+      ]
+    },
+    {
+      "name": "\"I. AM. GROOT!\"",
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal damage to an enemy equal to the number of growth counters on Groot.",
+      "patterns": [
+        "damage"
+      ]
+    },
+    {
+      "name": "\"We Are Groot\"",
+      "text": "<b>Hero Action</b>: Remove up to 4 growth counters from Groot \u2192 choose that many friendly characters. Give each of those characters a tough status card.",
+      "patterns": []
+    },
+    {
+      "name": "Fighting Fit",
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 2 damage to the villain (5 damage instead if your hero's remaining hit points are equal to or greater than your hero's starting hit points).",
+      "patterns": [
+        "damage"
+      ]
+    },
+    {
+      "name": "Reload",
+      "text": "<b>Hero Action</b>: Ready each [[tech]] upgrade you control.",
+      "patterns": [
+        "ready"
+      ]
+    },
+    {
+      "name": "Schadenfreude",
+      "text": "<b>Hero Action</b>: Until the end of the turn, heal 2 damage from Rocket Raccoon each time you deal any amount of damage to an enemy.",
+      "patterns": [
+        "damage"
+      ]
+    },
+    {
+      "name": "In Harm's Way",
+      "text": "Unit Cost 3.\n<b>Hero Action</b> <i>(thwart)</i>: Take 2 damage. Remove 5 threat from a scheme.",
+      "patterns": [
+        "damage",
+        "threat"
+      ]
+    },
+    {
+      "name": "Toe to Toe",
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Choose an enemy. That enemy attacks you. Deal 5 damage to that enemy.",
+      "patterns": [
+        "damage"
+      ]
+    },
+    {
+      "name": "To the Rescue!",
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 2 threat from a scheme.",
+      "patterns": [
+        "threat"
+      ]
+    },
+    {
+      "name": "Arctic Attack",
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Choose:\n\u2022 Deal 4 damage to an enemy and attach a set-aside copy of Frostbite to it.\n\u2022 Deal 6 damage to an enemy with Frostbite attached.",
+      "patterns": [
+        "damage"
+      ]
+    },
+    {
+      "name": "Chill Out!",
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 3 threat from a scheme. Attach a set-aside copy of Frostbite to an enemy.",
+      "patterns": [
+        "threat"
+      ]
+    },
+    {
+      "name": "Go All Out",
+      "text": "Requirement ([energy]). <i>(While paying for this card, spend the listed resources.)</i>\n<b>Hero Action</b> <i>(attack)</i>: Exhaust your hero \u2192 deal damage to an enemy equal to the total of your hero",
+      "patterns": [
+        "damage"
+      ]
+    },
+    {
+      "name": "Noble Sacrifice",
+      "text": "<b>Hero Action</b>: Discard an ally you control \u2192 heal damage from your hero equal to that ally's printed hit points and give your hero a tough status card.",
+      "patterns": [
+        "damage"
+      ]
+    },
+    {
+      "name": "Big Hands",
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy.",
+      "patterns": [
+        "damage"
+      ]
+    },
+    {
+      "name": "Sneak By",
+      "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 3 threat from a scheme.",
+      "patterns": [
+        "threat"
+      ]
+    }
+  ]
+}

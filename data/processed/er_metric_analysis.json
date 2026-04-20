@@ -1,0 +1,189 @@
+{
+  "metadata": {
+    "date": "2026-04-17",
+    "description": "Data-driven ER values for core output metrics, reverse-engineered from actual card pricing",
+    "methodology": "Find events that do X (damage/threat/heal), compute ER_cost / amount. Filtered for purity. Weighted = total_ER / total_amount."
+  },
+  "damage": {
+    "status": "COMPLETE_comprehensive",
+    "total_events_analyzed": 197,
+    "fixed_damage_events": 171,
+    "variable_damage_events": 26,
+    "results": {
+      "pure_damage_no_secondary": {
+        "count": 46,
+        "weighted_avg_er_per_dmg": 0.697,
+        "mean_er_per_dmg": 0.856,
+        "median_er_per_dmg": 0.667
+      },
+      "minor_secondary": {
+        "count": 24,
+        "weighted_avg_er_per_dmg": 0.738,
+        "mean_er_per_dmg": 0.874,
+        "median_er_per_dmg": 0.750
+      },
+      "major_secondary": {
+        "count": 39,
+        "weighted_avg_er_per_dmg": 0.833,
+        "mean_er_per_dmg": 1.089,
+        "median_er_per_dmg": 1.000
+      },
+      "all_fixed_raw": {
+        "count": 171,
+        "weighted_avg_er_per_dmg": 0.725,
+        "mean_er_per_dmg": 0.923,
+        "median_er_per_dmg": 0.750
+      },
+      "all_fixed_adjusted": {
+        "count": 154,
+        "weighted_avg_er_per_dmg": 0.624,
+        "mean_er_per_dmg": 0.779,
+        "median_er_per_dmg": 0.667
+      }
+    },
+    "by_cost_tier": {
+      "cost_0": {"count": 1, "avg_dmg": 2.0, "avg_er_per_dmg": 0.500},
+      "cost_1": {"count": 2, "avg_dmg": 4.0, "avg_er_per_dmg": 0.500},
+      "cost_2": {"count": 7, "avg_dmg": 3.4, "avg_er_per_dmg": 0.875},
+      "cost_3": {"count": 5, "avg_dmg": 6.2, "avg_er_per_dmg": 0.645}
+    },
+    "histogram_raw": {
+      "<0.40": 10,
+      "0.40-0.50": 8,
+      "0.50-0.60": 25,
+      "0.60-0.70": 37,
+      "0.70-0.80": 24,
+      "0.80-1.00": 6,
+      "1.00-1.50": 36,
+      ">1.50": 25
+    },
+    "recommended_value_er_per_dmg": 0.667,
+    "community_estimate": 0.50,
+    "current_model_value": 0.667,
+    "note": "Current model massively overvalues damage. Data converges on 0.667 (median of both pure and full adjusted). Implies 1 ER = 1.5 damage. Blocking 1 avg villain attack (3.29 dmg) = 2.193 ER."
+  },
+  "threat_removal": {
+    "status": "COMPLETE_comprehensive",
+    "total_events_analyzed": 116,
+    "fixed_threat_events": 79,
+    "variable_threat_events": 37,
+    "results": {
+      "pure_no_secondary": {
+        "count": 17,
+        "weighted_avg_er_per_threat": 0.880,
+        "mean_er_per_threat": 0.961,
+        "median_er_per_threat": 1.000
+      },
+      "pure_incl_conditions": {
+        "count": 26,
+        "weighted_avg_er_per_threat": 0.850,
+        "mean_er_per_threat": 0.924,
+        "median_er_per_threat": 1.000
+      },
+      "minor_secondary": {
+        "count": 10,
+        "weighted_avg_er_per_threat": 0.844,
+        "mean_er_per_threat": 0.858,
+        "median_er_per_threat": 1.000
+      },
+      "major_secondary": {
+        "count": 24,
+        "mean_er_per_threat": 1.188,
+        "median_er_per_threat": 1.000
+      },
+      "all_fixed_raw": {
+        "count": 79,
+        "weighted_avg_er_per_threat": 0.835,
+        "mean_er_per_threat": 0.959,
+        "median_er_per_threat": 1.000
+      },
+      "all_fixed_adjusted": {
+        "count": 69,
+        "mean_er_per_threat": 0.795,
+        "median_er_per_threat": 0.750
+      }
+    },
+    "histogram_raw_peak": "1.00-1.50 (31 cards)",
+    "recommended_value_er_per_threat": 1.000,
+    "community_estimate": 0.67,
+    "current_model_value": 1.0,
+    "note": "116 events analyzed (79 fixed). Median is exactly 1.000 across ALL categories — remarkably consistent market rate. Weighted avg 0.835 pulled down by efficient bulk cards (Scout Ahead: 6 threat for 2 ER). Damage vs Threat ratio: 0.667/1.000 = threat costs 1.5x damage. Current model value of 1.0 is confirmed correct."
+  },
+  "healing": {
+    "status": "COMPLETE_comprehensive",
+    "total_events_analyzed": 75,
+    "heal_events": 28,
+    "prevent_events": 25,
+    "tough_events": 18,
+    "combo_events": 4,
+    "results": {
+      "pure_heal": {
+        "count": 8,
+        "weighted_avg_er_per_hp": 0.818,
+        "median_er_per_hp": 1.000
+      },
+      "all_heal_adjusted": {
+        "count": 28,
+        "weighted_avg_er_per_hp": 0.698,
+        "median_er_per_hp": 0.708
+      },
+      "pure_prevent_tough": {
+        "count": 11,
+        "weighted_avg_er_per_hp": 0.592,
+        "median_er_per_hp": 0.609
+      },
+      "all_prevent_tough_adjusted": {
+        "count": 34,
+        "weighted_avg_er_per_hp": 0.521,
+        "median_er_per_hp": 0.444
+      },
+      "all_hp_preservation_adjusted": {
+        "count": 62,
+        "weighted_avg_er_per_hp": 0.587,
+        "median_er_per_hp": 0.500
+      }
+    },
+    "recommended_values": {
+      "heal_er": 1.000,
+      "prevent_er": 0.609
+    },
+    "form_lock_cost": {
+      "per_turn": 2.365,
+      "derivation": "(hero_value 3.334 - ae_value 2.100) + free_villain_scheme (1.131 * 1.0) = 2.365 ER/turn"
+    },
+    "community_estimate": 0.50,
+    "current_model_values": {"heal_er": 1.000, "prevent_er": 0.609},
+    "note": "75 events analyzed. Prevention is 2.3x cheaper than healing per HP (0.304 vs 0.708 adj median). Form lock cost = 2.365 ER/turn forced in AE. Preventing 1 full villain attack costs exactly 1.0 ER (aligned with block_er)."
+  },
+  "hp_increase": {
+    "status": "COMPLETE_basic",
+    "total_upgrades_supports_analyzed": 36,
+    "results": {
+      "best_subset_fixed_generic": {
+        "count": 7,
+        "weighted_avg_er_per_hp": 0.760,
+        "median_er_per_hp": 0.667
+      },
+      "all_pure_hp": {
+        "count": 13,
+        "weighted_avg_er_per_hp": 0.871,
+        "median_er_per_hp": 1.000
+      }
+    },
+    "key_reference_cards": [
+      {"name": "Endurance", "cost": 1, "er": 2, "hp": 3, "er_per_hp": 0.667},
+      {"name": "Mark V Armor", "cost": 3, "er": 4, "hp": 6, "er_per_hp": 0.667},
+      {"name": "Protective Training", "cost": 1, "er": 2, "hp": 3, "er_per_hp": 0.667},
+      {"name": "Reinforced Suit", "cost": 1, "er": 2, "hp": 2, "er_per_hp": 1.000}
+    ],
+    "recommended_value_er_per_hp": 0.667,
+    "community_estimate": 0.40,
+    "note": "Best generic HP cards all price at 0.67 ER/HP (Endurance, Protective Training, Mark V). Bulk discount: larger HP increases are more efficient."
+  },
+  "pending_tasks": [
+    "Comprehensive HP increase analysis (like damage, 50+ cards)",
+    "Aspect restriction penalty implementation",
+    "Form value per turn metric (deferred)",
+    "Consider using prevent_er (0.609) in effect_valuer for damage prevention effects"
+  ]
+}

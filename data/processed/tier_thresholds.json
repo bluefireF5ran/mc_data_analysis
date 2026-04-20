@@ -1,0 +1,17 @@
+{
+  "num_cards_scored": 1393,
+  "num_cards_total": 1516,
+  "score_min": -3.834,
+  "score_max": 11.812,
+  "score_mean": 1.135,
+  "score_median": 0.867,
+  "thresholds": {
+    "S+": 4.261,
+    "S": 3.058,
+    "A": 2.196,
+    "B": 1.464,
+    "C": 0.867,
+    "D": 0.286,
+    "E": 0.0
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "total_cards": 4230,
+  "by_dorso_category": {
+    "BLUE": 2000,
+    "ORANGE": 1766,
+    "PURPLE": 464,
+    "UNKNOWN": 0
+  },
+  "by_game_category": {
+    "ENCOUNTER_CARD": 1533,
+    "ENCOUNTER_CARD_VILLAIN": 218,
+    "SPECIAL_CARD_OBLIGATION": 101,
+    "SIDE_SCHEME": 399,
+    "ENCOUNTER_CARD_EVIDENCE": 9,
+    "HERO_CARD": 1970
+  }
+}

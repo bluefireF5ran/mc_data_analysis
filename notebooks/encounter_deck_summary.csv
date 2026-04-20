@@ -1,52 +1,52 @@
 scenario,size,#mandatory,#optional,mandatory_sets,optional_sets,std_var,exp_var
 wrecking_crew,60,5,0,"wrecking_crew, wrecker, thunderball, piledriver, and bulldozer",,standard,expert
-dark_beast,46,7,1,"dark_beast, dark beast (iii) for expert mode.) dark beast, blue moon, genosha, savage land, and standard sets. one modular set (dystopian nightmare)., standard",dystopian nightmare,standard,expert
-kang,44,3,1,"kang, and kang (iii). kang, standard",temporal,standard,expert
-baron_zemo,43,5,2,"baron_zemo, s.h.i.e.l.d. executive board, executive board evidence, and, standard","scientist supreme, s.h.i.e.l.d.",standard,expert
-red_skull,42,3,2,"red_skull, red skull (ii). red skull, standard","hydra assault, hydra patrol",standard,expert
-mutagen_formula,41,2,1,"mutagen_formula, standard",goblin gimmicks,standard,expert
-project_wideawake,41,5,1,"project_wideawake, sentinel (iii) for expert mode.) project wideawake, zero tolerance, and standard sets. one modular set (sentinels)., standard",sentinels,standard,expert
-nebula,40,5,1,"nebula, power stone, ship command, and, standard",space pirates,standard,expert
-escape_the_museum,39,5,1,"escape_the_museum, galactic artifacts, ship command, and, standard",menagerie medley,standard,expert
-mister_sinister,39,7,1,"mister_sinister, flight, super strength, telepathy, hope summers, and, standard",nasty boys,standard,expert
-morlock_siege,39,3,2,"morlock_siege, marauders on side a (side b for expert mode). morlock siege, standard","military grade, mutant slayers",standard,expert
-magneto_villain,38,4,1,"magneto_villain, magneto (iii) for expert mode.) magneto, standard sets. one modular set (acolytes)., standard",acolytes,standard,expert
-zola,38,3,1,"zola, zola (ii). zola, standard",under attack,standard,expert
-on_the_run,37,5,2,"on_the_run, marauders on side a (side b for expert mode). on the run, mutant slayers, and, standard","military grade, nasty boys",standard,expert
+kang,44,2,1,"kang, standard",temporal,standard,expert
+red_skull,42,3,2,"red_skull, red skull, standard","hydra assault, hydra patrol",standard,expert
+mutagen_formula,41,3,1,"mutagen_formula, ) mutagen formula, standard",goblin gimmicks,standard,expert
+crossbones,41,4,3,"crossbones, experimental weapons, and standard, standard","hydra assault, weapon master, legions of hydra",standard,expert
+nebula,40,6,1,"nebula, ) nebula, power stone, ship command, and standard, standard",space pirates,standard,expert
+escape_the_museum,39,6,1,"escape_the_museum, ) escape the museum, galactic artifacts, ship command, and standard, standard",menagerie medley,standard,expert
+mister_sinister,38,8,1,"mister_sinister, mister sinister, flight, super strength, telepathy, hope summers, and standard, standard",nasty boys,standard,expert
+zola,38,2,1,"zola, standard",under attack,standard,expert
+magneto_villain,38,2,1,"magneto_villain, standard",acolytes,standard,expert
+baron_zemo,38,5,2,"baron_zemo, executive board, executive board evidence, and standard, standard","scientist supreme, s.h.i.e.l.d.",standard,expert
 m.o.d.o.k.,37,2,1,"m.o.d.o.k., standard",scientist supreme,standard,expert
-mansion_attack,36,8,1,"mansion_attack, avalanche (a), blob (a), pyro (a), and toad (a). (use their (b) sides for expert mode.) mansion attack, brotherhood, and standard sets. one modular set (mystique)., standard",mystique,standard,expert
-hela,36,4,2,"hela, standard sets. two modular encounter sets (legions of hel, frost giants)., standard","legions of hel, frost giants",standard,expert
-black_widow_villain,36,2,2,"black_widow_villain, standard","a.i.m. abduction, a.i.m. science",standard,expert
-four_horsemen,35,9,2,"four_horsemen, war (a), famine (a), pestilence (a), death (a), four horsemen, standard, and two modular sets (dystopian nightmare, hounds).","dystopian nightmare, hounds",standard,expert
-venom_goblin,35,5,1,"venom_goblin, venom goblin (iii) for expert mode.) venom goblin, symbiotic strength, and, standard",goblin gear,standard,expert
-stryfe,35,4,2,"stryfe, hope summers, and, standard","extreme measures, mutant insurrection",standard,expert
-infiltrate_the_museum,34,4,1,"infiltrate_the_museum, galactic artifacts, and, standard",menagerie medley,standard,expert
-risky_business,34,2,1,"risky_business, standard",goblin gimmicks,standard,expert
-master_mold,34,5,1,"master_mold, master mold (iii) for expert mode.) master mold, sentinels, and standard sets. one modular set (zero tolerance)., standard",zero tolerance,standard,expert
-absorbing_man,34,3,1,"absorbing_man, absorbing man (ii). absorbing man, standard",hydra patrol,standard,expert
-venom,33,4,1,"venom, symbiotic strength, and, standard",down to earth.,standard,expert
-sandman,33,4,1,"sandman, city in chaos, and, standard",down to earth,standard,expert
-apocalypse,33,6,2,"apocalypse, apocalypse (iii). (apocalypse (iii) only for expert mode.) apocalypse, prelates, and standard sets. two modular sets (dark riders, infinites)., standard","dark riders, infinites",standard,expert
-brotherhood_of_badoon,32,4,1,"brotherhood_of_badoon, ship command, and, standard",band of badoon,standard,expert
-tower_defense,32,4,1,"tower_defense, proxima midnight i, standard sets. one modular encounter set (armies of titan)., standard",armies of titan,standard,expert
-taskmaster,32,5,1,"taskmaster, taskmaster (ii). taskmaster, hydra patrol, and, standard",weapon master,standard,expert
-sabretooth,32,5,2,"sabretooth, sabretooth (iii) for expert mode.) sabretooth, standard sets. two modular sets (brotherhood, mystique)., standard","brotherhood, mystique",standard,expert
-sinister_six,31,10,0,"sinister_six, doctor octopus, electro, hobgoblin, kraven the hunter, scorpion, and vulture. the sinister six, guerrilla tactics, and, standard",,standard,expert
-unus,31,4,1,"unus, infinites, and standard sets. one modular set (dystopian nightmare)., standard",dystopian nightmare,standard,expert
-ultron,30,2,1,"ultron, standard",under attack,standard,expert
-rhino,30,2,1,"rhino, standard",bomb scare,standard,expert
-klaw,30,2,1,"klaw, standard",masters of evil,standard,expert
-mysterio,30,4,1,"mysterio, personal nightmare, and, standard",whispers of paranoia.,standard,expert
-ronan,30,5,1,"ronan, power stone, ship command, and, standard",kree militants,standard,expert
-juggernaut,30,4,1,"juggernaut, hope summers, and, standard",black tom cassidy,standard,expert
-loki,29,4,1,"loki, infinity gauntlet, and, standard",s,standard,expert
-en_sabah_nur,29,5,2,"en_sabah_nur, apocalypse (iii) for expert mode.) en sabah nur, standard sets. two modular sets (celestial tech, clan akkaba)., standard","celestial tech, clan akkaba",standard,expert
-batroc,29,2,2,"batroc, standard","a.i.m. science, batrocs's brigade",standard,expert
-crossbones,26,5,3,"crossbones, crossbones (ii). crossbones, experimental weapons, and, standard","hydra assault, weapon master, and legions of hydra",standard,expert
+black_widow_villain,37,3,2,"black_widow_villain, ) black widow, standard","a.i.m. abduction, a.i.m. science",standard,expert
+on_the_run,37,5,2,"on_the_run, on the run, mutant slayers, and standard, standard","military grade, nasty boys",standard,expert
+four_horsemen,35,2,2,"four_horsemen, standard","dystopian nightmare, hounds",standard,expert
+morlock_siege,35,3,2,"morlock_siege, morlock siege, standard","military grade, mutant slayers",standard,expert
+hela,35,3,2,"hela, two modular, standard","legions of hel, frost giants",standard,expert
+venom_goblin,35,5,1,"venom_goblin, ) venom goblin, symbiotic strength, and standard, standard",goblin gear,standard,expert
+infiltrate_the_museum,34,5,1,"infiltrate_the_museum, ) infiltrate the museum, galactic artifacts, and standard, standard",menagerie medley,standard,expert
+stryfe,34,4,2,"stryfe, hope summers, and standard, standard","extreme measures, mutant insurrection",standard,expert
+absorbing_man,34,3,1,"absorbing_man, absorbing man, standard",hydra patrol,standard,expert
+risky_business,34,3,1,"risky_business, ) risky business, standard",goblin gimmicks,standard,expert
+apocalypse,33,2,2,"apocalypse, standard","dark riders, infinites",standard,expert
+taskmaster,33,4,1,"taskmaster, hydra patrol, and standard, standard",weapon master,standard,expert
+sandman,33,5,1,"sandman, ) sandman, city in chaos, and standard, standard",down to earth,standard,expert
+venom,33,5,1,"venom, ) venom, symbiotic strength, and standard, standard",down to earth.,standard,expert
+tower_defense,32,2,1,"tower_defense, standard",armies of titan,standard,expert
+brotherhood_of_badoon,32,5,1,"brotherhood_of_badoon, ) brotherhood of badoon, ship command, and standard, standard",band of badoon,standard,expert
+sabretooth,31,2,2,"sabretooth, standard","brotherhood, mystique",standard,expert
+sinister_six,31,5,0,"sinister_six, the sinister six, guerrilla tactics, and standard, standard",,standard,expert
+rhino,30,3,1,"rhino, ) rhino, standard",bomb scare,standard,expert
+mysterio,30,5,1,"mysterio, ) mysterio, personal nightmare, and standard, standard",whispers of paranoia.,standard,expert
+ronan,30,6,1,"ronan, ) ronan the accuser, power stone, ship command, and standard, standard",kree militants,standard,expert
+ultron,30,3,1,"ultron, ) ultron, standard",under attack,standard,expert
+klaw,30,3,1,"klaw, ) klaw, standard",masters of evil,standard,expert
+project_wideawake,30,2,1,"project_wideawake, standard",sentinels,standard,expert
+en_sabah_nur,29,2,2,"en_sabah_nur, standard","celestial tech, clan akkaba",standard,expert
+loki,29,4,1,"loki, infinity gauntlet, and standard, standard",s,standard,expert
+juggernaut,29,4,1,"juggernaut, hope summers, and standard, standard",black tom cassidy,standard,expert
+mansion_attack,28,2,1,"mansion_attack, standard",mystique,standard,expert
+master_mold,27,2,1,"master_mold, standard",zero tolerance,standard,expert
+batroc,25,3,2,"batroc, ) batroc, standard","a.i.m. science, batrocs's brigade",standard,expert
 ebony_maw,24,2,0,"ebony_maw, standard",,standard,expert
+unus,23,2,1,"unus, standard",dystopian nightmare,standard,expert
+dark_beast,22,2,1,"dark_beast, standard",dystopian nightmare,standard,expert
 thanos,21,2,0,"thanos, standard",,standard,expert
-thunderbolts,19,2,0,"thunderbolts, standard",,standard,expert
+thunderbolts,19,3,0,"thunderbolts, ) thunderbolts, standard",,standard,expert
 mojo,19,2,0,"mojo, standard",,standard,expert
-the_hood,17,2,0,"the_hood, standard",,standard,expert
+the_hood,17,3,0,"the_hood, ) the hood, standard",,standard,expert
 magog,17,2,1,"magog, standard",1 random modular set from the mojomania scenario pack,standard,expert
 spiral,15,2,1,"spiral, standard",from the mojomania scenario pack,standard,expert

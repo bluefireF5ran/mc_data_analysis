@@ -1,0 +1,760 @@
+{
+  "total_cards": 1516,
+  "zero_effect_cards": [
+    {
+      "name": "Front Organization",
+      "code": "50028",
+      "type": "support",
+      "faction": "basic",
+      "cost": 0,
+      "er_efficiency": 0.0,
+      "tier": "E",
+      "text_preview": "Play under any player's control. Max 1 per player.\n<b>Interrupt</b>: When an encounter card effect would discard a card you control, discard Front Organization instead of discarding that card.",
+      "breakdown": {},
+      "issue": "ZERO_EFFECT"
+    },
+    {
+      "name": "No, You Move!",
+      "code": "56207",
+      "type": "upgrade",
+      "faction": "basic",
+      "cost": 0,
+      "er_efficiency": 0.0,
+      "tier": "E",
+      "text_preview": "<b>Forced Interrupt</b>: When the enemy leader would attack you, attach Cap's Shield to your Captain America leader and resolve this attack against him instead. Discard this card.",
+      "breakdown": {},
+      "issue": "MISSED_MECHANIC",
+      "missed_mechanics": [
+        [
+          "redirect_attack",
+          "would attack you, attach cap's shield to your captain america leader and resolve"
+        ]
+      ]
+    },
+    {
+      "name": "Phoenix Force",
+      "code": "34002a",
+      "type": "upgrade",
+      "faction": "hero",
+      "cost": 0,
+      "er_efficiency": 0.0,
+      "tier": "E",
+      "text_preview": "Permanent.\nYou gain the [[RESTRAINED]] trait.\n<b>Forced Response</b>: After the last power counter is removed from here, flip this card.",
+      "breakdown": {},
+      "issue": "ZERO_EFFECT"
+    },
+    {
+      "name": "SP//dr Suit",
+      "code": "31001b",
+      "type": "support",
+      "faction": "hero",
+      "cost": 0,
+      "er_efficiency": 0.0,
+      "tier": "E",
+      "text_preview": "Permanent. This card's printed text box cannot be treated as if it were blank.\n<i>Return to Base</i> \u2014 <b>Forced Interrupt</b>: When you flip to this side, flip SP//dr to Peni Parker. Detach Peni Park",
+      "breakdown": {},
+      "issue": "ZERO_EFFECT"
+    },
+    {
+      "name": "SP//dr",
+      "code": "31002b",
+      "type": "upgrade",
+      "faction": "hero",
+      "cost": 0,
+      "er_efficiency": 0.0,
+      "tier": "E",
+      "text_preview": "Permanent. This card's printed text box cannot be treated as if it were blank.\n<i>Suit Up!</i> \u2014 <b>Forced Interrupt</b>: When you flip to this side, flip SP//dr Suit to its [[Active]] side. Attach th",
+      "breakdown": {},
+      "issue": "ZERO_EFFECT"
+    },
+    {
+      "name": "Side Holster",
+      "code": "20021",
+      "type": "upgrade",
+      "faction": "basic",
+      "cost": 0,
+      "er_efficiency": 0.0,
+      "tier": "E",
+      "text_preview": "Play under any player's control.\nMax 1 per player.\nYou can control 1 additional [[weapon]] upgrade that has the restricted keyword.",
+      "breakdown": {},
+      "issue": "ZERO_EFFECT"
+    },
+    {
+      "name": "Coordinated Effort",
+      "code": "58032",
+      "type": "upgrade",
+      "faction": "leadership",
+      "cost": 0,
+      "er_efficiency": 0.0,
+      "tier": "E",
+      "text_preview": "Attach to an encounter card in play. Max 1 per encounter card.\nWhile paying costs on attached card, any player may help pay those costs.",
+      "breakdown": {},
+      "issue": "ZERO_EFFECT"
+    }
+  ],
+  "outlier_cards": [
+    {
+      "name": "Laser Cannon",
+      "code": "04158",
+      "type": "upgrade",
+      "faction": "campaign",
+      "cost": 0,
+      "er_efficiency": 17.981,
+      "tier": "S+",
+      "text_preview": "Setup.\n<b>Hero Action:</b> Discard this card and remove it from the campaign log \u2192 deal 5 damage to the villain and each enemy engaged with you.",
+      "breakdown": {
+        "damage": 17.981
+      },
+      "breakdown_raw": {
+        "damage": 7.492
+      },
+      "base_stat_value": 0.0,
+      "effect_value_raw": 17.981,
+      "cost_penalty": 0.0,
+      "issue": "OUTLIER_HIGH"
+    },
+    {
+      "name": "Creative Solution",
+      "code": "16155",
+      "type": "event",
+      "faction": "campaign",
+      "cost": 0,
+      "er_efficiency": 16.728,
+      "tier": "S+",
+      "text_preview": "Unit Cost 2.\n<b>Hero Action</b>: Draw 1 card and remove a status card from any character. If the status card type removed this way was:\n- Tough - Deal 3 damage to an enemy.\n- Stun - Remove 3 threat fr",
+      "breakdown": {
+        "damage": 2.196,
+        "threat": 2.601,
+        "stun": 1.144,
+        "confuse": 1.487,
+        "tough": 1.658,
+        "heal": 3.3,
+        "draw": 1.277,
+        "remove_status": 2.564
+      },
+      "base_stat_value": 0.0,
+      "effect_value_raw": 16.228,
+      "cost_penalty": 0.0,
+      "issue": "OUTLIER_HIGH"
+    },
+    {
+      "name": "Coup de Gr\u00e2ce",
+      "code": "32176",
+      "type": "upgrade",
+      "faction": "campaign",
+      "cost": 0,
+      "er_efficiency": 14.056,
+      "tier": "S+",
+      "text_preview": "<b>Hero Interrupt</b>: When you attack, this attack deals 3 additional damage and gains overkill. Remove this card from the game and the campaign pool.",
+      "breakdown": {
+        "event_damage_boost": 13.176,
+        "remove_from_game": 0.08,
+        "keyword_grants": 0.5
+      },
+      "breakdown_raw": {
+        "event_damage_boost": 4.392,
+        "remove_from_game": 0.08,
+        "keyword_grants": 0.5
+      },
+      "base_stat_value": 0.0,
+      "effect_value_raw": 13.756,
+      "cost_penalty": 0.0,
+      "issue": "OUTLIER_HIGH"
+    },
+    {
+      "name": "Coup de Gr\u00e2ce",
+      "code": "32181",
+      "type": "upgrade",
+      "faction": "campaign",
+      "cost": 0,
+      "er_efficiency": 14.056,
+      "tier": "S+",
+      "text_preview": "<b>Hero Interrupt</b>: When you attack, this attack deals 3 additional damage and gains overkill. Remove this card from the game and the campaign pool.",
+      "breakdown": {
+        "event_damage_boost": 13.176,
+        "remove_from_game": 0.08,
+        "keyword_grants": 0.5
+      },
+      "breakdown_raw": {
+        "event_damage_boost": 4.392,
+        "remove_from_game": 0.08,
+        "keyword_grants": 0.5
+      },
+      "base_stat_value": 0.0,
+      "effect_value_raw": 13.756,
+      "cost_penalty": 0.0,
+      "issue": "OUTLIER_HIGH"
+    },
+    {
+      "name": "Heavy Cannon",
+      "code": "16163",
+      "type": "upgrade",
+      "faction": "campaign",
+      "cost": 0,
+      "er_efficiency": 11.948,
+      "tier": "S+",
+      "text_preview": "Unit Cost 4.\n<b>Hero Action</b>: Exhaust Heavy Cannon \u2192 deal 1 damage to each enemy. If you control the Milano, deal 1 additional damage to the villain.",
+      "breakdown": {
+        "damage": 5.992,
+        "event_damage_boost": 5.856
+      },
+      "breakdown_raw": {
+        "damage": 1.498,
+        "event_damage_boost": 1.464
+      },
+      "base_stat_value": 0.0,
+      "effect_value_raw": 11.848,
+      "cost_penalty": 0.0,
+      "issue": "OUTLIER_HIGH"
+    },
+    {
+      "name": "Captain America",
+      "code": "53023",
+      "type": "upgrade",
+      "faction": "leadership",
+      "cost": 0,
+      "er_efficiency": 11.812,
+      "tier": "S+",
+      "text_preview": "Play only if you are the Bucky Barnes or Sam Wilson player.\n<b>Hero Action</b>: Exhaust Captain America and spend a [physical] resource \u2192 find Captain America's Shield and add it to your hand. If it l",
+      "breakdown": {
+        "damage": 11.712,
+        "recursion": 0.8,
+        "spend_cost": -1.0
+      },
+      "breakdown_raw": {
+        "damage": 2.928,
+        "recursion": 0.8,
+        "spend_cost": -1.0
+      },
+      "base_stat_value": 0.0,
+      "effect_value_raw": 11.512,
+      "cost_penalty": 0.0,
+      "issue": "OUTLIER_HIGH"
+    },
+    {
+      "name": "Ferocious Attack",
+      "code": "32179",
+      "type": "upgrade",
+      "faction": "campaign",
+      "cost": 0,
+      "er_efficiency": 10.11,
+      "tier": "S+",
+      "text_preview": "<b>Hero Action</b> <i>(attack)</i>: Spend 3 resources of any type \u2192 deal 6 damage to an enemy and ready your hero. Remove this card from the game and the campaign pool.",
+      "breakdown": {
+        "damage": 10.541,
+        "ready": 1.989,
+        "spend_cost": -3.0,
+        "remove_from_game": 0.08
+      },
+      "breakdown_raw": {
+        "damage": 4.392,
+        "ready": 0.663,
+        "spend_cost": -3.0,
+        "remove_from_game": 0.08
+      },
+      "base_stat_value": 0.0,
+      "effect_value_raw": 9.61,
+      "cost_penalty": 0.0,
+      "issue": "OUTLIER_HIGH"
+    },
+    {
+      "name": "Heroic Intervention",
+      "code": "32188",
+      "type": "upgrade",
+      "faction": "campaign",
+      "cost": 0,
+      "er_efficiency": 9.642,
+      "tier": "S+",
+      "text_preview": "<b>Hero Action</b> <i>(thwart)</i>: Spend 3 resources of any type \u2192 remove 5 threat from among schemes in play. You gain a tough status card. Remove this card from the game and the campaign pool.",
+      "breakdown": {
+        "threat": 10.404,
+        "tough": 1.658,
+        "spend_cost": -3.0,
+        "remove_from_game": 0.08
+      },
+      "breakdown_raw": {
+        "threat": 4.335,
+        "tough": 1.658,
+        "spend_cost": -3.0,
+        "remove_from_game": 0.08
+      },
+      "base_stat_value": 0.0,
+      "effect_value_raw": 9.142,
+      "cost_penalty": 0.0,
+      "issue": "OUTLIER_HIGH"
+    },
+    {
+      "name": "Shock and Awe",
+      "code": "32184",
+      "type": "upgrade",
+      "faction": "campaign",
+      "cost": 0,
+      "er_efficiency": 9.621,
+      "tier": "S+",
+      "text_preview": "<b>Hero Action</b> <i>(attack)</i>: Spend 3 resources of any type \u2192 deal 6 damage to an enemy and ready each ally you control. Remove this card from the game and the campaign pool.",
+      "breakdown": {
+        "damage": 10.541,
+        "ready": 1.5,
+        "spend_cost": -3.0,
+        "remove_from_game": 0.08
+      },
+      "breakdown_raw": {
+        "damage": 4.392,
+        "ready": 0.5,
+        "spend_cost": -3.0,
+        "remove_from_game": 0.08
+      },
+      "base_stat_value": 0.0,
+      "effect_value_raw": 9.121,
+      "cost_penalty": 0.0,
+      "issue": "OUTLIER_HIGH"
+    },
+    {
+      "name": "Surprise!",
+      "code": "32187",
+      "type": "upgrade",
+      "faction": "campaign",
+      "cost": 0,
+      "er_efficiency": 9.592,
+      "tier": "S+",
+      "text_preview": "<b>Hero Reponse</b>: After you thwart, remove 3 threat from among schemes in play. Confuse an enemy. Remove this card from the game and the campaign pool.",
+      "breakdown": {
+        "threat": 6.242,
+        "confuse": 1.487,
+        "remove_status": 1.282,
+        "remove_from_game": 0.08
+      },
+      "breakdown_raw": {
+        "threat": 2.601,
+        "confuse": 1.487,
+        "remove_status": 1.282,
+        "remove_from_game": 0.08
+      },
+      "base_stat_value": 0.0,
+      "effect_value_raw": 9.092,
+      "cost_penalty": 0.0,
+      "issue": "OUTLIER_HIGH"
+    },
+    {
+      "name": "Surprise!",
+      "code": "32191",
+      "type": "upgrade",
+      "faction": "campaign",
+      "cost": 0,
+      "er_efficiency": 9.592,
+      "tier": "S+",
+      "text_preview": "<b>Hero Reponse</b>: After you thwart, remove 3 threat from among schemes in play. Confuse an enemy. Remove this card from the game and the campaign pool.",
+      "breakdown": {
+        "threat": 6.242,
+        "confuse": 1.487,
+        "remove_status": 1.282,
+        "remove_from_game": 0.08
+      },
+      "breakdown_raw": {
+        "threat": 2.601,
+        "confuse": 1.487,
+        "remove_status": 1.282,
+        "remove_from_game": 0.08
+      },
+      "base_stat_value": 0.0,
+      "effect_value_raw": 9.092,
+      "cost_penalty": 0.0,
+      "issue": "OUTLIER_HIGH"
+    },
+    {
+      "name": "Adrenal Stims",
+      "code": "04155",
+      "type": "upgrade",
+      "faction": "campaign",
+      "cost": 0,
+      "er_efficiency": 9.581,
+      "tier": "S+",
+      "text_preview": "Setup.\n<b>Hero Action:</b> Discard this card and remove it from the campaign log \u2192 ready your hero and heal 5 damage from them.",
+      "breakdown": {
+        "heal": 5.5,
+        "ready": 3.981
+      },
+      "breakdown_raw": {
+        "heal": 5.5,
+        "ready": 1.327
+      },
+      "base_stat_value": 0.0,
+      "effect_value_raw": 9.481,
+      "cost_penalty": 0.0,
+      "issue": "OUTLIER_HIGH"
+    },
+    {
+      "name": "Mentorship",
+      "code": "32194",
+      "type": "upgrade",
+      "faction": "campaign",
+      "cost": 0,
+      "er_efficiency": 9.484,
+      "tier": "S+",
+      "text_preview": "<b>Hero Action</b> <i>(thwart)</i>: Spend 3 resources of any type \u2192 remove 5 threat from among schemes in play. Ready each ally you control. Remove this card from the game and the campaign pool.",
+      "breakdown": {
+        "threat": 10.404,
+        "ready": 1.5,
+        "spend_cost": -3.0,
+        "remove_from_game": 0.08
+      },
+      "breakdown_raw": {
+        "threat": 4.335,
+        "ready": 0.5,
+        "spend_cost": -3.0,
+        "remove_from_game": 0.08
+      },
+      "base_stat_value": 0.0,
+      "effect_value_raw": 8.984,
+      "cost_penalty": 0.0,
+      "issue": "OUTLIER_HIGH"
+    },
+    {
+      "name": "Mission Team",
+      "code": "45171a",
+      "type": "support",
+      "faction": "campaign",
+      "cost": 0,
+      "er_efficiency": 9.1,
+      "tier": "S+",
+      "text_preview": "Mission Team cannot be discarded and the first player gains control of it.\n<b>Action</b>: Exhaust Mission Team \u2192 choose:\n\u2022 Reduce the cost of the next ally played to the mission this phase by 2.\n\u2022 Mak",
+      "breakdown": {
+        "cost_reduction": 6.0,
+        "cost_reduction_net": 3.0
+      },
+      "breakdown_raw": {
+        "cost_reduction": 2.0,
+        "cost_reduction_net": 1.0
+      },
+      "base_stat_value": 0.0,
+      "effect_value_raw": 9.0,
+      "cost_penalty": 0.0,
+      "issue": "OUTLIER_HIGH"
+    },
+    {
+      "name": "Power Unleashed",
+      "code": "16175",
+      "type": "event",
+      "faction": "campaign",
+      "cost": 0,
+      "er_efficiency": 8.375,
+      "tier": "S+",
+      "text_preview": "Unit Cost 7.\n<b>Hero Action</b>: Deal 5 damage to the villain and remove 5 threat from the main scheme. Remove this card from the game.",
+      "breakdown": {
+        "damage": 3.66,
+        "threat": 4.335,
+        "remove_from_game": 0.08
+      },
+      "base_stat_value": 0.0,
+      "effect_value_raw": 8.075,
+      "cost_penalty": 0.0,
+      "issue": "OUTLIER_HIGH"
+    },
+    {
+      "name": "Made of Rage",
+      "code": "32007",
+      "type": "event",
+      "faction": "hero",
+      "cost": 0,
+      "er_efficiency": 8.287,
+      "tier": "S+",
+      "text_preview": "<b>Hero Interrupt</b>: When you make a basic attack, discard a tough status card from your hero \u2192 you get +6 ATK for that attack. That attack gains overkill.",
+      "breakdown": {
+        "tough": 1.658,
+        "hero_atk_boost": 4.392,
+        "extra_activation": 1.237,
+        "keyword_grants": 0.5
+      },
+      "base_stat_value": 0.0,
+      "effect_value_raw": 7.787,
+      "cost_penalty": 0.0,
+      "issue": "OUTLIER_HIGH"
+    },
+    {
+      "name": "Grant Ward",
+      "code": "50022",
+      "type": "ally",
+      "faction": "basic",
+      "cost": 0,
+      "er_efficiency": -3.834,
+      "tier": "F",
+      "text_preview": "Grant Ward cannot defend.\n<b>Forced Response</b>: After you reveal a treachery, you may spend a [mental] resource. If you do not, take damage equal to Grant Ward's ATK and remove Grant Ward from the g",
+      "breakdown": {
+        "spend_cost": -1.0,
+        "treachery_risk": -2.934
+      },
+      "base_stat_value": 3.2,
+      "effect_value_raw": -3.934,
+      "cost_penalty": 0.0,
+      "issue": "OUTLIER_LOW"
+    },
+    {
+      "name": "Wrist Navigator",
+      "code": "27189a",
+      "type": "upgrade",
+      "faction": "campaign",
+      "cost": 0,
+      "er_efficiency": -2.049,
+      "tier": "F",
+      "text_preview": "Setup. Permanent.\n<b>Forced Response</b>: After a minion or side scheme enters play, attach Wrist Navigator to it.\n<b>Interrupt</b>: When the attached card is defeated, draw 1 card. <i>(Return this ca",
+      "breakdown": {
+        "draw": 0.638,
+        "side_scheme_spawn": -2.787
+      },
+      "breakdown_raw": {
+        "draw": 0.638,
+        "side_scheme_spawn": -2.787
+      },
+      "base_stat_value": 0.0,
+      "effect_value_raw": -2.149,
+      "cost_penalty": 0.0,
+      "issue": "OUTLIER_LOW"
+    }
+  ],
+  "missed_mechanic_cards": [
+    {
+      "name": "No, You Move!",
+      "code": "56207",
+      "type": "upgrade",
+      "faction": "basic",
+      "cost": 0,
+      "er_efficiency": 0.0,
+      "tier": "E",
+      "text_preview": "<b>Forced Interrupt</b>: When the enemy leader would attack you, attach Cap's Shield to your Captain America leader and resolve this attack against him instead. Discard this card.",
+      "breakdown": {},
+      "issue": "MISSED_MECHANIC",
+      "missed_mechanics": [
+        [
+          "redirect_attack",
+          "would attack you, attach cap's shield to your captain america leader and resolve"
+        ]
+      ]
+    },
+    {
+      "name": "Angela",
+      "code": "18011",
+      "type": "ally",
+      "faction": "aggression",
+      "cost": 0,
+      "er_efficiency": 0.75,
+      "tier": "D",
+      "text_preview": "<b>Forced Response</b>: After Angela enters play under your control, search the top 10 cards of the encounter deck for a minion and put it into play engaged with you. Shuffle the encounter deck. If a ",
+      "missed_mechanics": [
+        [
+          "encounter_shuffle",
+          "shuffle the encounter deck. if a minion was not put into"
+        ]
+      ],
+      "issue": "MISSED_MECHANIC"
+    },
+    {
+      "name": "Soul World",
+      "code": "21033",
+      "type": "support",
+      "faction": "hero",
+      "cost": 1,
+      "er_efficiency": 0.212,
+      "tier": "E",
+      "text_preview": "<b>Response</b>: After your deck runs out of cards, place 1 soul counter here.\n<b>Alter-Ego Action</b>: Exhaust Soul World and remove 1 soul counter from it \u2192 heal all damage from your identity.",
+      "missed_mechanics": [
+        [
+          "counter_effect",
+          "remove 1 soul counter from it"
+        ]
+      ],
+      "issue": "MISSED_MECHANIC"
+    },
+    {
+      "name": "Scarlet Spider",
+      "code": "52013",
+      "type": "ally",
+      "faction": "protection",
+      "cost": 3,
+      "er_efficiency": 0.0,
+      "tier": "E",
+      "text_preview": "<b>Interrupt</b>: When another [[Web-Warrior]] character would take any amount of damage, Scarlet Spider takes that damage instead.",
+      "missed_mechanics": [
+        [
+          "redirect_attack",
+          "takes that damage instead"
+        ]
+      ],
+      "issue": "MISSED_MECHANIC"
+    },
+    {
+      "name": "Firebird",
+      "code": "58012",
+      "type": "ally",
+      "faction": "justice",
+      "cost": 2,
+      "er_efficiency": 0.0,
+      "tier": "E",
+      "text_preview": "If you overpaid for Firebird, put 1 rebirth counter on her.\n<b>Interrupt</b>: When Firebird would be defeated by consequential damage, remove 1 rebirth counter from her \u2192 heal all damage from her inst",
+      "missed_mechanics": [
+        [
+          "counter_effect",
+          "remove 1 rebirth counter from her \u2192"
+        ]
+      ],
+      "issue": "MISSED_MECHANIC"
+    }
+  ],
+  "missed_mechanic_frequency": {
+    "redirect_attack": 2,
+    "counter_effect": 2,
+    "encounter_shuffle": 1
+  },
+  "effect_pattern_usage": {
+    "damage": 301,
+    "threat": 193,
+    "ready": 134,
+    "draw": 133,
+    "resource_gen": 106,
+    "heal": 100,
+    "hero_atk_boost": 97,
+    "recursion": 91,
+    "keyword_grants": 79,
+    "search": 75,
+    "prevent": 67,
+    "confuse": 66,
+    "tough": 66,
+    "stun": 63,
+    "hero_thw_boost": 62,
+    "hp_boost": 53,
+    "hero_def_boost": 47,
+    "defeat_minion": 47,
+    "spend_cost": 45,
+    "resource_net": 36,
+    "form_flip": 35,
+    "remove_from_game": 35,
+    "wild_versatility": 31,
+    "structural_utility": 30,
+    "event_damage_boost": 29,
+    "temp_retaliate": 25,
+    "random_effect_penalty": 25,
+    "technique_resolve": 23,
+    "remove_status": 21,
+    "ally_stat_boost": 21,
+    "scout": 17,
+    "cost_reduction": 16,
+    "hero_counters": 16,
+    "encounter_mill": 15,
+    "event_threat_boost": 15,
+    "power_boost": 14,
+    "cancel_treachery": 14,
+    "deck_recovery": 13,
+    "alliance": 13,
+    "extra_activation": 13,
+    "prevent_consequential": 11,
+    "cancel_boost": 10,
+    "cost_reduction_net": 10,
+    "encounter_cancel": 10,
+    "remove_attachment": 10,
+    "exhaust_hero_cost": 10,
+    "cancel_attack": 8,
+    "minion_spawn": 8,
+    "minion_synergy": 8,
+    "free_ally": 7,
+    "damage_equals_boost": 7,
+    "hand_size_increase": 6,
+    "treachery_risk": 6,
+    "move_threat": 6,
+    "hero_rec_boost": 6,
+    "encounter_tuck": 6,
+    "charge_counter": 5,
+    "ally_limit_increase": 5,
+    "all_purpose_counter": 4,
+    "minion_lockdown": 4,
+    "death_prevention": 4,
+    "hand_redraw": 4,
+    "progress_counter": 4,
+    "combined_atk_damage": 4,
+    "shuffle_encounter": 4,
+    "cannot_be_canceled": 4,
+    "side_scheme_spawn": 4,
+    "attack_to_scheme_redirect": 3,
+    "minion_control": 3,
+    "self_damage_cost": 3,
+    "damage_cap": 2,
+    "scheme_cancel": 2,
+    "play_ally_from_discard": 2,
+    "move_damage": 2,
+    "exhaust_ally": 2,
+    "damage_sustained": 2,
+    "threat_to_damage_conversion": 2,
+    "prevent_threat": 2,
+    "leader_counters": 2,
+    "acceleration_resources": 2,
+    "threat_threshold": 2,
+    "damage_soak": 2,
+    "threat_spread": 2,
+    "sacrifice_ally": 2,
+    "exhaust_resources": 1,
+    "counters_placed": 1,
+    "leader_minion_move": 1,
+    "leader_boost": 1,
+    "stat_swap": 1,
+    "status_swap": 1,
+    "scout_continuous": 1,
+    "team_immunity": 1,
+    "ally_replay": 1,
+    "damage_immunity_defending": 1,
+    "hand_size_draw": 1,
+    "redirect_attack": 1,
+    "ignore_cost_play": 1,
+    "prevent_encounter": 1,
+    "leader_threat_move": 1,
+    "leader_form_flip": 1,
+    "atk_def_swap": 1,
+    "def_equals_atk": 1,
+    "damage_reduction_def": 1,
+    "ally_tuck_play": 1,
+    "hero_thw_boost_atk": 1
+  },
+  "score_by_type": {
+    "ally": {
+      "n": 299,
+      "mean": 0.378,
+      "median": 0.315,
+      "min": -3.834,
+      "max": 3.48
+    },
+    "event": {
+      "n": 521,
+      "mean": 1.642,
+      "median": 1.41,
+      "min": -1.922,
+      "max": 16.728
+    },
+    "resource": {
+      "n": 53,
+      "mean": 3.045,
+      "median": 3.0,
+      "min": 1.62,
+      "max": 6.664
+    },
+    "support": {
+      "n": 157,
+      "mean": 1.579,
+      "median": 1.085,
+      "min": -1.467,
+      "max": 9.1
+    },
+    "upgrade": {
+      "n": 458,
+      "mean": 1.68,
+      "median": 1.021,
+      "min": -2.049,
+      "max": 17.981
+    },
+    "player_side_scheme": {
+      "n": 28,
+      "mean": 0.884,
+      "median": 0.0,
+      "min": -0.415,
+      "max": 5.018
+    }
+  },
+  "unique_flagged_count": 29,
+  "flag_rate": 1.9
+}

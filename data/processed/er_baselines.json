@@ -1,0 +1,34 @@
+{
+  "damage_er": {
+    "value": 0.732,
+    "er_sum": 448,
+    "effect_sum": 612,
+    "count": 150
+  },
+  "threat_er": {
+    "value": 0.867,
+    "er_sum": 209,
+    "effect_sum": 241,
+    "count": 79
+  },
+  "heal_er": {
+    "value": 1.1,
+    "er_sum": 66,
+    "effect_sum": 60,
+    "count": 28
+  },
+  "prevent_er": {
+    "value": 0.593,
+    "er_sum": 16,
+    "effect_sum": 27,
+    "count": 9
+  },
+  "block_er": {
+    "value": 0.732,
+    "note": "= damage_er by symmetry"
+  },
+  "draw_er": {
+    "value": 1.0,
+    "note": "by definition: 1 card = 1 ER"
+  }
+}
