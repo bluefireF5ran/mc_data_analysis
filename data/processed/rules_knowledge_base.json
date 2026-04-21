@@ -2268,112 +2268,612 @@
   },
   "card_types": [
     {
-      "type_id": "identity",
-      "display_name": "IDENTITY",
+      "type_id": "ally",
+      "display_name": "Ally",
       "category": "player_card",
       "card_back": "blue",
-      "play_zone": "in_play",
+      "play_zone": "player's play area",
       "enters_play_via": [
-        "reveal",
+        "play",
+        "put_into_play"
+      ],
+      "cost_paid": false,
+      "resolves_from_out_of_play": false,
+      "on_enter_play": "faceup ally cards, support cards, and upgrade cards that have entered play (played, put into play, etc.) are in play.",
+      "on_leave_play": "When a card leaves play: Discard each card attached to or tucked under that card. Discard each boost card given to that card. Return each token and status card on that card to the supply.",
+      "defeated_goes_to": "discard",
+      "can_be_discarded_from_play": true,
+      "special_rules": [
+        "faceup ally cards, support cards, and upgrade cards that have entered play (played, put into play, etc.) are in play"
+      ],
+      "source_terms": [
+        "ALLY",
+        "PLAYER CARD"
+      ]
+    },
+    {
+      "type_id": "event",
+      "display_name": "Event",
+      "category": "player_card",
+      "card_back": "blue",
+      "play_zone": "n/a",
+      "enters_play_via": [],
+      "cost_paid": false,
+      "resolves_from_out_of_play": true,
+      "on_enter_play": "Event cards are NOT in play when resolving; they enter the discard pile after resolution.",
+      "on_leave_play": "enter the discard pile after resolution.",
+      "defeated_goes_to": "n/a",
+      "can_be_discarded_from_play": true,
+      "special_rules": [
+        "Event cards are NOT in play when resolving; they enter the discard pile after resolution",
+        "implicitly resolve from an out-of-play area"
+      ],
+      "source_terms": [
+        "EVENT",
+        "PLAYER CARD"
+      ]
+    },
+    {
+      "type_id": "identity",
+      "display_name": "Identity",
+      "category": "player_card",
+      "card_back": "double_sided",
+      "play_zone": "player's play area",
+      "enters_play_via": [
         "play"
       ],
-      "cost_paid": true,
+      "cost_paid": false,
       "resolves_from_out_of_play": false,
-      "on_enter_play": "Enters play in the hero's play area.",
-      "on_leave_play": "",
-      "defeated_goes_to": "discard",
+      "on_enter_play": "The faceup side of an identity card is considered to be in play.",
+      "on_leave_play": "When a card leaves play: Discard each card attached to or tucked under that card. Discard each boost card given to that card. Return each token and status card on that card to the supply.",
+      "defeated_goes_to": "n/a",
       "can_be_discarded_from_play": false,
-      "special_rules": [],
+      "special_rules": [
+        "double-sided card",
+        "faceup side of an identity card is considered to be in play",
+        "faceup side of an identity card is considered to be out of play",
+        "cannot be discarded from play",
+        "represents which character a player is playing",
+        "Each player begins the game in alter-ego form"
+      ],
       "source_terms": [
-        "IDENTITY"
+        "IDENTITY",
+        "PLAYER CARD"
+      ]
+    },
+    {
+      "type_id": "player_side_scheme",
+      "display_name": "Player Side Scheme",
+      "category": "player_card",
+      "card_back": "blue",
+      "play_zone": "next to the main scheme in the villain’s play area",
+      "enters_play_via": [
+        "play",
+        "put_into_play",
+        "setup"
+      ],
+      "cost_paid": false,
+      "resolves_from_out_of_play": false,
+      "on_enter_play": "When a player side scheme enters play, it is placed next to the main scheme in the villain’s play area. Each player side scheme enters play with an amount of threat on it equal to its starting threat value.",
+      "on_leave_play": "When a card leaves play: Discard each card attached to or tucked under that card. Discard each boost card given to that card. Return each token and status card on that card to the supply.",
+      "defeated_goes_to": "discard",
+      "can_be_discarded_from_play": true,
+      "special_rules": [
+        "placed next to the main scheme in the villain’s play area",
+        "enters play with an amount of threat on it equal to its starting threat value",
+        "limited by the player side scheme limit",
+        "defeated and either discarded or, if it has the victory X keyword, added to the victory display",
+        "Any rules or card effects that refer to 'schemes' or 'side schemes' also refer to player side schemes"
+      ],
+      "source_terms": [
+        "PLAYER SIDE SCHEME",
+        "PLAYER CARD"
+      ]
+    },
+    {
+      "type_id": "resource_card",
+      "display_name": "Resource Card",
+      "category": "player_card",
+      "card_back": "blue",
+      "play_zone": "n/a",
+      "enters_play_via": [],
+      "cost_paid": false,
+      "resolves_from_out_of_play": false,
+      "on_enter_play": null,
+      "on_leave_play": null,
+      "defeated_goes_to": "n/a",
+      "can_be_discarded_from_play": true,
+      "special_rules": [
+        "discarded from a player's hand to generate resources",
+        "Some resource cards have card text that is active while using the card to generate resources",
+        "considered to be an extension of an identity"
+      ],
+      "source_terms": [
+        "RESOURCE CARD",
+        "PLAYER CARD"
+      ]
+    },
+    {
+      "type_id": "support",
+      "display_name": "Support",
+      "category": "player_card",
+      "card_back": "blue",
+      "play_zone": "player's play area",
+      "enters_play_via": [
+        "play",
+        "put_into_play"
+      ],
+      "cost_paid": false,
+      "resolves_from_out_of_play": false,
+      "on_enter_play": "faceup ally cards, support cards, and upgrade cards that have entered play (played, put into play, etc.) are in play.",
+      "on_leave_play": "When a card leaves play: Discard each card attached to or tucked under that card. Discard each boost card given to that card. Return each token and status card on that card to the supply.",
+      "defeated_goes_to": "discard",
+      "can_be_discarded_from_play": true,
+      "special_rules": [
+        "faceup ally cards, support cards, and upgrade cards that have entered play (played, put into play, etc.) are in play"
+      ],
+      "source_terms": [
+        "SUPPORT",
+        "PLAYER CARD"
+      ]
+    },
+    {
+      "type_id": "upgrade",
+      "display_name": "Upgrade",
+      "category": "player_card",
+      "card_back": "blue",
+      "play_zone": "under a player's control",
+      "enters_play_via": [
+        "play"
+      ],
+      "cost_paid": false,
+      "resolves_from_out_of_play": false,
+      "on_enter_play": "Play under any player's control.",
+      "on_leave_play": "When a card leaves play: Discard each card attached to or tucked under that card. Discard each boost card given to that card. Return each token and status card on that card to the supply.",
+      "defeated_goes_to": "discard",
+      "can_be_discarded_from_play": true,
+      "special_rules": [
+        "Play under any player's control",
+        "Max 1 per player",
+        "Your hero gets +1 ATK"
+      ],
+      "source_terms": [
+        "UPGRADE",
+        "PLAYER CARD"
+      ]
+    },
+    {
+      "type_id": "attachment",
+      "display_name": "Attachment",
+      "category": "encounter_card",
+      "card_back": "orange",
+      "play_zone": "under a player's control",
+      "enters_play_via": [
+        "play",
+        "put_into_play"
+      ],
+      "cost_paid": false,
+      "resolves_from_out_of_play": false,
+      "on_enter_play": "Attach to Rhino.",
+      "on_leave_play": "When a card leaves play: Discard each card attached to or tucked under that card. Discard each boost card given to that card. Return each token and status card on that card to the supply.",
+      "defeated_goes_to": "n/a",
+      "can_be_discarded_from_play": true,
+      "special_rules": [
+        "Attach to Rhino",
+        "Forced Interrupt : When any amount of damage would be dealt to Rhino, place it here instead",
+        "if there is at least 5 damage here, discard Armored Rhino Suit"
+      ],
+      "source_terms": [
+        "ATTACHMENT",
+        "ENCOUNTER CARD"
+      ]
+    },
+    {
+      "type_id": "environment",
+      "display_name": "Environment",
+      "category": "encounter_card",
+      "card_back": "orange",
+      "play_zone": "player's play area",
+      "enters_play_via": [
+        "reveal",
+        "put_into_play"
+      ],
+      "cost_paid": false,
+      "resolves_from_out_of_play": false,
+      "on_enter_play": "faceup attachment cards, environment cards, minion cards, obligation cards, and side scheme cards that have entered play (revealed, put into play, etc.) are in play.",
+      "on_leave_play": "When a card leaves play: Discard each card attached to or tucked under that card. Discard each boost card given to that card. Return each token and status card on that card to the supply.",
+      "defeated_goes_to": "discard",
+      "can_be_discarded_from_play": true,
+      "special_rules": [
+        "faceup attachment cards, environment cards, minion cards, obligation cards, and side scheme cards that have entered play (revealed, put into play, etc.) are in play",
+        "After a facedown Drone minion is defeated, place that card in its owner's discard pile"
+      ],
+      "source_terms": [
+        "ENVIRONMENT",
+        "ENCOUNTER CARD"
+      ]
+    },
+    {
+      "type_id": "main_scheme",
+      "display_name": "Main Scheme",
+      "category": "encounter_card",
+      "card_back": "orange",
+      "play_zone": "villain’s play area",
+      "enters_play_via": [
+        "reveal"
+      ],
+      "cost_paid": false,
+      "resolves_from_out_of_play": false,
+      "on_enter_play": "faceup side of the top card of the main scheme deck are in play.",
+      "on_leave_play": "When a card leaves play: Discard each card attached to or tucked under that card. Discard each boost card given to that card. Return each token and status card on that card to the supply.",
+      "defeated_goes_to": "removed_from_game",
+      "can_be_discarded_from_play": false,
+      "special_rules": [
+        "faceup side of the top card of the main scheme deck are in play",
+        "If this stage is completed, the players lose the game."
+      ],
+      "source_terms": [
+        "MAIN SCHEME",
+        "ENCOUNTER CARD"
+      ]
+    },
+    {
+      "type_id": "scheme_card_type",
+      "display_name": "Scheme (Card Type)",
+      "category": "encounter_card",
+      "card_back": "orange",
+      "play_zone": "n/a",
+      "enters_play_via": [],
+      "cost_paid": false,
+      "resolves_from_out_of_play": false,
+      "on_enter_play": null,
+      "on_leave_play": null,
+      "defeated_goes_to": "n/a",
+      "can_be_discarded_from_play": false,
+      "special_rules": [
+        "denotes three different card types: main schemes, player side schemes, and side schemes",
+        "If a card ability places threat on or removes threat from 'a scheme,' the player resolving that ability chooses which scheme—main scheme or side schemes—that ability affects"
+      ],
+      "source_terms": [
+        "SCHEME (CARD TYPE)"
       ]
     },
     {
       "type_id": "minion",
-      "display_name": "MINION",
+      "display_name": "Minion",
       "category": "encounter_card",
-      "card_back": "blue",
-      "play_zone": "in_play",
+      "card_back": "orange",
+      "play_zone": "player's play area",
       "enters_play_via": [
         "reveal",
-        "play"
+        "play",
+        "put_into_play"
       ],
-      "cost_paid": true,
+      "cost_paid": false,
       "resolves_from_out_of_play": false,
-      "on_enter_play": "",
-      "on_leave_play": "",
+      "on_enter_play": "faceup minion cards, obligation cards, and side scheme cards that have entered play (revealed, put into play, etc.) are in play.",
+      "on_leave_play": "When a card leaves play: Discard each card attached to or tucked under that card. Discard each boost card given to that card. Return each token and status card on that card to the supply.",
       "defeated_goes_to": "discard",
       "can_be_discarded_from_play": true,
-      "special_rules": [],
+      "special_rules": [
+        "engages the player who is revealing the card from the encounter deck or resolving the ability that put the minion into play",
+        "faceup minion cards, obligation cards, and side scheme cards that have entered play (revealed, put into play, etc.) are in play",
+        "defeated and discarded"
+      ],
       "source_terms": [
-        "MINION"
+        "MINION",
+        "ENCOUNTER CARD"
       ]
     },
     {
       "type_id": "obligation",
-      "display_name": "OBLIGATION",
+      "display_name": "Obligation",
       "category": "encounter_card",
-      "card_back": "blue",
-      "play_zone": "in_play",
+      "card_back": "orange",
+      "play_zone": "player's play area",
       "enters_play_via": [
         "reveal",
-        "play"
+        "play",
+        "put_into_play"
       ],
-      "cost_paid": true,
+      "cost_paid": false,
       "resolves_from_out_of_play": false,
-      "on_enter_play": "",
-      "on_leave_play": "",
+      "on_enter_play": "faceup obligation cards, minion cards, and side scheme cards that have entered play (revealed, put into play, etc.) are in play.",
+      "on_leave_play": "When a card leaves play: Discard each card attached to or tucked under that card. Discard each boost card given to that card. Return each token and status card on that card to the supply.",
+      "defeated_goes_to": "removed_from_game",
+      "can_be_discarded_from_play": true,
+      "special_rules": [
+        "Give to the Tony Stark player",
+        "You may flip to alter-ego form",
+        "remove Business Problems from the game",
+        "Discard this obligation"
+      ],
+      "source_terms": [
+        "OBLIGATION",
+        "ENCOUNTER CARD"
+      ]
+    },
+    {
+      "type_id": "side_scheme",
+      "display_name": "Side Scheme",
+      "category": "encounter_card",
+      "card_back": "orange",
+      "play_zone": "player's play area",
+      "enters_play_via": [
+        "reveal",
+        "play",
+        "put_into_play"
+      ],
+      "cost_paid": false,
+      "resolves_from_out_of_play": false,
+      "on_enter_play": "faceup side scheme cards that have entered play (revealed, put into play, etc.) are in play.",
+      "on_leave_play": "When a card leaves play: Discard each card attached to or tucked under that card. Discard each boost card given to that card. Return each token and status card on that card to the supply.",
       "defeated_goes_to": "discard",
       "can_be_discarded_from_play": true,
       "special_rules": [
-        "Ally, Attack (Enemy Activation), Attack (Player Ability Type), Damage, Hit Points, Identity, Keywords, Minion, Reminder Text, Villain “OVERPAY”| |• •|Only the player with the obligation in their play area can trigger abilities or pay costs on that obligation. If a player draws an obligation card from their player deck, they place that obligation into their play area.|See: Cost|OWNERSHIP AND CONTROL A card’s owner is the player whose deck contained the card| |• •|The player does not draw a card to replace the obligation unless they are refilling their hand to their hand size. See also: Card Types, Encounter Card, Encounter Deck, Enters Play, Form, Identity, Leaves Play, Player, Player Elimination, Removed from the Game “OTHERWISE” Effects beginning with “otherwise” resolve only if the preceding effect was not resolved.|• • • • »|at the start of setup. The scenario is considered to be the owner of the encounter deck and each encounter card. Identity cards are owned and controlled by the player playing as that identity. Cards enter play under their owner’s control. Encounter cards are considered to be under the control of the scenario. Upgrades attached to a card controlled by a player other than the upgrade’s owner are controlled by that other player.| |• •|An “otherwise” effect will resolve if one or more of the following are true of the preceding effect:|»|When a player takes control of a campaign-specific or scenario-specific player card (such as an ally, support, or upgrade) with a player card back, that| |» »|It has a condition that is not true. (For example, an ability reads: “If you are in hero form, take 2 damage. Otherwise, place 2 threat on the main scheme.” The “otherwise” portion resolves if the player is not in hero form.) It has an effect that cannot at least partially resolve. (For example, an ability reads: “Discard 2 cards from your hand. Otherwise, exhaust your identity.” The “otherwise” portion resolves if the player cannot discard at least 1 card from their hand.)|• • • • • •|player becomes the owner of that card until the game ends or another player takes control of that card. Control of a card remains constant unless an ability explicitly causes the card to change control. A player controls the cards in their own out-of-play areas (such as the hand, the deck, and the discard pile). If a character changes control while it is in play, it| |• •|If “otherwise” is preceded by a semicolon, the “preceding effect” refers to the effects before the semicolon in the same sentence. If the “otherwise” effect is its own sentence, the “preceding effect” refers to the sentence coming directly before the “otherwise” sentence. See also: Replacement Effect, Target|• •|remains in the same state (i.e., readied or exhausted, damaged or not, etc.) and is moved to its new controller’s play area. Upgrades on a card that changes control also change control to the same new controller.| |30||R u l e s R e f e R|e n c e| |» »|» »||| ||• •|A change in control of a card remains in effect until|• •|Permanent cards do not count towards a player’s| |---|---|---|---|---| |||one of the following occurs: » The ability that changed control of that card ceases to be in effect (for instance, when an attachment or upgrade that changes control of the attached card is removed), that card reverts to its owner’s control. » That card leaves play, it is placed in its owner’s equivalent out-of-play area (hand, deck, or discard pile, or removed from the game if that player is no longer in the game). » That card is an event that was played, it is placed in its owner’s discard pile.|• • » • •|minimum or maximum deck size. Permanent cards are not valid targets for card effects that would cause the permanent card to leave play. If a permanent card would be targeted by such an effect (for example, “discard the lowest-cost support you control”), that effect instead targets the non-permanent card that fits its criteria. If the card to which a permanent attachment was attached leaves play, resolve that attachment’s “attach to” text. If it has none or that text does not have a valid target, remove the attachment from the| ||• • • •|» That card is discarded from a player’s hand, it is placed in its owner’s discard pile. If a game step or card ability references a card that “you control” or a “player controls,” that game step or card ability only refers to cards in play currently under that player’s control. See also: Classifications, Encounter Card, Encounter Deck, In Play and Out of Play, Player, Player Card, Player Deck, Player’s Play Area, Villain’s Play Area PATROL While a minion with the patrol keyword is engaged with a player, that player cannot use cards they control to thwart the main scheme. See also: Engage, Keywords, Main Scheme, Minion, Reminder Text, Thwart “PAY” See: Cost PER PLAYER ICON () The  icon next to a value multiplies that value by the number of players who started the scenario. If a player is eliminated, this value does not change. See also: Icons, Modifiers, Player Elimination|• • • • • • damage. • •|game. If a player is eliminated from the game while a non-attachment permanent card they do not own is in their play area, remove that permanent card from the game. See also: In Play and Out of Play, Keywords, Leaves Play, Ownership and Control, Reminder Text PHYSICAL RESOURCE () A physical resource () is one of the four types of resources. Physical resources can be spent to pay the resource cost of cards and abilities. Some card abilities specifically require physical resources to be spent in order to resolve their effects. See also: Ability, Cost, Energy Resource, Icons, Mental Resource, Resource, Wild Resource PIERCING An attack with the piercing keyword discards any tough status cards from the attacked character before dealing If an attack with the piercing keyword would deal no damage to the attacked character, it does not discard tough status cards from that character. See also: Attack (Enemy Activation), Attack (Player Ability Type), Damage, Keywords, Reminder Text, Status Cards, Target, Tough| |||PERIL While a player is resolving a card with the peril keyword, that player cannot consult other players, and other players cannot play cards or trigger abilities. See also: Ability, Keywords, Player, Reminder Text, Table Talk, Triggered Ability||PLAY, PUT INTO PLAY Playing a card involves paying the card’s cost and placing the card in the play area. This causes the card to enter play (or, in the case of an event card, to resolve its ability and be placed in the discard pile). Cards are played from a player’s| ||• • » » » »|PERMANENT A card with the permanent keyword cannot be defeated, leave play, or have any part of its text box blanked, except by card abilities in the same set (hero set, scenario set, or modular set). (For example, an ability on a hero card can cause a permanent card within that hero’s set to leave play.) Permanent cards are set aside before step 1 of setup and are put into play later by abilities on other cards. »|hand. • • R u l e s R e f e|Some abilities cause cards to be put into play. This bypasses the need to pay the card’s cost as well as any restrictions or prohibitions regarding playing that card. A card that is put into play enters play in its controller’s play area. Cards with the text “[type] form only” can only be played or put into play by a player whose identity is in the specified form. R e n c e 31| •• When an event card is played, place it on the table, resolve its ability, and place the card in its owner’s discard pile. •• A card that is put into play is not considered to have been played. •• When a card is put into play, its resource cost is ignored. •• Unless otherwise stated by the “put into play” effect, cards that are put into play must do so in a play area or state that matches the rules of playing the card."
+        "faceup side scheme cards that have entered play (revealed, put into play, etc.) are in play",
+        "When Revealed : Place an additional 1 threat here."
       ],
       "source_terms": [
-        "OBLIGATION"
+        "SIDE SCHEME",
+        "ENCOUNTER CARD"
       ]
     },
     {
       "type_id": "treachery",
-      "display_name": "TREACHERY",
+      "display_name": "Treachery",
       "category": "encounter_card",
-      "card_back": "blue",
-      "play_zone": "discard_pile",
+      "card_back": "orange",
+      "play_zone": "n/a",
       "enters_play_via": [
-        "reveal",
-        "play"
+        "reveal"
       ],
-      "cost_paid": true,
+      "cost_paid": false,
       "resolves_from_out_of_play": true,
-      "on_enter_play": "",
-      "on_leave_play": "",
-      "defeated_goes_to": "discard",
+      "on_enter_play": null,
+      "on_leave_play": "go to the encounter discard pile after resolution.",
+      "defeated_goes_to": "n/a",
       "can_be_discarded_from_play": true,
-      "special_rules": [],
+      "special_rules": [
+        "implicitly resolve from an out-of-play area",
+        "go to the encounter discard pile after resolution"
+      ],
       "source_terms": [
-        "TREACHERY"
+        "TREACHERY",
+        "ENCOUNTER CARD"
       ]
     }
   ],
   "keywords": [
     {
-      "keyword_id": "quickstrike",
-      "display_name": "QUICKSTRIKE",
-      "keyword_type": "static",
-      "trigger": null,
-      "effect": "After a minion with the quickstrike keyword engages a player whose identity is in hero form, that minion attacks that player.",
+      "keyword_id": "alliance",
+      "display_name": "Alliance",
+      "keyword_type": "triggered",
+      "trigger": "When a player declares their intention to play a card with the alliance keyword",
+      "effect": "any player(s) may help pay the costs for that card. Only the player playing the card with the alliance keyword is considered to be resolving that card.",
       "stacks": false,
       "stacking_note": null,
       "context_modifiers": [],
       "reminder_text": null,
       "interactions": [
-        "other_keywords"
+        "cost",
+        "initiating_abilities",
+        "keywords"
+      ],
+      "source_term": "ALLIANCE"
+    },
+    {
+      "keyword_id": "assault",
+      "display_name": "Assault",
+      "keyword_type": "triggered",
+      "trigger": "When a character makes a basic thwart against a scheme with the assault keyword",
+      "effect": "that character uses its ATK instead of its THW. If the thwarting character is an ally, it takes the consequential damage listed under its ATK instead of its THW after the thwart. Abilities that increase a character’s “basic power” can be used to increase that character’s ATK when that character thwarts a scheme with assault.",
+      "stacks": false,
+      "stacking_note": null,
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "consequential_damage",
+        "keywords"
+      ],
+      "source_term": "ASSAULT"
+    },
+    {
+      "keyword_id": "guard",
+      "display_name": "Guard",
+      "keyword_type": "static",
+      "trigger": null,
+      "effect": "While a minion with the guard keyword is engaged with a player, that player cannot use cards they control to attack a villain without this keyword.",
+      "stacks": false,
+      "stacking_note": null,
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "attack_player_ability_type",
+        "engage",
+        "keywords",
+        "minion",
+        "villain"
+      ],
+      "source_term": "GUARD"
+    },
+    {
+      "keyword_id": "hinder_x",
+      "display_name": "Hinder X",
+      "keyword_type": "enters_play",
+      "trigger": "When a card with the hinder X keyword enters play",
+      "effect": "place X threat on that card. (X is the value next to the hinder keyword.)",
+      "stacks": true,
+      "stacking_note": "If a card gains multiple instances of Hinder X, the numbers for each instance are added together.",
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "enters_play",
+        "keywords",
+        "reveal",
+        "threat"
+      ],
+      "source_term": "HINDER X"
+    },
+    {
+      "keyword_id": "incite_x",
+      "display_name": "Incite X",
+      "keyword_type": "triggered",
+      "trigger": "When a card with the incite X keyword is revealed",
+      "effect": "place X threat on the main scheme. (X is the value next to the incite keyword.)",
+      "stacks": true,
+      "stacking_note": "If a card gains multiple instances of Incite X, the numbers for each instance are added together.",
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "keywords",
+        "main_scheme",
+        "reveal",
+        "threat"
+      ],
+      "source_term": "INCITE X"
+    },
+    {
+      "keyword_id": "linked",
+      "display_name": "Linked (Card Title)",
+      "keyword_type": "static",
+      "trigger": null,
+      "effect": "Cards with the linked keyword cannot be included in any deck. Instead, they are set aside at the start of the game if any deck includes the card that brings the linked cards into play (indicated in the parentheses following the keyword). Linked cards do not count toward the minimum or maximum deck size. The number of linked cards set aside during setup is equal to the number of those cards included in the product from which the linked card came. If multiple decks contain the same card named on one or more linked cards, set aside the appropriate number of cards for each deck that contains the named card. When a player takes control of a card with the linked keyword, that player becomes the owner of that card.",
+      "stacks": false,
+      "stacking_note": null,
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "keywords",
+        "ownership_and_control",
+        "set_aside"
+      ],
+      "source_term": "LINKED (CARD TITLE)"
+    },
+    {
+      "keyword_id": "overkill",
+      "display_name": "Overkill",
+      "keyword_type": "combat",
+      "trigger": "If an ally or minion takes any amount of excess damage from an attack with the overkill keyword",
+      "effect": "simultaneously deal damage equal to the excess amount to the identity of the player who controls the ally (if ally) or to the villain (if minion). Damage dealt by overkill to an identity or villain is considered damage from an attack, but does not constitute an attack against that character. If a card ability counts excess damage dealt, that ability counts the same value of excess damage that is calculated when resolving the overkill keyword. When an ally or minion with a tough status card is dealt excess damage by an attack with the overkill keyword, overkill damage is not dealt to the identity of that ally’s controller or to the villain, respectively.",
+      "stacks": false,
+      "stacking_note": null,
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "ally",
+        "attack_enemy_activation",
+        "attack_player_ability_type",
+        "damage",
+        "hit_points",
+        "identity",
+        "keywords",
+        "minion",
+        "villain"
+      ],
+      "source_term": "OVERKILL"
+    },
+    {
+      "keyword_id": "patrol",
+      "display_name": "Patrol",
+      "keyword_type": "static",
+      "trigger": null,
+      "effect": "While a minion with the patrol keyword is engaged with a player, that player cannot use cards they control to thwart the main scheme.",
+      "stacks": false,
+      "stacking_note": null,
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "engage",
+        "keywords",
+        "main_scheme",
+        "minion",
+        "thwart"
+      ],
+      "source_term": "PATROL"
+    },
+    {
+      "keyword_id": "peril",
+      "display_name": "Peril",
+      "keyword_type": "triggered",
+      "trigger": "While a player is resolving a card with the peril keyword",
+      "effect": "that player cannot consult other players, and other players cannot play cards or trigger abilities.",
+      "stacks": false,
+      "stacking_note": null,
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "ability",
+        "keywords",
+        "player",
+        "table_talk",
+        "triggered_ability"
+      ],
+      "source_term": "PERIL"
+    },
+    {
+      "keyword_id": "permanent",
+      "display_name": "Permanent",
+      "keyword_type": "static",
+      "trigger": null,
+      "effect": "A card with the permanent keyword cannot be defeated, leave play, or have any part of its text box blanked, except by card abilities in the same set (hero set, scenario set, or modular set). Permanent cards are set aside before step 1 of setup and are put into play later by abilities on other cards. Permanent cards do not count towards a player’s minimum or maximum deck size. Permanent cards are not valid targets for card effects that would cause the permanent card to leave play. If a permanent card would be targeted by such an effect, that effect instead targets the non-permanent card that fits its criteria. If the card to which a permanent attachment was attached leaves play, resolve that attachment’s “attach to” text. If it has none or that text does not have a valid target, remove the attachment from the game. If a player is eliminated from the game while a non-attachment permanent card they do not own is in their play area, remove that permanent card from the game.",
+      "stacks": false,
+      "stacking_note": null,
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "in_play_and_out_of_play",
+        "keywords",
+        "leaves_play",
+        "ownership_and_control"
+      ],
+      "source_term": "PERMANENT"
+    },
+    {
+      "keyword_id": "piercing",
+      "display_name": "Piercing",
+      "keyword_type": "combat",
+      "trigger": null,
+      "effect": "An attack with the piercing keyword discards any tough status cards from the attacked character before dealing damage. If an attack with the piercing keyword would deal no damage to the attacked character, it does not discard tough status cards from that character.",
+      "stacks": false,
+      "stacking_note": null,
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "attack_enemy_activation",
+        "attack_player_ability_type",
+        "damage",
+        "keywords",
+        "status_cards",
+        "target",
+        "tough"
+      ],
+      "source_term": "PIERCING"
+    },
+    {
+      "keyword_id": "quickstrike",
+      "display_name": "Quickstrike",
+      "keyword_type": "triggered",
+      "trigger": "After a minion with the quickstrike keyword engages a player whose identity is in hero form",
+      "effect": "that minion attacks that player.",
+      "stacks": false,
+      "stacking_note": null,
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "attack_enemy_activation",
+        "engage",
+        "form",
+        "keywords",
+        "minion",
+        "player"
       ],
       "source_term": "QUICKSTRIKE"
     },
     {
       "keyword_id": "ranged",
-      "display_name": "RANGED",
-      "keyword_type": "static",
+      "display_name": "Ranged",
+      "keyword_type": "combat",
       "trigger": null,
       "effect": "An attack with the ranged keyword ignores the retaliate keyword.",
       "stacks": false,
@@ -2381,24 +2881,275 @@
       "context_modifiers": [],
       "reminder_text": null,
       "interactions": [
-        "other_keywords"
+        "attack_enemy_activation",
+        "attack_player_ability_type",
+        "keywords",
+        "retaliate_x"
       ],
       "source_term": "RANGED"
     },
     {
-      "keyword_id": "toughness",
-      "display_name": "TOUGHNESS",
-      "keyword_type": "static",
+      "keyword_id": "requirement",
+      "display_name": "Requirement (Resources)",
+      "keyword_type": "cost_modifier",
       "trigger": null,
-      "effect": "When a character with the toughness keyword enters play, place a tough status card on it.",
+      "effect": "A card with the requirement keyword cannot be played unless each resource of the specified type is spent while paying for that card’s cost. A card with the requirement keyword cannot be played “ignoring its resource cost” because the required resources cannot be paid for it.",
       "stacks": false,
       "stacking_note": null,
       "context_modifiers": [],
       "reminder_text": null,
       "interactions": [
-        "other_keywords"
+        "cost",
+        "initiating_abilities",
+        "keywords",
+        "resource"
+      ],
+      "source_term": "REQUIREMENT (RESOURCES)"
+    },
+    {
+      "keyword_id": "restricted",
+      "display_name": "Restricted",
+      "keyword_type": "static",
+      "trigger": null,
+      "effect": "A player cannot have more than two cards with the restricted keyword in play under their control at the same time. A player can play or put into play a restricted card even if they already control two restricted cards. However, if a player ever controls more than two restricted cards in play, they must immediately choose and discard from play restricted cards they control until they have only two in play.",
+      "stacks": false,
+      "stacking_note": null,
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "discard",
+        "keywords",
+        "ownership_and_control",
+        "player"
+      ],
+      "source_term": "RESTRICTED"
+    },
+    {
+      "keyword_id": "retaliate_x",
+      "display_name": "Retaliate X",
+      "keyword_type": "triggered",
+      "trigger": "After a character with the retaliate X keyword is attacked",
+      "effect": "deal X damage to the attacker. (X is the value next to the retaliate keyword.) The character with retaliate X must be in play after the attack resolves to deal this damage.",
+      "stacks": true,
+      "stacking_note": "If a card gains multiple instances of Retaliate X, the numbers for each instance are added together.",
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "ally",
+        "attack_enemy_activation",
+        "attack_player_ability_type",
+        "damage",
+        "identity",
+        "keywords",
+        "minion",
+        "villain"
+      ],
+      "source_term": "RETALIATE X"
+    },
+    {
+      "keyword_id": "setup",
+      "display_name": "Setup (Keyword)",
+      "keyword_type": "enters_play",
+      "trigger": "During the “Put Setup Cards Into Play” step of setup",
+      "effect": "A card with the setup keyword begins the game in play.",
+      "stacks": false,
+      "stacking_note": null,
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "keywords"
+      ],
+      "source_term": "SETUP (KEYWORD)"
+    },
+    {
+      "keyword_id": "stalwart",
+      "display_name": "Stalwart",
+      "keyword_type": "static",
+      "trigger": null,
+      "effect": "A character that has the stalwart keyword cannot be stunned or confused. If a character gains the stalwart keyword while they have a stunned and/or confused status card, each stunned and/or confused status card is removed from that character.",
+      "stacks": false,
+      "stacking_note": null,
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "ally",
+        "confuse",
+        "gains",
+        "identity",
+        "keywords",
+        "minion",
+        "reminder_text",
+        "status_cards",
+        "stun",
+        "villain"
+      ],
+      "source_term": "STALWART"
+    },
+    {
+      "keyword_id": "steady",
+      "display_name": "Steady",
+      "keyword_type": "static",
+      "trigger": null,
+      "effect": "A character with the steady keyword can have one additional stunned status card and one additional confused status card. That character is not stunned unless they have two stunned status cards, and is not confused unless they have two confused status cards. After that character’s attack, scheme, or thwart is canceled by a status card effect, remove all status cards of the corresponding type from that character.",
+      "stacks": false,
+      "stacking_note": null,
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "confuse",
+        "keywords",
+        "status_cards",
+        "stun"
+      ],
+      "source_term": "STEADY"
+    },
+    {
+      "keyword_id": "surge",
+      "display_name": "Surge",
+      "keyword_type": "triggered",
+      "trigger": "After an encounter card with this keyword is revealed",
+      "effect": "the player resolving the card reveals an additional encounter card from the top of the encounter deck. Complete the process of resolving the original card, as well as any response abilities that are triggered by that card being revealed, before revealing the additional card.",
+      "stacks": false,
+      "stacking_note": null,
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "encounter_card",
+        "encounter_deck",
+        "keywords",
+        "reveal"
+      ],
+      "source_term": "SURGE"
+    },
+    {
+      "keyword_id": "team_up",
+      "display_name": "Team-Up",
+      "keyword_type": "static",
+      "trigger": null,
+      "effect": "The team-up keyword names two characters. In order for a player to include a card with the team-up keyword in their deck, that player’s chosen identity must match one of the named characters. Additionally, a card with the team-up keyword cannot be played unless both of the named friendly characters (identity or ally) are in play. An ally counts as a named character if either its title or subtitle matches the named character.",
+      "stacks": false,
+      "stacking_note": null,
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "ally",
+        "identity",
+        "in_play_and_out_of_play",
+        "keywords",
+        "play"
+      ],
+      "source_term": "TEAM-UP"
+    },
+    {
+      "keyword_id": "teamwork",
+      "display_name": "Teamwork (Trait)",
+      "keyword_type": "triggered",
+      "trigger": "After a minion with teamwork enters play and engages a player",
+      "effect": "if there is at least one other minion that shares the specified trait in play, the minion that just entered play activates against the player it is engaged with.",
+      "stacks": false,
+      "stacking_note": null,
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "activation",
+        "engage",
+        "keywords"
+      ],
+      "source_term": "TEAMWORK ( TRAIT )"
+    },
+    {
+      "keyword_id": "temporary",
+      "display_name": "Temporary",
+      "keyword_type": "static",
+      "trigger": null,
+      "effect": "A card with temporary must be discarded from play at the end of the round.",
+      "stacks": false,
+      "stacking_note": null,
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "keywords"
+      ],
+      "source_term": "TEMPORARY"
+    },
+    {
+      "keyword_id": "toughness",
+      "display_name": "Toughness",
+      "keyword_type": "enters_play",
+      "trigger": "When a character with the toughness keyword enters play",
+      "effect": "place a tough status card on it.",
+      "stacks": false,
+      "stacking_note": null,
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "ally",
+        "enters_play",
+        "identity",
+        "keywords",
+        "minion",
+        "status_cards",
+        "villain"
       ],
       "source_term": "TOUGHNESS"
+    },
+    {
+      "keyword_id": "tough",
+      "display_name": "Tough",
+      "keyword_type": "static",
+      "trigger": null,
+      "effect": "Tough is a status that prevents a character from taking damage. If a character with a tough status card would take any amount of damage, prevent all of that damage and discard a tough status card from that character instead. A character with multiple tough status cards discards only one tough status card each time it would take damage. When a hero with a tough status card defends an attack, they reduce the damage from the attack by their DEF first. If the damage is reduced to 0, the hero does not lose their tough status card. When an ally or minion with a tough status card is dealt excess damage by an attack with the overkill keyword, overkill damage is not dealt to the identity of that ally’s controller or to the villain, respectively. As a tough status card prevents damage fully, the character who had the tough status card is not considered to have taken damage.",
+      "stacks": false,
+      "stacking_note": null,
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "damage",
+        "overkill",
+        "status_cards",
+        "toughness"
+      ],
+      "source_term": "TOUGH"
+    },
+    {
+      "keyword_id": "victory_x",
+      "display_name": "Victory X",
+      "keyword_type": "static",
+      "trigger": null,
+      "effect": "When a card with the victory X keyword leaves play under the following conditions, place it in the victory display instead of its owner’s discard pile: A character or side scheme with the victory X keyword is placed in the victory display when it is defeated. An attachment or upgrade with the victory X keyword is placed in the victory display when the card to which it is attached is defeated. (The card the attachment or upgrade was attached to is discarded as normal.) A card with both the victory X and uses (X “type”) keywords is placed in the victory display when its last all-purpose counter is removed from it. While in the victory display, X indicates how many victory points that card is worth. (X is the value next to the victory keyword.) Some scenarios or campaigns may count the number of victory points in the victory display.",
+      "stacks": false,
+      "stacking_note": null,
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "defeat",
+        "discard_pile",
+        "keywords",
+        "uses_x_type",
+        "victory_display"
+      ],
+      "source_term": "VICTORY X"
+    },
+    {
+      "keyword_id": "villainous",
+      "display_name": "Villainous",
+      "keyword_type": "triggered",
+      "trigger": "When a minion with the villainous keyword activates",
+      "effect": "give it a facedown boost card from the top of the encounter deck. When you resolve that minion’s activation, turn the boost card faceup, resolve any boost ability on that card, and apply its boost icons to the minion’s stats for this activation. Discard the boost card after it is resolved. If a boost ability on a boost card dealt to a minion refers to “the villain,” that ability still applies to the villain (even though a minion is resolving it).",
+      "stacks": false,
+      "stacking_note": null,
+      "context_modifiers": [],
+      "reminder_text": null,
+      "interactions": [
+        "activation",
+        "attack_enemy_activation",
+        "boost",
+        "discard",
+        "keywords",
+        "minion",
+        "scheme_enemy_activation"
+      ],
+      "source_term": "VILLAINOUS"
     }
   ],
   "ability_timing": {
@@ -3851,17 +4602,113 @@
       ]
     },
     "by_keyword": {
+      "alliance": {
+        "pass": "5",
+        "entry": "Alliance"
+      },
+      "assault": {
+        "pass": "5",
+        "entry": "Assault"
+      },
+      "guard": {
+        "pass": "5",
+        "entry": "Guard"
+      },
+      "hinder_x": {
+        "pass": "5",
+        "entry": "Hinder X"
+      },
+      "incite_x": {
+        "pass": "5",
+        "entry": "Incite X"
+      },
+      "linked": {
+        "pass": "5",
+        "entry": "Linked (Card Title)"
+      },
+      "overkill": {
+        "pass": "5",
+        "entry": "Overkill"
+      },
+      "patrol": {
+        "pass": "5",
+        "entry": "Patrol"
+      },
+      "peril": {
+        "pass": "5",
+        "entry": "Peril"
+      },
+      "permanent": {
+        "pass": "5",
+        "entry": "Permanent"
+      },
+      "piercing": {
+        "pass": "5",
+        "entry": "Piercing"
+      },
       "quickstrike": {
         "pass": "5",
-        "entry": "QUICKSTRIKE"
+        "entry": "Quickstrike"
       },
       "ranged": {
         "pass": "5",
-        "entry": "RANGED"
+        "entry": "Ranged"
+      },
+      "requirement": {
+        "pass": "5",
+        "entry": "Requirement (Resources)"
+      },
+      "restricted": {
+        "pass": "5",
+        "entry": "Restricted"
+      },
+      "retaliate_x": {
+        "pass": "5",
+        "entry": "Retaliate X"
+      },
+      "setup": {
+        "pass": "5",
+        "entry": "Setup (Keyword)"
+      },
+      "stalwart": {
+        "pass": "5",
+        "entry": "Stalwart"
+      },
+      "steady": {
+        "pass": "5",
+        "entry": "Steady"
+      },
+      "surge": {
+        "pass": "5",
+        "entry": "Surge"
+      },
+      "team_up": {
+        "pass": "5",
+        "entry": "Team-Up"
+      },
+      "teamwork": {
+        "pass": "5",
+        "entry": "Teamwork (Trait)"
+      },
+      "temporary": {
+        "pass": "5",
+        "entry": "Temporary"
       },
       "toughness": {
         "pass": "5",
-        "entry": "TOUGHNESS"
+        "entry": "Toughness"
+      },
+      "tough": {
+        "pass": "5",
+        "entry": "Tough"
+      },
+      "victory_x": {
+        "pass": "5",
+        "entry": "Victory X"
+      },
+      "villainous": {
+        "pass": "5",
+        "entry": "Villainous"
       }
     },
     "by_category": {
@@ -3935,7 +4782,7 @@
     }
   },
   "version": "1.7",
-  "produced": "2026-04-20T14:17:11.165787",
+  "produced": "2026-04-21T11:42:49.882894",
   "validation_errors": [
     "Expected 8 priority levels, found 0",
     "Interaction 'ally_defence_vs_identity_defence' references 'DEFEND, DEFENSE' not in glossary",

@@ -1,23 +1,233 @@
 [
   {
-    "keyword_id": "quickstrike",
-    "display_name": "QUICKSTRIKE",
-    "keyword_type": "static",
-    "trigger": null,
-    "effect": "After a minion with the quickstrike keyword engages a player whose identity is in hero form, that minion attacks that player.",
+    "keyword_id": "alliance",
+    "display_name": "Alliance",
+    "keyword_type": "triggered",
+    "trigger": "When a player declares their intention to play a card with the alliance keyword",
+    "effect": "any player(s) may help pay the costs for that card. Only the player playing the card with the alliance keyword is considered to be resolving that card.",
     "stacks": false,
     "stacking_note": null,
     "context_modifiers": [],
     "reminder_text": null,
     "interactions": [
-      "other_keywords"
+      "cost",
+      "initiating_abilities",
+      "keywords"
+    ],
+    "source_term": "ALLIANCE"
+  },
+  {
+    "keyword_id": "assault",
+    "display_name": "Assault",
+    "keyword_type": "triggered",
+    "trigger": "When a character makes a basic thwart against a scheme with the assault keyword",
+    "effect": "that character uses its ATK instead of its THW. If the thwarting character is an ally, it takes the consequential damage listed under its ATK instead of its THW after the thwart. Abilities that increase a character’s “basic power” can be used to increase that character’s ATK when that character thwarts a scheme with assault.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "consequential_damage",
+      "keywords"
+    ],
+    "source_term": "ASSAULT"
+  },
+  {
+    "keyword_id": "guard",
+    "display_name": "Guard",
+    "keyword_type": "static",
+    "trigger": null,
+    "effect": "While a minion with the guard keyword is engaged with a player, that player cannot use cards they control to attack a villain without this keyword.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "attack_player_ability_type",
+      "engage",
+      "keywords",
+      "minion",
+      "villain"
+    ],
+    "source_term": "GUARD"
+  },
+  {
+    "keyword_id": "hinder_x",
+    "display_name": "Hinder X",
+    "keyword_type": "enters_play",
+    "trigger": "When a card with the hinder X keyword enters play",
+    "effect": "place X threat on that card. (X is the value next to the hinder keyword.)",
+    "stacks": true,
+    "stacking_note": "If a card gains multiple instances of Hinder X, the numbers for each instance are added together.",
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "enters_play",
+      "keywords",
+      "reveal",
+      "threat"
+    ],
+    "source_term": "HINDER X"
+  },
+  {
+    "keyword_id": "incite_x",
+    "display_name": "Incite X",
+    "keyword_type": "triggered",
+    "trigger": "When a card with the incite X keyword is revealed",
+    "effect": "place X threat on the main scheme. (X is the value next to the incite keyword.)",
+    "stacks": true,
+    "stacking_note": "If a card gains multiple instances of Incite X, the numbers for each instance are added together.",
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "keywords",
+      "main_scheme",
+      "reveal",
+      "threat"
+    ],
+    "source_term": "INCITE X"
+  },
+  {
+    "keyword_id": "linked",
+    "display_name": "Linked (Card Title)",
+    "keyword_type": "static",
+    "trigger": null,
+    "effect": "Cards with the linked keyword cannot be included in any deck. Instead, they are set aside at the start of the game if any deck includes the card that brings the linked cards into play (indicated in the parentheses following the keyword). Linked cards do not count toward the minimum or maximum deck size. The number of linked cards set aside during setup is equal to the number of those cards included in the product from which the linked card came. If multiple decks contain the same card named on one or more linked cards, set aside the appropriate number of cards for each deck that contains the named card. When a player takes control of a card with the linked keyword, that player becomes the owner of that card.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "keywords",
+      "ownership_and_control",
+      "set_aside"
+    ],
+    "source_term": "LINKED (CARD TITLE)"
+  },
+  {
+    "keyword_id": "overkill",
+    "display_name": "Overkill",
+    "keyword_type": "combat",
+    "trigger": "If an ally or minion takes any amount of excess damage from an attack with the overkill keyword",
+    "effect": "simultaneously deal damage equal to the excess amount to the identity of the player who controls the ally (if ally) or to the villain (if minion). Damage dealt by overkill to an identity or villain is considered damage from an attack, but does not constitute an attack against that character. If a card ability counts excess damage dealt, that ability counts the same value of excess damage that is calculated when resolving the overkill keyword. When an ally or minion with a tough status card is dealt excess damage by an attack with the overkill keyword, overkill damage is not dealt to the identity of that ally’s controller or to the villain, respectively.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "ally",
+      "attack_enemy_activation",
+      "attack_player_ability_type",
+      "damage",
+      "hit_points",
+      "identity",
+      "keywords",
+      "minion",
+      "villain"
+    ],
+    "source_term": "OVERKILL"
+  },
+  {
+    "keyword_id": "patrol",
+    "display_name": "Patrol",
+    "keyword_type": "static",
+    "trigger": null,
+    "effect": "While a minion with the patrol keyword is engaged with a player, that player cannot use cards they control to thwart the main scheme.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "engage",
+      "keywords",
+      "main_scheme",
+      "minion",
+      "thwart"
+    ],
+    "source_term": "PATROL"
+  },
+  {
+    "keyword_id": "peril",
+    "display_name": "Peril",
+    "keyword_type": "triggered",
+    "trigger": "While a player is resolving a card with the peril keyword",
+    "effect": "that player cannot consult other players, and other players cannot play cards or trigger abilities.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "ability",
+      "keywords",
+      "player",
+      "table_talk",
+      "triggered_ability"
+    ],
+    "source_term": "PERIL"
+  },
+  {
+    "keyword_id": "permanent",
+    "display_name": "Permanent",
+    "keyword_type": "static",
+    "trigger": null,
+    "effect": "A card with the permanent keyword cannot be defeated, leave play, or have any part of its text box blanked, except by card abilities in the same set (hero set, scenario set, or modular set). Permanent cards are set aside before step 1 of setup and are put into play later by abilities on other cards. Permanent cards do not count towards a player’s minimum or maximum deck size. Permanent cards are not valid targets for card effects that would cause the permanent card to leave play. If a permanent card would be targeted by such an effect, that effect instead targets the non-permanent card that fits its criteria. If the card to which a permanent attachment was attached leaves play, resolve that attachment’s “attach to” text. If it has none or that text does not have a valid target, remove the attachment from the game. If a player is eliminated from the game while a non-attachment permanent card they do not own is in their play area, remove that permanent card from the game.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "in_play_and_out_of_play",
+      "keywords",
+      "leaves_play",
+      "ownership_and_control"
+    ],
+    "source_term": "PERMANENT"
+  },
+  {
+    "keyword_id": "piercing",
+    "display_name": "Piercing",
+    "keyword_type": "combat",
+    "trigger": null,
+    "effect": "An attack with the piercing keyword discards any tough status cards from the attacked character before dealing damage. If an attack with the piercing keyword would deal no damage to the attacked character, it does not discard tough status cards from that character.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "attack_enemy_activation",
+      "attack_player_ability_type",
+      "damage",
+      "keywords",
+      "status_cards",
+      "target",
+      "tough"
+    ],
+    "source_term": "PIERCING"
+  },
+  {
+    "keyword_id": "quickstrike",
+    "display_name": "Quickstrike",
+    "keyword_type": "triggered",
+    "trigger": "After a minion with the quickstrike keyword engages a player whose identity is in hero form",
+    "effect": "that minion attacks that player.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "attack_enemy_activation",
+      "engage",
+      "form",
+      "keywords",
+      "minion",
+      "player"
     ],
     "source_term": "QUICKSTRIKE"
   },
   {
     "keyword_id": "ranged",
-    "display_name": "RANGED",
-    "keyword_type": "static",
+    "display_name": "Ranged",
+    "keyword_type": "combat",
     "trigger": null,
     "effect": "An attack with the ranged keyword ignores the retaliate keyword.",
     "stacks": false,
@@ -25,23 +235,274 @@
     "context_modifiers": [],
     "reminder_text": null,
     "interactions": [
-      "other_keywords"
+      "attack_enemy_activation",
+      "attack_player_ability_type",
+      "keywords",
+      "retaliate_x"
     ],
     "source_term": "RANGED"
   },
   {
-    "keyword_id": "toughness",
-    "display_name": "TOUGHNESS",
-    "keyword_type": "static",
+    "keyword_id": "requirement",
+    "display_name": "Requirement (Resources)",
+    "keyword_type": "cost_modifier",
     "trigger": null,
-    "effect": "When a character with the toughness keyword enters play, place a tough status card on it.",
+    "effect": "A card with the requirement keyword cannot be played unless each resource of the specified type is spent while paying for that card’s cost. A card with the requirement keyword cannot be played “ignoring its resource cost” because the required resources cannot be paid for it.",
     "stacks": false,
     "stacking_note": null,
     "context_modifiers": [],
     "reminder_text": null,
     "interactions": [
-      "other_keywords"
+      "cost",
+      "initiating_abilities",
+      "keywords",
+      "resource"
+    ],
+    "source_term": "REQUIREMENT (RESOURCES)"
+  },
+  {
+    "keyword_id": "restricted",
+    "display_name": "Restricted",
+    "keyword_type": "static",
+    "trigger": null,
+    "effect": "A player cannot have more than two cards with the restricted keyword in play under their control at the same time. A player can play or put into play a restricted card even if they already control two restricted cards. However, if a player ever controls more than two restricted cards in play, they must immediately choose and discard from play restricted cards they control until they have only two in play.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "discard",
+      "keywords",
+      "ownership_and_control",
+      "player"
+    ],
+    "source_term": "RESTRICTED"
+  },
+  {
+    "keyword_id": "retaliate_x",
+    "display_name": "Retaliate X",
+    "keyword_type": "triggered",
+    "trigger": "After a character with the retaliate X keyword is attacked",
+    "effect": "deal X damage to the attacker. (X is the value next to the retaliate keyword.) The character with retaliate X must be in play after the attack resolves to deal this damage.",
+    "stacks": true,
+    "stacking_note": "If a card gains multiple instances of Retaliate X, the numbers for each instance are added together.",
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "ally",
+      "attack_enemy_activation",
+      "attack_player_ability_type",
+      "damage",
+      "identity",
+      "keywords",
+      "minion",
+      "villain"
+    ],
+    "source_term": "RETALIATE X"
+  },
+  {
+    "keyword_id": "setup",
+    "display_name": "Setup (Keyword)",
+    "keyword_type": "enters_play",
+    "trigger": "During the “Put Setup Cards Into Play” step of setup",
+    "effect": "A card with the setup keyword begins the game in play.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "keywords"
+    ],
+    "source_term": "SETUP (KEYWORD)"
+  },
+  {
+    "keyword_id": "stalwart",
+    "display_name": "Stalwart",
+    "keyword_type": "static",
+    "trigger": null,
+    "effect": "A character that has the stalwart keyword cannot be stunned or confused. If a character gains the stalwart keyword while they have a stunned and/or confused status card, each stunned and/or confused status card is removed from that character.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "ally",
+      "confuse",
+      "gains",
+      "identity",
+      "keywords",
+      "minion",
+      "reminder_text",
+      "status_cards",
+      "stun",
+      "villain"
+    ],
+    "source_term": "STALWART"
+  },
+  {
+    "keyword_id": "steady",
+    "display_name": "Steady",
+    "keyword_type": "static",
+    "trigger": null,
+    "effect": "A character with the steady keyword can have one additional stunned status card and one additional confused status card. That character is not stunned unless they have two stunned status cards, and is not confused unless they have two confused status cards. After that character’s attack, scheme, or thwart is canceled by a status card effect, remove all status cards of the corresponding type from that character.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "confuse",
+      "keywords",
+      "status_cards",
+      "stun"
+    ],
+    "source_term": "STEADY"
+  },
+  {
+    "keyword_id": "surge",
+    "display_name": "Surge",
+    "keyword_type": "triggered",
+    "trigger": "After an encounter card with this keyword is revealed",
+    "effect": "the player resolving the card reveals an additional encounter card from the top of the encounter deck. Complete the process of resolving the original card, as well as any response abilities that are triggered by that card being revealed, before revealing the additional card.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "encounter_card",
+      "encounter_deck",
+      "keywords",
+      "reveal"
+    ],
+    "source_term": "SURGE"
+  },
+  {
+    "keyword_id": "team_up",
+    "display_name": "Team-Up",
+    "keyword_type": "static",
+    "trigger": null,
+    "effect": "The team-up keyword names two characters. In order for a player to include a card with the team-up keyword in their deck, that player’s chosen identity must match one of the named characters. Additionally, a card with the team-up keyword cannot be played unless both of the named friendly characters (identity or ally) are in play. An ally counts as a named character if either its title or subtitle matches the named character.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "ally",
+      "identity",
+      "in_play_and_out_of_play",
+      "keywords",
+      "play"
+    ],
+    "source_term": "TEAM-UP"
+  },
+  {
+    "keyword_id": "teamwork",
+    "display_name": "Teamwork (Trait)",
+    "keyword_type": "triggered",
+    "trigger": "After a minion with teamwork enters play and engages a player",
+    "effect": "if there is at least one other minion that shares the specified trait in play, the minion that just entered play activates against the player it is engaged with.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "activation",
+      "engage",
+      "keywords"
+    ],
+    "source_term": "TEAMWORK ( TRAIT )"
+  },
+  {
+    "keyword_id": "temporary",
+    "display_name": "Temporary",
+    "keyword_type": "static",
+    "trigger": null,
+    "effect": "A card with temporary must be discarded from play at the end of the round.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "keywords"
+    ],
+    "source_term": "TEMPORARY"
+  },
+  {
+    "keyword_id": "toughness",
+    "display_name": "Toughness",
+    "keyword_type": "enters_play",
+    "trigger": "When a character with the toughness keyword enters play",
+    "effect": "place a tough status card on it.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "ally",
+      "enters_play",
+      "identity",
+      "keywords",
+      "minion",
+      "status_cards",
+      "villain"
     ],
     "source_term": "TOUGHNESS"
+  },
+  {
+    "keyword_id": "tough",
+    "display_name": "Tough",
+    "keyword_type": "static",
+    "trigger": null,
+    "effect": "Tough is a status that prevents a character from taking damage. If a character with a tough status card would take any amount of damage, prevent all of that damage and discard a tough status card from that character instead. A character with multiple tough status cards discards only one tough status card each time it would take damage. When a hero with a tough status card defends an attack, they reduce the damage from the attack by their DEF first. If the damage is reduced to 0, the hero does not lose their tough status card. When an ally or minion with a tough status card is dealt excess damage by an attack with the overkill keyword, overkill damage is not dealt to the identity of that ally’s controller or to the villain, respectively. As a tough status card prevents damage fully, the character who had the tough status card is not considered to have taken damage.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "damage",
+      "overkill",
+      "status_cards",
+      "toughness"
+    ],
+    "source_term": "TOUGH"
+  },
+  {
+    "keyword_id": "victory_x",
+    "display_name": "Victory X",
+    "keyword_type": "static",
+    "trigger": null,
+    "effect": "When a card with the victory X keyword leaves play under the following conditions, place it in the victory display instead of its owner’s discard pile: A character or side scheme with the victory X keyword is placed in the victory display when it is defeated. An attachment or upgrade with the victory X keyword is placed in the victory display when the card to which it is attached is defeated. (The card the attachment or upgrade was attached to is discarded as normal.) A card with both the victory X and uses (X “type”) keywords is placed in the victory display when its last all-purpose counter is removed from it. While in the victory display, X indicates how many victory points that card is worth. (X is the value next to the victory keyword.) Some scenarios or campaigns may count the number of victory points in the victory display.",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "defeat",
+      "discard_pile",
+      "keywords",
+      "uses_x_type",
+      "victory_display"
+    ],
+    "source_term": "VICTORY X"
+  },
+  {
+    "keyword_id": "villainous",
+    "display_name": "Villainous",
+    "keyword_type": "triggered",
+    "trigger": "When a minion with the villainous keyword activates",
+    "effect": "give it a facedown boost card from the top of the encounter deck. When you resolve that minion’s activation, turn the boost card faceup, resolve any boost ability on that card, and apply its boost icons to the minion’s stats for this activation. Discard the boost card after it is resolved. If a boost ability on a boost card dealt to a minion refers to “the villain,” that ability still applies to the villain (even though a minion is resolving it).",
+    "stacks": false,
+    "stacking_note": null,
+    "context_modifiers": [],
+    "reminder_text": null,
+    "interactions": [
+      "activation",
+      "attack_enemy_activation",
+      "boost",
+      "discard",
+      "keywords",
+      "minion",
+      "scheme_enemy_activation"
+    ],
+    "source_term": "VILLAINOUS"
   }
 ]
