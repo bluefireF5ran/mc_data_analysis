@@ -14,7 +14,7 @@ from typing import Dict, List, Any
 
 ROOT = Path(__file__).resolve().parents[2]
 RULES_CLEAN = ROOT / "data" / "processed" / "rules_clean.json"
-LLM_SETTINGS = ROOT / "llm_settings.json"
+LLM_SETTINGS = ROOT / "config" / "llm_settings.json"
 
 
 def load_llm_settings() -> Dict[str, Any]:

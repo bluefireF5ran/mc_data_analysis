@@ -6,6 +6,8 @@ import logging
 from pathlib import Path
 from datetime import datetime
 
+# config.py lives in the config/ directory
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "config"))
 from config import get_config, get_log_level, PipelineConfig
 
 logging.basicConfig(

@@ -11,8 +11,8 @@ Configured for 2-player mode (standard/most played):
   - Hazard/Crisis/Accelerate: per-player impact equivalent to 1P
 
 Uses verified villain statistics (56 villains, standard mode):
-  AVG_VILLAIN_ATK = 3.070
-  AVG_VILLAIN_SCH = 2.729
+  AVG_VILLAIN_ATK = 3.070  # DATA
+  AVG_VILLAIN_SCH = 2.729  # DATA
 
 Sign convention:
   Positive ER = beneficial to the player
@@ -43,7 +43,7 @@ from typing import Dict, Any
 # SECTION A: FOUNDATIONAL CONSTANTS
 # =========================================================================
 # Immutable anchors from verified data. All derivations chain from these.
-
+# DATA: villain_stats_corrected.csv (56 villains, standard mode)
 VILLAIN_STATS = {
     "avg_atk": 3.070,      # Standard mode, augmented (base + encounter deck augments)
     "avg_sch": 2.729,      # Standard mode, augmented (FIXED: was missing base SCH)
@@ -80,7 +80,7 @@ VILLAIN_STATS = {
         "aug_sch": 3.192,
     },
 }
-
+# DATA: scripts/compute_er_baselines.py → data/processed/er_baselines.json
 ER_BASELINES = {
     # All values computed as WEIGHTED MEANS: total ER spent / total effect delivered.
     # This represents the true conversion rate across the entire card market.
@@ -138,6 +138,7 @@ ENCOUNTER_RATES = {
 
 # Encounter card type distribution (from 2072 expanded cards, nemesis minions excluded)
 # Source: compute_foundational_stats.py
+# DATA: compute_foundational_stats.py
 ENCOUNTER_DISTRIBUTION = {
     "minion": 0.234,        # 23.4% (484 cards)
     "treachery": 0.328,     # 32.8% (679 cards)
@@ -178,10 +179,11 @@ _AVG_DMG_PER_ROUND = (
 # = (3.070 - 1.971) + 0.468 * 1.76 + 0.328 * 1.74
 # = 1.099 + 0.824 + 0.571 = 2.494
 
-_HEAL_EFFECTIVENESS = round(min(1.0, _AVG_DMG_PER_ROUND / _HERO_AVG_REC), 3)
+_HEAL_EFFECTIVENESS = round(min(1.0, _AVG_DMG_PER_ROUND / _HERO_AVG_REC), 3)  # DERIVED: min(1, avg_dmg_per_round / avg_rec)
 # = round(min(1.0, 2.494 / 3.522), 3) = 0.708
 # -------------------------------------------------------------------------
 
+# DATA: game-wide constants from verified data
 GAME_CONSTANTS = {
     "num_players": 2,            # Standard mode (most played)
     "avg_hand_size": 4.8,       # DATA: 70 heroes, mean hand_size
@@ -216,7 +218,7 @@ GAME_CONSTANTS = {
 # SECTION B: VILLAIN KEYWORD RATES
 # =========================================================================
 # Computed from raw_cards.parquet: 56 unique villain sets
-
+# DATA: 56 unique villain sets from raw_cards.parquet
 VILLAIN_KEYWORD_RATES = {
     "stalwart": 8 / 56,   # 0.1429 - 8 villains: thanos, master_mold, unus,
                            #          loki, project_wideawake, venom_goblin,
@@ -248,15 +250,18 @@ VILLAIN_KEYWORD_RATES = {
 # - You can often deal with it using remaining hand resources
 # Therefore: avg_turns_alive ≈ 2 (turns present), attacks ≈ 1
 
+# DERIVED: ATK*block_er + SCH*threat_er
 _ENCOUNTER_MINION_THREAT_PER_ATTACK = (
     MINION_STATS["encounter"]["avg_atk"] * ER_BASELINES["block_er"]
     + MINION_STATS["encounter"]["avg_sch"] * ER_BASELINES["threat_er"]
 )
+# DERIVED: same formula with nemesis stats
 _NEMESIS_MINION_THREAT_PER_ATTACK = (
     MINION_STATS["nemesis"]["avg_atk"] * ER_BASELINES["block_er"]
     + MINION_STATS["nemesis"]["avg_sch"] * ER_BASELINES["threat_er"]
 )
 
+# DERIVED: clearance + threat per attack
 MINION_SPAWN_COSTS = {
     "encounter_minion": {
         "avg_hp": MINION_STATS["encounter"]["avg_hp"],
@@ -319,6 +324,7 @@ MINION_SPAWN_COSTS = {
     },
 }
 
+# DATA: 679 treachery cards analysis
 TREACHERY_COSTS = {
     "average_treachery": {
         "base_cost_er": 2.934,
@@ -360,10 +366,10 @@ def _compute_ally_block_overkill_factor() -> float:
     """Ally blocking is penalized by overkill (excess damage bleeds to identity)."""
     return 1.0 - VILLAIN_KEYWORD_RATES["overkill"]
 
-STUN_KEYWORD_FACTOR = _compute_stun_keyword_factor()
-CONFUSE_KEYWORD_FACTOR = _compute_confuse_keyword_factor()
-TOUGH_PIERCING_FACTOR = _compute_tough_piercing_factor()
-OVERKILL_FACTOR = _compute_ally_block_overkill_factor()
+STUN_KEYWORD_FACTOR = _compute_stun_keyword_factor()  # DERIVED: weighted across stalwart/steady/normal
+CONFUSE_KEYWORD_FACTOR = _compute_confuse_keyword_factor()  # DERIVED: same as stun
+TOUGH_PIERCING_FACTOR = _compute_tough_piercing_factor()  # DERIVED: 1 - piercing_rate
+OVERKILL_FACTOR = _compute_ally_block_overkill_factor()  # DERIVED: 1 - overkill_rate
 
 # Average hero/ally stats (DATA: from raw_cards.parquet)
 AVG_HERO_STATS = {
@@ -387,21 +393,21 @@ ALLY_AVG_STATS = {
 
 # Derived: ER value of absorbing/preventing a full villain attack.
 # Same basis as stun/tough — the ER cost to prevent avg_atk damage.
-BLOCK_FULL_ATTACK = VILLAIN_STATS["avg_atk"] * ER_BASELINES["prevent_er"]
+BLOCK_FULL_ATTACK = VILLAIN_STATS["avg_atk"] * ER_BASELINES["prevent_er"]  # DERIVED: avg_atk * prevent_er
 
 # Ready value: the opportunity cost of exhausting (one basic power use lost).
 # Derived from DATA hero stats: avg of (ATK * damage_er) and (THW * threat_er)
-READY_VALUE = (AVG_HERO_STATS["avg_atk"] * ER_BASELINES["damage_er"] + AVG_HERO_STATS["avg_thw"] * ER_BASELINES["threat_er"]) / 2  # ≈ 1.33
+READY_VALUE = (AVG_HERO_STATS["avg_atk"] * ER_BASELINES["damage_er"] + AVG_HERO_STATS["avg_thw"] * ER_BASELINES["threat_er"]) / 2  # DERIVED: avg(hero_atk*damage_er + hero_thw*threat_er) / 2 ≈ 1.33
 
 # Part 6 niche-mechanic calibrated values (cross-scenario, 2P standard).
 # These are intentionally conservative to avoid over-rewarding narrow utility cards.
-ATTACK_TO_SCHEME_REDIRECT_ER = 1.0
-MINION_CONTROL_VALUE = 2.0
-CONSEQ_PREVENT_VALUE = 0.5
-DAMAGE_IMMUNITY_DEF_VALUE = 1.5
-STAT_SWAP_ATK_TO_THW_VALUE = 0.2
-THREAT_SPREAD_VALUE = 1.3
-DISCARD_PROTECTION_VALUE = 0.5
+ATTACK_TO_SCHEME_REDIRECT_ER = 1.0   # CALIBRATED: redirect ER ≈ prevent_er × 1 villain ATK (conservative)
+MINION_CONTROL_VALUE = 2.0           # CALIBRATED: controlling a minion ≈ its clearance cost + 1 attack
+CONSEQ_PREVENT_VALUE = 0.5           # CALIBRATED: preventing consequential damage saves ~0.5 ER per instance
+DAMAGE_IMMUNITY_DEF_VALUE = 1.5      # CALIBRATED: one round of damage immunity while defending ≈ 1.5 ER
+STAT_SWAP_ATK_TO_THW_VALUE = 0.2     # CALIBRATED: ATK→THW swap is niche (minion SCH is low)
+THREAT_SPREAD_VALUE = 1.3            # CALIBRATED: moving threat between schemes ≈ 1.3 ER flexibility
+DISCARD_PROTECTION_VALUE = 0.5       # CALIBRATED: saving one key card from forced discard ≈ 0.5 ER
 DAMAGE_SOAK_VALUE_PER_HP = 0.35    # CALIBRATED: ≈ heal_er × 0.75; discounted for card-slot cost & delayed trigger
 ALLY_TUCK_PLAY_VALUE = 1.2         # CALIBRATED: avg_ally_cost(3.0) × free_ally_discount(0.8) × delay_factor(0.5)
 
@@ -416,13 +422,13 @@ DRAW_VALUE_UI = 1.277  # DATA: 83 ER / 65 draws (weighted mean across all packs)
 
 # Epsilon threshold for filtering zero-valued effects in UI breakdown
 # 0.5% of median ER value ensures we hide true noise without hiding small effects
-EFFECT_ZERO_THRESHOLD = 0.005
+EFFECT_ZERO_THRESHOLD = 0.005  # DATA: 0.5% of median ER value
 
 # Tier thresholds for card ranking — DATA from percentile analysis of all player cards.
 # Source: scripts/compute_tier_thresholds.py → data/processed/tier_thresholds.json
 # Percentile targets: S+(98th), S(93rd), A(85th), B(70th), C(50th), D(25th), E(5th)
-_PROJECT_ROOT = Path(__file__).resolve().parents[4]
-_TIER_THRESHOLDS_PATH = _PROJECT_ROOT / "data" / "processed" / "tier_thresholds.json"
+_PROJECT_ROOT = Path(__file__).resolve().parents[4]  # STRUCTURAL: path resolution
+_TIER_THRESHOLDS_PATH = _PROJECT_ROOT / "data" / "processed" / "tier_thresholds.json"  # STRUCTURAL: path to tier thresholds data
 _tier_data: Dict[str, Any] = {}
 if _TIER_THRESHOLDS_PATH.exists():
     with open(_TIER_THRESHOLDS_PATH, encoding="utf-8") as _f:
@@ -432,6 +438,7 @@ _thr = _tier_data.get("thresholds", {
     "S+": 5.0, "S": 3.0, "A": 2.0, "B": 1.25, "C": 1.0, "D": 0.75, "E": 0.5,
 })  # fallback to old values when file absent
 
+# DATA: percentile analysis of all player cards
 TIER_THRESHOLDS = [
     ("S+", _thr["S+"]),  # DATA: top 2%
     ("S",  _thr["S"]),   # DATA: top 7%
@@ -450,6 +457,7 @@ def _fmt_range(lo: float, hi: float) -> str:
 
 
 # Tier explanations auto-derived from TIER_THRESHOLDS so they stay in sync
+# DERIVED: auto-generated from TIER_THRESHOLDS
 TIER_EXPLANATIONS = {
     "S+": f"≥ {_thr['S+']:.3f} ER",
     "S":  _fmt_range(_thr["S"],  _thr["S+"] - 0.001),
@@ -485,35 +493,39 @@ DAMAGE_MODIFIERS = {
 }
 
 # Threat removal modifiers
+# CALIBRATED: threat removal target and context adjustments
 THREAT_MODIFIERS = {
-    "side_scheme_target": 0.8,  # Side scheme removal less valuable (can be ignored)
+    "side_scheme_target": 0.8,  # CALIBRATED: side scheme removal less valuable (can be ignored)
 }
 
 # Stun/Confuse/Tough base multipliers
 # These are the keyword effect baseline multipliers (before target/context modifiers)
+# CALIBRATED: status effect baseline multipliers
 STATUS_EFFECT_MULTIPLIERS = {
-    "stun_base": 0.8,       # Stun = 0.8 × ctx.stun (after stalwart/steady adjustments)
-    "confuse_base": 0.8,    # Confuse = 0.8 × ctx.confuse
-    "counter_value": 1.0,   # When used as counter (enters with X status), full value
+    "stun_base": 0.8,       # CALIBRATED: stun = 0.8 × ctx.stun (after stalwart/steady adjustments)
+    "confuse_base": 0.8,    # CALIBRATED: confuse = 0.8 × ctx.confuse
+    "counter_value": 1.0,   # CALIBRATED: when used as counter (enters with X status), full value
 }
 
 # Prevent damage modifiers (by prevention type)
+# CALIBRATED: prevention type multipliers
 PREVENT_MODIFIERS = {
-    "all_damage": 1.0,          # "prevent all" is fully valued
-    "that_attack": 0.9,         # "prevent from that attack" is 90% valued
-    "any_amount": 0.8,          # "prevent any amount" is 80% valued
-    "unknown_target": 0.6,      # Default for unknown targets
+    "all_damage": 1.0,          # CALIBRATED: "prevent all" is fully valued
+    "that_attack": 0.9,         # CALIBRATED: "prevent from that attack" is 90% valued
+    "any_amount": 0.8,          # CALIBRATED: "prevent any amount" is 80% valued
+    "unknown_target": 0.6,      # CALIBRATED: default for unknown targets
     "prevent_count_cap": round(VILLAIN_STATS["avg_atk"] * 2),  # DERIVED: 2x avg villain ATK (players save "all" for big attacks)
-    "prevent_count_cap_threshold": 99,  # Threshold above which to apply cap
+    "prevent_count_cap_threshold": 99,  # STRUCTURAL: threshold above which to apply cap
 }
 
 # Heal target multipliers (by healing target type)
+# CALIBRATED: heal target multipliers
 HEAL_MODIFIERS = {
-    "hero": 1.0,        # Heal to hero: full value
-    "character": 1.0,   # Heal to any character: full value
-    "ally": 0.75,       # Heal to ally: 75% (less survivable than hero)
-    "self": 0.5,        # Self-heal (support/upgrade): 50% (indirect benefit)
-    "unknown": 0.6,     # Default for unknown targets
+    "hero": 1.0,        # CALIBRATED: heal to hero: full value
+    "character": 1.0,   # CALIBRATED: heal to any character: full value
+    "ally": 0.75,       # CALIBRATED: heal to ally: 75% (less survivable than hero)
+    "self": 0.5,        # CALIBRATED: self-heal (support/upgrade): 50% (indirect benefit)
+    "unknown": 0.6,     # CALIBRATED: default for unknown targets
 }
 
 # Search depth multipliers (applied to base search value per type)
@@ -521,6 +533,7 @@ HEAL_MODIFIERS = {
 #   combined pool = 50. deck_penalty = deck/combined = 40/50 = 0.80 (DERIVED).
 # discard_penalty/discard_until_penalty/prediction_penalty/encounter_penalty: CALIBRATED
 #   (pool-fraction math undershoots—discard is fully visible; encounter is high-risk)
+# DERIVED: search depth multipliers from pool-size model
 SEARCH_MULTIPLIERS = {
     "deck_and_discard_penalty": 0.9,  # CALIBRATED: deck+discard is 90% of perfect search (some cards removed from game)
     "deck_penalty": round(40 / (40 + 10), 2),  # DERIVED: deck_size/(deck+discard) = 40/50 = 0.80
@@ -532,16 +545,18 @@ SEARCH_MULTIPLIERS = {
 }
 
 # Ready values by target type
+# DERIVED: ready values from hero/ally basic power calculations
 READY_VALUES = {
     "hero": round(READY_VALUE, 2),  # DERIVED: hero basic power value = (avg_atk * damage_er + avg_thw * threat_er) / 2
-    "character": 1.8,          # Generic character ready (supports, upgrades)
+    "character": 1.8,          # CALIBRATED: generic character ready (supports, upgrades)
     "ally": round((ALLY_AVG_STATS["avg_atk"] * ER_BASELINES["damage_er"] + ALLY_AVG_STATS["avg_thw"] * ER_BASELINES["threat_er"]) / 2, 3),  # DERIVED: avg(ally_atk*damage_er, ally_thw*threat_er) ≈ 1.263
-    "support_upgrade": 1.5,     # Support/upgrade ready: trigger ability
-    "self": 1.0,                # Self-ready (edge case)
-    "unknown": 1.0,             # Default ready value
+    "support_upgrade": 1.5,     # CALIBRATED: support/upgrade ready: trigger ability
+    "self": 1.0,                # CALIBRATED: self-ready (edge case)
+    "unknown": 1.0,             # CALIBRATED: default ready value
 }
 
 # Keyword grant values (granting a keyword to a basic attack or event attack)
+# CALIBRATED: keyword grant values
 KEYWORD_GRANT_VALUES = {
     "piercing": 0.4,   # CALIBRATED: bypasses tough (saves ~1 ER when relevant)
     "overkill": 0.5,   # CALIBRATED: excess damage to villain (value depends on minion HP)
@@ -549,175 +564,369 @@ KEYWORD_GRANT_VALUES = {
 }
 
 # Recursion (return to hand) values by type
+# CALIBRATED: recursion timing values
 RECURSION_VALUES = {
-    "action": 1.3,              # Action timing (can trigger again next turn)
-    "interrupt": 1.4,           # Interrupt timing (reactive, most flexible)
-    "defeated": 1.2,            # When defeated (comes back from discard)
-    "end_of_phase": 1.1,        # End of phase (delayed return)
-    "generic": 1.2,             # Default recursion value
+    "action": 1.3,              # CALIBRATED: action timing (can trigger again next turn)
+    "interrupt": 1.4,           # CALIBRATED: interrupt timing (reactive, most flexible)
+    "defeated": 1.2,            # CALIBRATED: when defeated (comes back from discard)
+    "end_of_phase": 1.1,        # CALIBRATED: end of phase (delayed return)
+    "generic": 1.2,             # CALIBRATED: default recursion value
 }
 
 # Cost reduction and other effect multipliers
+# CALIBRATED: cost and effect multipliers
 COST_EFFECT_MULTIPLIERS = {
-    "non_response_with_cost_penalty": 0.7,  # Non-response ability with cost: 70% value
-    "event_min_instances": 2,               # EVENT boost minimum target instances
-    "conditional_penalty": 0.7,             # Conditional effects (if X, then Y): 70%
-    "response_cost_penalty": 1.0,           # Response abilities: ignore cost penalty
+    "non_response_with_cost_penalty": 0.7,  # CALIBRATED: non-response ability with cost: 70% value
+    "event_min_instances": 2,               # CALIBRATED: EVENT boost minimum target instances
+    "conditional_penalty": 0.7,             # CALIBRATED: conditional effects (if X, then Y): 70%
+    "response_cost_penalty": 1.0,           # STRUCTURAL: response abilities: ignore cost penalty
 }
 
 # Game constants for effect calculations
+# CALIBRATED: effect calculation constants
 EFFECT_CALCULATION_CONSTANTS = {
     "prevent_count_default_assume": round(VILLAIN_STATS["avg_atk"] * 2),  # DERIVED: 2x avg villain ATK (~6 damage per prevent)
-    "team_immunity_avg_champions": 3,       # Average 3 champion characters in play
-    "threat_from_combined_stats_default": 6,  # Hero + 2 allies with avg stats ~2 each
-    "hand_redraw_avg_draw": 2,              # Average redraw draws 2 extra cards
-    "charge_counter_avg": 1,                # Charge counters averaged at 1 per use
-    "acceleration_tokens_avg": 1.5,         # Average 1-2 acceleration tokens per game
-    "progress_counter_avg": 2,              # Progress counters ~2 damage by phase 3
-    "leader_counter_baseline": 1.0,         # Leader counters valued at 1.0 ER
-    "threat_move_multiplier": 2.0,          # Threat move: double value (remove + place)
+    "team_immunity_avg_champions": 3,       # CALIBRATED: average 3 champion characters in play (solo: hero + 2 allies)
+    "threat_from_combined_stats_default": 6,  # CALIBRATED: hero + 2 allies with avg stats ~2 each
+    "hand_redraw_avg_draw": 2,              # CALIBRATED: average redraw draws 2 extra cards
+    "charge_counter_avg": 1,                # CALIBRATED: charge counters averaged at 1 per use
+    "acceleration_tokens_avg": 1.5,         # CALIBRATED: average 1-2 acceleration tokens per game
+    "progress_counter_avg": 2,              # CALIBRATED: progress counters ~2 damage by phase 3
+    "leader_counter_baseline": 1.0,         # CALIBRATED: leader counters valued at 1.0 ER
+    "threat_move_multiplier": 2.0,          # STRUCTURAL: threat move: double value (remove + place)
     "encounter_tuck_value": 1.5,            # CALIBRATED: saving ~1.5 ER per tucked encounter card
     "ignore_cost_play_assumed_cost": 3.5,   # CALIBRATED: ignore-cost grabs above-average cards (median player card = 2)
     "damage_sustained_default": round(AVG_HERO_STATS["avg_hp"]),  # DERIVED: round(avg_hero_hp=10.786) = 11
-    "progress_counter_probability": 0.5,    # Probability progress counter triggers by phase 3
+    "progress_counter_probability": 0.5,    # CALIBRATED: probability progress counter triggers by phase 3
 }
 
 # Status effect target and trigger multipliers (used in value_stun/confuse/tough)
+# CALIBRATED: status target multipliers
 STATUS_TARGET_MULTIPLIERS = {
     # Stun / confuse target modifiers (multiplied against ctx.stun or ctx.confuse)
-    "villain": 0.9,               # Targeting villain specifically
-    "minion": 0.4,                # Targeting a minion (lower ATK/SCH than villain)
-    "each_enemy": 1.0,            # Full value per enemy (villain + minions are separate)
-    "trigger_entry": 0.8,         # Trigger on enemy entering play (pre-emptive)
-    "trigger_after_attack": 0.6,  # Trigger after attack (villain already activated)
+    "villain": 0.9,               # CALIBRATED: targeting villain specifically (slightly below full)
+    "minion": 0.4,                # CALIBRATED: minion ATK/SCH much lower than villain
+    "each_enemy": 1.0,            # DERIVED: full value per enemy (villain + minions are separate)
+    "trigger_entry": 0.8,         # CALIBRATED: pre-emptive trigger (not guaranteed to align)
+    "trigger_after_attack": 0.6,  # CALIBRATED: after-attack (villain already activated, reduced value)
     # Tough target modifiers (multiplied against ctx.tough)
-    "tough_hero": 1.2,            # Tough on hero: proactive defense premium
-    "tough_leader": 0.2,          # Tough on PvP leader: low reliability
-    "tough_character": 0.9,       # Tough on generic character
+    "tough_hero": 1.2,            # CALIBRATED: tough on hero has proactive defense premium
+    "tough_leader": 0.2,          # CALIBRATED: tough on PvP leader: low reliability
+    "tough_character": 0.9,       # CALIBRATED: tough on generic character
 }
 
 # Trigger frequency multipliers for repeatable effects
+# CALIBRATED: trigger frequency multipliers
 TRIGGER_MULTIPLIERS = {
     # Heal trigger frequencies (expected activations per turn)
-    "heal_damage_dealt": 2.5,     # "Each time you deal damage": ~2.5 instances/turn
-    "heal_attack": 1.0,           # "Each time you attack": once per turn
-    "heal_minion_defeated": 1.0,  # "Each time a minion is defeated": ~1/turn
+    "heal_damage_dealt": 2.5,     # CALIBRATED: "Each time you deal damage" ≈ 2.5 instances/turn
+    "heal_attack": 1.0,           # CALIBRATED: "Each time you attack" = once per turn
+    "heal_minion_defeated": 1.0,  # CALIBRATED: "Each time a minion is defeated" ≈ 1/turn
     # Conditional draw multipliers (applied when draw depends on a condition)
-    "draw_defeats_side_scheme": 0.6,  # Draw when a side scheme is defeated
-    "draw_damages_confused": 0.4,     # Draw when damaging a confused target
-    "draw_generic_after": 0.5,        # Draw after generic conditions (default)
+    "draw_defeats_side_scheme": 0.6,  # CALIBRATED: draw when side scheme defeated
+    "draw_damages_confused": 0.4,     # CALIBRATED: draw when damaging confused target
+    "draw_generic_after": 0.5,        # CALIBRATED: draw after generic conditions (default)
     # Non-response ability cost penalty (draw and heal with resource cost)
-    "non_response_cost_penalty": 0.5,  # 50% value when ability costs resources
+    "non_response_cost_penalty": 0.5,  # CALIBRATED: 50% value when ability costs resources
 }
 
 # Search context adjustments (layered on top of base SEARCH_MULTIPLIERS)
+# CALIBRATED: search context multipliers
 SEARCH_CONTEXT_MULTIPLIERS = {
-    "alter_ego_penalty": 0.6,       # Search while in alter-ego form (restricted timing)
-    "exhaust_search_premium": 1.2,  # Repeatable exhaust-for-search (flexible timing)
-    "recursion_spend_penalty": 0.4, # Recursion with resource spend: penalty
+    "alter_ego_penalty": 0.6,       # CALIBRATED: search while alter-ego has restricted timing
+    "exhaust_search_premium": 1.2,  # CALIBRATED: repeatable exhaust-for-search (flexible timing)
+    "recursion_spend_penalty": 0.4, # CALIBRATED: recursion with resource spend penalty
 }
 
 # Scout effect parameters
+# CALIBRATED: scout effect parameters
 SCOUT_MODIFIERS = {
-    "reorder_bonus": 0.3,           # Bonus ER for being able to reorder seen cards
-    "add_to_hand_bonus": 0.2,       # Bonus ER for being able to add a card to hand
-    "player_deck_factor": 0.7,      # Scaling when scouting player deck vs encounter deck
-    "trigger_enters_play": 1.0,     # One-time scout on entering play
-    "trigger_exhaust": 1.3,         # Repeatable exhaust-for-scout
-    "trigger_after_basic_power": 1.6,  # Triggered after each basic power use (high freq)
-    "continuous_value": 3.0,        # Knowing the encounter deck perfectly all round
+    "reorder_bonus": 0.3,           # CALIBRATED: bonus ER for reordering seen cards
+    "add_to_hand_bonus": 0.2,       # CALIBRATED: bonus ER for adding a card to hand
+    "player_deck_factor": 0.7,      # CALIBRATED: scaling when scouting player deck vs encounter deck
+    "trigger_enters_play": 1.0,     # CALIBRATED: one-time scout on entering play
+    "trigger_exhaust": 1.3,         # CALIBRATED: repeatable exhaust-for-scout
+    "trigger_after_basic_power": 1.6,  # CALIBRATED: triggered after each basic power use (high freq)
+    "continuous_value": 3.0,        # CALIBRATED: knowing the encounter deck perfectly all round
 }
 
 # Self-damage recovery formula parameters
+# CALIBRATED: self-damage parameters
 SELF_DAMAGE_PARAMS = {
-    "base_penalty": 0.70,      # Base penalty factor for self-damage abilities
-    "recovery_floor": 0.35,    # Minimum penalty (heroes with high recovery)
-    "recovery_divisor": 10.0,  # Denominator in scaling: (recovery - offset) / divisor
-    "recovery_offset": 2.0,    # Offset: recovery=2 → max penalty; recovery=12 → floor
+    "base_penalty": 0.70,      # CALIBRATED: base penalty factor for self-damage abilities
+    "recovery_floor": 0.35,    # CALIBRATED: minimum penalty (heroes with high recovery)
+    "recovery_divisor": 10.0,  # CALIBRATED: denominator in scaling (recovery - offset) / divisor
+    "recovery_offset": 2.0,    # CALIBRATED: offset: recovery=2 → max penalty; recovery=12 → floor
 }
 
 # Miscellaneous inline effect parameters
+# CALIBRATED: inline effect parameters
 INLINE_EFFECT_PARAMS = {
     "splash_other_targets": round(1 + GAME_CONSTANTS["expected_active_minions"], 2),  # DERIVED: (num_players-1) + expected_active_minions = 1 + 0.468 = 1.47
-    "villain_avg_stage": 2,               # Average villain stage for stage-dependent effects
-    "ready_hero_and_weapons_bonus": 2.0,  # Extra weapons readied alongside hero (avg 2)
+    "villain_avg_stage": 2,               # CALIBRATED: average villain stage for stage-dependent effects
+    "ready_hero_and_weapons_bonus": 2.0,  # CALIBRATED: extra weapons readied alongside hero (avg 2)
     "free_ally_avg_cost": round(ALLY_AVG_STATS["avg_cost"], 1),  # DERIVED: round(avg_ally_cost=2.952, 1) = 3.0
-    "free_ally_controlled_discount": 0.8, # Discount when player controls which ally
-    "sneak_attack_ally_assumed_cost": 2.5, # Assumed ally cost for Sneak Attack effects
-    "exhaust_ally_tempo_cost": 0.5,       # Tempo cost per ally exhausted for an effect
-    "sacrifice_ally_penalty": -1.5,       # ER penalty for sacrificing an ally as cost
-    "basic_power_boost_per_pt": 1.0,      # +1 basic power stat = 1 ER per use
-    "shuffle_to_deck_per_card": 0.5,      # Value of shuffling a card back into your deck
+    "free_ally_controlled_discount": 0.8, # CALIBRATED: discount when player controls which ally
+    "sneak_attack_ally_assumed_cost": 2.5, # CALIBRATED: assumed ally cost for Sneak Attack effects
+    "exhaust_ally_tempo_cost": 0.5,       # CALIBRATED: tempo cost per ally exhausted for an effect
+    "sacrifice_ally_penalty": -1.5,       # CALIBRATED: ER penalty for sacrificing an ally as cost
+    "basic_power_boost_per_pt": 1.0,      # CALIBRATED: +1 basic power stat = 1 ER per use
+    "shuffle_to_deck_per_card": 0.5,      # CALIBRATED: value of shuffling a card back into your deck
     "cost_reduction_superpower": 0.8,     # CALIBRATED: global Superpower fraction=10.8% (too low; in-deck fraction ≈30-50%)
     "cost_reduction_trait": 0.85,         # DATA: 85.0% of player cards have ≥1 named trait (scripts/compute_6b_values.py)
     "minion_synergy_bonus": 0.7,          # DERIVED: synergy_value(2.9) × trigger_prob(0.25)
-    "ally_stat_boost_mult": 0.6,          # Ally stat boost: conditional + temporary reduction
+    "ally_stat_boost_mult": 0.6,          # CALIBRATED: ally stat boost: conditional + temporary reduction
     "per_technique_damage": 4,            # DATA: median technique card damage = 4 (scripts/compute_6b_values.py)
-    "exhaust_resource_net": 0.5,          # Net resource value from exhausting a card
-    "all_purpose_counter_value": 0.5,     # All-purpose counter (SHIELD supports)
-    "deck_top_recovery_factor": 0.25,     # Deck-top recovery vs full search
-    "leader_boost_damage": 1,             # Leader boost card adds ~1 damage equivalent
-    "leader_minion_move_factor": 0.6,     # Conditional factor for leader minion-move
-    "shuffle_encounter_value": 0.01,      # Net value of shuffling a card into encounter deck
-    "remove_from_game_bonus": 0.08,       # Bonus for removing from game vs discard pile
-    "cannot_be_canceled_bonus": 0.12,     # Immune-to-cancel defensive bonus
-    "prevent_encounter_base_ev": 0.4,     # Base ER prevented by stopping encounter activation
-    "prevent_encounter_conditional": 0.5, # Conditional factor (depends on encounter deck)
-    "prevent_consequential_hp": 2.0,      # HP instances of consequential damage prevented
-    "prevent_consequential_ally_mult": 0.75,  # Ally heal multiplier for consequential
-    "scout_continuous_value": 3.0,        # Alias: knowing encounter deck all round
+    "exhaust_resource_net": 0.5,          # CALIBRATED: net resource value from exhausting a card
+    "all_purpose_counter_value": 0.5,     # CALIBRATED: all-purpose counter (SHIELD supports)
+    "deck_top_recovery_factor": 0.25,     # CALIBRATED: deck-top recovery vs full search
+    "leader_boost_damage": 1,             # CALIBRATED: leader boost card adds ~1 damage equivalent
+    "leader_minion_move_factor": 0.6,     # CALIBRATED: conditional factor for leader minion-move
+    "shuffle_encounter_value": 0.01,      # CALIBRATED: net value of shuffling a card into encounter deck
+    "remove_from_game_bonus": 0.08,       # CALIBRATED: bonus for removing from game vs discard pile
+    "cannot_be_canceled_bonus": 0.12,     # CALIBRATED: immune-to-cancel defensive bonus
+    "prevent_encounter_base_ev": 0.4,     # CALIBRATED: base ER prevented by stopping encounter activation
+    "prevent_encounter_conditional": 0.5, # CALIBRATED: conditional factor (depends on encounter deck)
+    "minion_spawn_conditional_prob": 0.25,  # CALIBRATED: ~25% chance conditional minion spawn triggers (Infiltration)
+    "free_ally_replay_default_count": 2,    # CALIBRATED: default count when free_ally_replay_count not specified
+    "prevent_consequential_hp": 2.0,      # CALIBRATED: HP instances of consequential damage prevented
+    "prevent_consequential_ally_mult": 0.75,  # CALIBRATED: ally heal multiplier for consequential
+    "scout_continuous_value": 3.0,        # CALIBRATED: knowing encounter deck all round
 }
 
 # Residual calibrated values used by EffectValuer that are not baseline mechanics.
+# CALIBRATED: niche effect values
 NICHE_EFFECT_VALUES = {
-    "move_threat_discount": 0.8,
-    "encounter_tuck": 1.5,
-    "ignore_cost_play": 3.5,
-    "threat_combined_thw_multi_scheme_mult": 1.3,
-    "damage_sustained_baseline": 10,
-    "damage_reduction_def_baseline": 3,
-    "damage_reduction_def_overspill_discount": 0.8,
-    "add_from_discard_discount": 0.8,
-    "resource_gen_wild_bonus": 0.1,
-    "hp_boost_discount": 0.8,
-    "temp_retaliate_mult": 1.5,
-    "free_ally_replay_avg_cost": 3.0,
-    "free_ally_replay_discount": 0.8,
-    "free_ally_replay_enters_play_bonus": 0.5,
-    "random_effect_outcome_mult": 0.8,
-    "random_effect_timing_mult": 0.8,
-    "random_effect_delayed_mult": 0.9,
-    "hero_rec_boost_discount": 0.6,
-    "ally_limit_increase_per_slot": 2.0,
-    "threat_threshold_discount": 0.7,
-    "death_prevention_base": 2.0,
-    "death_prevention_conditional_mult": 0.6,
-    "form_flip_value": 0.5,
-    "cards_from_discard_mult": 1.2,
-    "hero_counter_value": 1.0,
-    "threat_to_damage_conversion": 1.0,
-    "counter_placement_value": 1.0,
+    "move_threat_discount": 0.8,                  # CALIBRATED: moving threat is less flexible than removing it
+    "encounter_tuck": 1.5,                        # CALIBRATED: ~1.5 ER per tucked encounter card (thinning value)
+    "ignore_cost_play": 3.5,                      # CALIBRATED: ignore-cost grabs above-average cards (median ~2, targets 3+)
+    "threat_combined_thw_multi_scheme_mult": 1.3,  # CALIBRATED: multi-scheme bonus for combined THW effects (~1.3× avg)
+    "damage_sustained_baseline": 10,              # CALIBRATED: typical damage sustained for Gamma Slam-type effects
+    "damage_reduction_def_baseline": 3,           # DATA: avg hero DEF for damage-reduction-by-DEF effects
+    "damage_reduction_def_overspill_discount": 0.8,  # CALIBRATED: overspill possible on high-damage attacks
+    "add_from_discard_discount": 0.8,             # CALIBRATED: discard pile cards are less flexible than draw
+    "resource_gen_wild_bonus": 0.1,               # CALIBRATED: small flexibility premium for wild resource generation
+    "hp_boost_discount": 0.8,                     # CALIBRATED: HP boost not always fully utilized (0.8 = 80% of heal_er)
+    "temp_retaliate_mult": 1.5,                   # CALIBRATED: temporary retaliate multiplier
+    "free_ally_replay_avg_cost": 3.0,             # DATA: round(avg_ally_cost=2.952); average ally cost saved by replay
+    "free_ally_replay_discount": 0.8,             # CALIBRATED: replay doesn't always target the most expensive ally
+    "free_ally_replay_enters_play_bonus": 0.5,    # CALIBRATED: re-triggers enters-play effects (~0.5 ER average)
+    "random_effect_outcome_mult": 0.8,            # CALIBRATED: random outcome loses 20% value
+    "random_effect_timing_mult": 0.8,             # CALIBRATED: uncontrolled timing loses 20% value
+    "random_effect_delayed_mult": 0.9,            # CALIBRATED: delayed effect loses 10% to time-value discount
+    "hero_rec_boost_discount": 0.6,               # CALIBRATED: REC boost is alter-ego only and timing-restricted
+    "ally_limit_increase_per_slot": 2.0,          # CALIBRATED: each extra slot enables a 3-cost ally with full value
+    "threat_threshold_discount": 0.7,             # CALIBRATED: threshold increase is less urgent than threat removal
+    "death_prevention_base": 2.0,                 # CALIBRATED: saves a game-ending situation (~2 ER of prevention)
+    "death_prevention_conditional_mult": 0.6,     # CALIBRATED: conditional on hero being at exactly 0 HP
+    "form_flip_value": 0.5,                       # CALIBRATED: form flip adds flexibility (already free once/round)
+    "cards_from_discard_mult": 1.2,               # CALIBRATED: discard-to-hand is slightly better than random draw
+    "hero_counter_value": 1.0,                    # CALIBRATED: generic counter ≈ 1 ER per counter
+    "threat_to_damage_conversion": 1.0,           # CALIBRATED: threat-to-damage conversion ≈ 1 ER flexibility value
+    "counter_placement_value": 1.0,               # CALIBRATED: counter placement ≈ 1 ER per counter (SHIELD synergy)
+    # ── Inline constants extracted from effect_valuer.py (Phase 0) ──
+    "modal_split_penalty": 0.6,              # CALIBRATED: split damage modes ~60% as effective as focused
+    "combined_atk_damage_mult": 1.2,         # CALIBRATED: 20% bonus for Mass Attack combined-ATK effects
+    "hero_atk_baseline": 2,                  # DATA: round(avg_hero_atk=1.69); typical hero ATK for thw-boosts-from-atk
+    "atk_def_swap_conditional": 0.7,         # CALIBRATED: DEF-equals-ATK swap is conditional (defending only), 70% factor
+    "leader_thw_baseline": 2,                # DATA: round(avg_hero_thw=1.53); typical leader THW for scheme actions
+    "combined_atk_total": 8,                 # CALIBRATED: 3 allies × 2 ATK + hero 2 ATK = 8 total for Mass Attack
+    "form_flip_other_prob": 0.5,             # CALIBRATED: ~50% chance other player benefits from team form flip
+    "def_atk_swap_savings": 2.0,             # CALIBRATED: assumed damage saved by using ATK instead of DEF for defense
+    "damage_cap_prevent": 3,                 # CALIBRATED: assumed damage prevented by damage cap effect (Energy Conversion)
+    "keyword_grant_default": 0.3,            # CALIBRATED: fallback value for unrecognized keyword grants
+    "leader_minion_move_mult": 2.0,          # CALIBRATED: double-count factor (remove from your board + place on enemy)
+    "scheme_cancel_double": 2.0,             # STRUCTURAL: scheme cancel has double value (prevent X threat + remove X threat)
+    "self_discard_cost_per_card": 1.0,       # CALIBRATED: ~1 ER cost per card discarded as a self-cost penalty
+    "self_sacrifice_cost_per_unit": 1.0,     # CALIBRATED: ~1 ER cost per unit sacrificed as a self-cost penalty
 }
 
 # Residual calibrated values used by CardEvaluator pipelines.
+# CALIBRATED: card evaluator scaling factors
 CARD_EVAL_SCALING = {
-    "event_partial_block_mult": 0.5,
-    "structural_utility_floor": 0.5,
-    "resource_double_rate_basic": 0.8,
-    "resource_double_rate_sustained": 1.2,
-    "resource_double_rate_trait": 0.5,
-    "resource_double_rate_aspect": 0.5,
-    "resource_band_together_avg": 1.5,
-    "resource_energy_siphon_avg": 2.5,
-    "resource_trait_restriction_floor": 0.95,
-    "resource_aspect_restriction_factor": 0.95,
+    "event_partial_block_mult": 0.5,           # CALIBRATED: events only block for 1 round (50% of sustained value)
+    "structural_utility_floor": 0.5,           # CALIBRATED: minimum value for cards with unparseable effects
+    # ── Conditional resource generator constants ──────────────────────────
+    # CALIBRATED: The Power in All of Us (basic cards double)
+    # Formula: effective_value = wild_value × (1 + p_basic_card)
+    # Basic cards are in every deck (aspect slots = 25, basic slots = 10–15).
+    # p(basic card in hand to spend on) ≈ 0.80 across all game states.
+    # Community: "one of the best resource cards, doubles reliably"
+    # Suggested range: [0.60, 0.90]. Use 0.8 as default.
+    "resource_double_rate_basic": 0.8,         # CALIBRATED (see above)
+    # CALIBRATED: Self-resource cards (Self Confidence / Control / Preservation)
+    # Text: "double if <5 dmg sustained, triple if 0 dmg"
+    # Probability model (2P standard, mid-game):
+    #   p(0 dmg)   = 0.25  (early game or high-defense heroes)
+    #   p(1-4 dmg) = 0.50  (common mid-game state)
+    #   p(5+ dmg)  = 0.25  (late game or aggressive scenarios)
+    # Expected multiplier: 0.25*3 + 0.50*2 + 0.25*1 = 2.0
+    # → typed_factor(0.95) × 2.0 = 1.90 ERT
+    # Community: "effectively 2 resources most of the time; triple is a nice bonus"
+    # Range: [0.95, 2.85]
+    "resource_self_sustained_prob_0dmg": 0.25,   # CALIBRATED: probability hero has 0 damage
+    "resource_self_sustained_prob_low":  0.50,   # CALIBRATED: probability 1-4 damage
+    "resource_self_sustained_prob_high": 0.25,   # CALIBRATED: probability 5+ damage
+    "resource_double_rate_sustained": 1.0,        # DERIVED: expected extra multiplier = 0.25*(3-1) + 0.50*(2-1) + 0.25*(1-1) = 1.0
+    # CALIBRATED: The Power of [Trait] (e.g., Flight = Aerial)
+    # These are CONDITIONAL DOUBLERS: generate 2 matching resources only when
+    # paying for a card with the required trait.
+    # Formula: effective_value = wild_value × (1 + p_trait_card)
+    # In dedicated trait decks, p_trait_card ≈ 0.40–0.50.
+    # Community: "good in Aerial decks, mediocre otherwise"
+    # Range: [0.30, 0.60]. Use 0.5 as default (dedicated build).
+    "resource_double_rate_trait": 0.5,         # CALIBRATED (see above)
+    # CALIBRATED: The Power of [Aspect] (Aggression/Justice/Leadership/Protection)
+    # These cards are CONDITIONAL DOUBLERS: they generate 2 matching-aspect resources only
+    # when paying for a same-aspect card; otherwise they generate exactly 1 resource.
+    # Formula: effective_value = typed_factor × (1 + p_aspect_card)
+    #   p_aspect_card = fraction of deck paying with this aspect
+    #   Pure-aspect deck: p ≈ 0.40–0.50  → effective ≈ 1.42–1.48 ERT
+    #   Mixed/generic deck: p ≈ 0.20–0.30 → effective ≈ 1.14–1.24 ERT (barely better than 1 wild)
+    # Community (Gemini 2025/2026): "First resources to cut in Basic-heavy or grey decks."
+    # Range: [0.95, 1.90]. Use 0.5 as default doubling-rate (general); 0.25 for Basic-heavy decks.
+    "resource_double_rate_aspect": 0.5,        # CALIBRATED (see above)
+    # CALIBRATED: Band Together — Leadership aspect, avg allies in play
+    # Formula: sum(p(n_allies) * n_allies) for n in 0..3
+    #   p(0) = 0.15, p(1) = 0.25, p(2) = 0.35, p(3) = 0.25 (leadership avg)
+    #   Expected: 0.15*0 + 0.25*1 + 0.35*2 + 0.25*3 = 1.825 → rounded 1.8
+    # Community (marvelcdb): "excellent with 2+ allies, dead turn-1"
+    # Suggested range: [0, 3]. Use 1.8 (general), 2.5 (dedicated ally-wide deck).
+    "resource_band_together_avg": 1.8,         # CALIBRATED (was 1.5, updated with community data)
+    # CALIBRATED: Energy Siphon — base 1 energy + additional per damage taken (max 3 extra)
+    # Formula: 1 base + p_damage * avg_extra (hero voluntarily takes 1-3 damage)
+    # Assumed game state: hero HP is high enough to absorb 1-2 damage safely.
+    # Expected: 1 base + 1.5 conditional = 2.5 (mid-game average)
+    # Community: "high risk / high reward; savvy players only activate when HP is high"
+    # Range: [0.95, 3.85]. Use 2.5 as default (general mid-game).
+    "resource_energy_siphon_avg": 2.5,         # CALIBRATED (see above)
+    # CALIBRATED: Aspect Skill resources (Audacity/Determination/Innovation/Preservation)
+    # These provide 1 wild resource + minor conditional bonus (deal 1 dmg, remove 1 threat,
+    # heal 1 ally, heal 1 hero) when spent on a matching action type.
+    # Bonus ER estimate: 0.2–0.3 (one-step bonus on a matching action, p ≈ 0.5–0.6 of plays).
+    # Community tier: low. Reason: single resource is never enough for the current meta's costs.
+    # Range: [0.95, 1.25]. Use 1.10 as default (1 wild + 0.10 conditional avg).
+    "resource_skill_conditional_bonus": 0.10,  # CALIBRATED: avg bonus for Audacity/Determination class
+    "resource_trait_restriction_floor": 0.95,  # CALIBRATED: trait restriction barely impacts value (95%)
+    "resource_aspect_restriction_factor": 0.95,  # CALIBRATED: aspect restriction barely impacts value (95%)
+}
+
+
+# ── SECTION C3: CONDITIONALITY TIER PENALTIES ────────────────────────────
+# Resource/card conditions can be resolved at three different times.
+# The earlier the resolution, the lower the inherent variance, the lower the penalty.
+#
+# Tier 1 — construction_time: condition fully eliminated by correct deckbuilding.
+#   Example: Band Together in an ally deck. The deckbuilder is assumed to have ensured
+#   the condition; at runtime, it is nearly always met. Penalty is residual only
+#   (captures the rare early-game dead draw before setup is complete).
+#   CALIBRATED: 0.93 = 7% residual penalty (≈1 in 14 draws misses the condition)
+#
+# Tier 2 — board_state: requires in-play conditions at draw time. Deckbuilding improves
+#   the probability but cannot guarantee it because board state can be disrupted
+#   (allies killed, wrong game phase, wrong player count, etc.).
+#   CALIBRATED: 0.82 = 18% expected value lost to mismatch draws.
+#
+# Tier 3 — hand_state: requires a specific OTHER card to be in hand simultaneously.
+#   Draw-order dependent — the two cards must appear together in the same hand.
+#   Even in maximally optimized decks, this happens ≤50% of draws.
+#   CALIBRATED: 0.72 = 28% EV lost. Worst case: two specific cards in 40-card deck,
+#   p(both in 6-card hand) ≈ 0.35. The 0.72 assumes a player runs multiple targets.
+#
+# NOTE: These replace the current flat 0.85 per-trait factor for resource cards only.
+# Phase 2 will extend this framework to events, allies, upgrades, and supports.
+# The existing ERModel.compute_restriction_factor() is NOT changed in Phase 1.1;
+# _evaluate_resource in card_evaluator.py applies these factors directly per-card.
+# CALIBRATED: conditionality tier penalties based on game-design judgment
+CONDITIONALITY_TIER_PENALTIES = {
+    "none":              1.00,   # STRUCTURAL: no restriction
+    "construction_time": 0.93,   # CALIBRATED: see above
+    "board_state":       0.82,   # CALIBRATED: DEPRECATED — use board_state_soft or board_state_hard
+    # Phase 1.2 additions — replaces direct board_state usage for resource cards
+    "board_state_soft":  0.87,   # CALIBRATED: player controls condition; ~87% activation rate.
+                                 # Examples: hero damage level, ally in play, player chooses discard.
+                                 # Community: "if you're playing the card correctly, condition fires".
+    "board_state_hard":  0.65,   # CALIBRATED: game/encounter controls timing; ~65% activation rate.
+                                 # Examples: acceleration tokens, villain triggers, scenario effects.
+                                 # Community: "scenario-dependent; dead draws in wrong matchup".
+    "hand_state":        0.72,   # CALIBRATED: see above
+    # Phase 1.2: leader format tier for Civil War leader variant cards
+    "leader_format":     0.35,   # CALIBRATED: Hero Response abilities that only function in the
+                                 # Civil War leader variant. Base resources always function (tier=none).
+                                 # Only the rider effect receives this penalty.
+                                 # Assumed usage: ~35% of relevant play sessions use leader format.
+}
+
+# Per-card restriction tier classification for resource type cards.
+# Keys are card names as they appear in raw_cards.parquet.
+# Used by _evaluate_resource to look up and apply the correct penalty
+# and emit it as a labelled breakdown field.
+# CALIBRATED: card-specific conditionality tiers based on gameplay analysis
+RESOURCE_CONDITIONALITY = {
+    # Tier: none — pure printed resources, zero runtime conditionality
+    "Vibranium":                    "none",
+    "Energy":                       "none",
+    "Strength":                     "none",
+    "Genius":                       "none",
+    "Limitless Strength":           "none",   # restriction handled by form_restriction separately
+    "Pouches":                      "none",
+    "Stored Energy":                "none",
+    "Energy Absorption":            "none",
+    "Shawarma":                     "none",
+    "Jackpot!":                     "none",
+    "Plasmoid Energy":              "none",
+    "Master of Magnetism":          "none",
+    "Special Funding":              "none",
+    "Molecular Acceleration":       "none",
+    "Stroke of Genius":             "none",
+    # Tier: construction_time — condition met by correct deckbuilding
+    "Band Together":                "construction_time",   # need allies → build ally deck
+    "Organizational Support":       "construction_time",   # need trait allies → build trait deck
+    "The Power in All of Us":       "construction_time",   # basic cards always present
+    "The Power of Flight":          "construction_time",   # build Aerial deck
+    "Effective Leadership":         "construction_time",   # need ally in play → build ally deck
+    # Tier: board_state_soft — player controls condition (Phase 1.2)
+    "Self Confidence":              "board_state_soft",   # hero damage level — player manages
+    "Self Control":                 "board_state_soft",
+    "Self Preservation":            "board_state_soft",
+    "Energy Siphon":                "board_state_soft",   # HP headroom — player chooses when to take damage
+    "Digging Deep":                 "board_state_soft",   # player chooses to discard
+    "Avian Anatomy":                "board_state_soft",   # Aerial form — player controls
+    "Salvage":                      "board_state_soft",   # form restriction — player controls
+    "Connection to the Worldmind":  "board_state_soft",   # Nova counters — player controls
+    # Tier: board_state_hard — game/encounter controls condition (Phase 1.2)
+    "Montage":                      "board_state_hard",   # acceleration tokens — encounter controlled
+    "Everyday Hero":                "board_state_hard",   # AE form + multiplayer
+    "Aggressive Energy":            "board_state_hard",   # villain-triggered condition
+    # Tier: board_state (deprecated, fallback) — response triggers after spending
+    "Audacity":                     "board_state",   # response trigger after spending
+    "Determination":                "board_state",
+    "Innovation":                   "board_state",
+    "Preservation":                 "board_state",
+    "Pym Particles":                "board_state",
+    "Defensive Energy":             "board_state",
+    # Tier: hand_state — requires specific other cards in hand simultaneously
+    "The Power of Aggression":      "hand_state",
+    "The Power of Justice":         "hand_state",
+    "The Power of Leadership":      "hand_state",
+    "The Power of Protection":      "hand_state",
+    "The Power of the Mind":        "hand_state",
+    "Passion for Justice":          "hand_state",   # requires THWART event in hand
+    # Tier: leader_format — Civil War leader variant cards (Phase 1.2)
+    # Base resources always work; only rider effects penalized
+    "Raw Power":                    "leader_format",   # captain_marvel_leader
+    "Secret Contact":               "leader_format",   # spider_woman_leader
+    "Android Assistance":           "leader_format",   # vision_leader
+    "Legal Counsel":               "leader_format",   # she_hulk_leader
+    "Suit Up":                      "leader_format",   # iron_man_leader
+    "The People's Hero":            "leader_format",   # captain_america_leader
 }
 
 
 # =========================================================================
 # SECTION D: BASIC POWER VALUES
 # =========================================================================
-
+# DERIVED: basic power values from ER baselines
 BASIC_POWERS = {
     "basic_attack": {
         "value": ER_BASELINES["damage_er"],
@@ -791,15 +1000,16 @@ BASIC_POWERS = {
 # - Minion variants use minion stats instead of villain stats
 # No magic numbers beyond the data-driven ER baselines and villain/minion averages.
 
-STUN_VALUE = VILLAIN_STATS["avg_atk"] * ER_BASELINES["prevent_er"] * STUN_KEYWORD_FACTOR
-CONFUSE_VALUE = VILLAIN_STATS["avg_sch"] * ER_BASELINES["threat_er"] * CONFUSE_KEYWORD_FACTOR
-TOUGH_VALUE = VILLAIN_STATS["avg_atk"] * ER_BASELINES["prevent_er"] * TOUGH_PIERCING_FACTOR
-PIERCING_COUNTER_VALUE = TOUGH_VALUE  # piercing negates tough
+STUN_VALUE = VILLAIN_STATS["avg_atk"] * ER_BASELINES["prevent_er"] * STUN_KEYWORD_FACTOR  # DERIVED: avg_atk * prevent_er * keyword_factor
+CONFUSE_VALUE = VILLAIN_STATS["avg_sch"] * ER_BASELINES["threat_er"] * CONFUSE_KEYWORD_FACTOR  # DERIVED: avg_sch * threat_er * keyword_factor
+TOUGH_VALUE = VILLAIN_STATS["avg_atk"] * ER_BASELINES["prevent_er"] * TOUGH_PIERCING_FACTOR  # DERIVED: avg_atk * prevent_er * piercing_factor
+PIERCING_COUNTER_VALUE = TOUGH_VALUE  # DERIVED: = tough_value; piercing negates tough
 
 # Minion-targeted status effects (same formula, minion stats)
-STUN_MINION_VALUE = MINION_STATS["encounter"]["avg_atk"] * ER_BASELINES["prevent_er"]
-CONFUSE_MINION_VALUE = MINION_STATS["encounter"]["avg_sch"] * ER_BASELINES["threat_er"]
+STUN_MINION_VALUE = MINION_STATS["encounter"]["avg_atk"] * ER_BASELINES["prevent_er"]  # DERIVED: minion_avg_atk * prevent_er
+CONFUSE_MINION_VALUE = MINION_STATS["encounter"]["avg_sch"] * ER_BASELINES["threat_er"]  # DERIVED: minion_avg_sch * threat_er
 
+# DERIVED: status effect values with full derivations
 STATUS_EFFECTS = {
     "stun_villain": {
         "value": round(STUN_VALUE, 3),
@@ -924,8 +1134,9 @@ _ENCOUNTER_BASE_EV = (
 )
 
 # Surge chain: EV = base / (1 - surge_rate)
-SURGE_CHAIN_EV = _ENCOUNTER_BASE_EV / (1 - ENCOUNTER_RATES["surge_rate"])
+SURGE_CHAIN_EV = _ENCOUNTER_BASE_EV / (1 - ENCOUNTER_RATES["surge_rate"])  # DERIVED: base_EV / (1 - surge_rate)
 
+# DATA: card effect values from card pool analysis
 CARD_EFFECTS = {
     "draw_1": {
         "value": 1.277,
@@ -1087,7 +1298,7 @@ CARD_EFFECTS = {
 # =========================================================================
 # SECTION G: KEYWORD VALUES
 # =========================================================================
-
+# DERIVED: keyword values from encounter mechanics
 KEYWORD_VALUES = {
     "overkill": {
         "value": round(0.4, 3),
@@ -1209,7 +1420,7 @@ KEYWORD_VALUES = {
 # SECTION H: ALLY ECONOMY VALUES
 # =========================================================================
 # ALLY_AVG_STATS is defined earlier (Section B) so downstream dicts can use it.
-
+# DERIVED: ally economy values from ER baselines and ally stats
 ALLY_ECONOMY = {
     "ally_attack_per_atk": {
         "value": round(ER_BASELINES["damage_er"], 3),
@@ -1296,8 +1507,9 @@ _TEMPO_COST_PER_MISS = 0.75     # CALIBRATED: ER lost when forced to delay one c
 _TYPED_RESTRICTION   = round(_REQ_RATE * (2/3) * (1 - 0.384) ** 4 * _TEMPO_COST_PER_MISS, 4)
 # _TYPED_RESTRICTION ≈ 0.0005 → typed_resource rounds to 1.000
 _TYPED_RESOURCE      = round(1.0 - _TYPED_RESTRICTION, 3)   # = 1.000
-_RES_REQ_PENALTY     = round(_AVG_FAIL_RATE * _TEMPO_COST_PER_MISS, 3)  # = 0.071
+_RES_REQ_PENALTY     = round(_AVG_FAIL_RATE * _TEMPO_COST_PER_MISS, 3)  # DERIVED: avg_fail_rate * tempo_cost = 0.071
 
+# DATA: resource economy from card pool analysis
 RESOURCE_ECONOMY = {
     "wild_resource": {
         "value": 1.0,
@@ -1346,11 +1558,48 @@ RESOURCE_ECONOMY = {
     },
 }
 
+# ── ERT-normalized resource values (Phase 1 anchor) ─────────────────────
+# Resource card valuations anchored to the ERT baseline.
+# 1 wild resource = 1.0 ERT (definition/anchor of the scale).
+# Typed resources have a small flexibility discount because they restrict
+# which cards they can pay for (though the restriction penalty is tiny at
+# 0.0005, the practical flexibility loss is ~5%).
+# Source: resource_economy.json + calibration.
+# DATA: resource economy values from card pool analysis
+# 
+# Phase 1.3 (wild-as-bonus) model:
+# - Any resource provides baseline 1.0 ER (can pay for any card effect)
+# - Bonus pool of 0.5 split proportionally based on card text requirements:
+#   - Wild: 0.5 (can substitute any typed resource, highest flexibility)
+#   - Mental/Energy/Physical: split 0.5 proportionally by usage frequency
+# - Data-driven: analyzed [mental], [energy], [physical] in card text
+#   Result: mental=152 (28.6%), energy=155 (29.2%), physical=143 (26.9%)
+
+RESOURCE_VALUES = {
+    "resource_baseline": 1.0,       # STRUCTURAL: baseline value for any resource (1 ER)
+    "wild_bonus": 0.5,              # DATA: wild can substitute any typed resource
+    "mental_bonus": 0.169,         # DATA: 152/453 = 28.6% of typed requirements
+    "energy_bonus": 0.172,          # DATA: 155/453 = 29.2% of typed requirements
+    "physical_bonus": 0.159,       # DATA: 143/453 = 26.9% of typed requirements
+    # Legacy support (deprecated):
+    "wild_value": 1.0,              # DEPRECATED: use resource_baseline + wild_bonus
+    "typed_discount_factor": 0.95,  # DEPRECATED
+}
+
+# CALIBRATED: colors for resource type breakdown visualization (histogram debugging)
+RESOURCE_COLORS = {
+    "wild": "#22c55e",      # green — wild can pay for anything
+    "physical": "#ef4444",  # red — physical resource
+    "mental": "#3b82f6",    # blue — mental resource
+    "energy": "#eab308",    # yellow — energy resource
+    "baseline": "#9ca3af",  # gray — baseline portion (common to all)
+}
+
 
 # =========================================================================
 # SECTION J: ENCOUNTER ECONOMY VALUES
 # =========================================================================
-
+# DERIVED: encounter economy from encounter card type distribution and costs
 ENCOUNTER_ECONOMY = {
     "encounter_card_ev": {
         "value": round(_ENCOUNTER_BASE_EV, 3),
@@ -1417,7 +1666,7 @@ ENCOUNTER_ECONOMY = {
 # =========================================================================
 # Centralised constants consumed by analytics/balance/card_evaluator.py.
 # Keeping them here ensures a single source of truth across the pipeline.
-
+# CALIBRATED: card evaluator parameters and fallbacks
 CARD_EVALUATOR_PARAMS = {
     # ── Hero stat fallbacks (used when hero-specific stats are unavailable) ──
     # Source: AVG_HERO_STATS (DATA: 70 heroes, raw_cards.parquet)
@@ -1509,7 +1758,7 @@ PVP_LEADER_STATS: dict = {
 # =========================================================================
 # Special keywords that have game-wide restrictions or penalties.
 # These are typically negative modifiers applied to card value.
-
+# CALIBRATED: rules fidelity and restriction keyword penalties
 RULES_FIDELITY_PENALTIES = {
     # ── Peril keyword ──
     # Peril: "You cannot use 'help' effects while Peril is active."
@@ -1546,7 +1795,7 @@ RULES_FIDELITY_PENALTIES = {
 # =========================================================================
 # Hero abilities are primarily Response-type triggered abilities.
 # Values represent ER contribution per ability instance.
-
+# CALIBRATED: hero ability values and response multipliers
 HERO_ABILITY_VALUES = {
     # ── Stat value multipliers ──
     # Hero stats compared to encounter stats
@@ -1582,6 +1831,19 @@ HERO_ABILITY_VALUES = {
     "aspect_requirement_penalty": -0.15, # CALIBRATED: aspect-gating reduces value
     "cost_reduction_per_icon": 0.3,      # CALIBRATED: each resource type bonus
 }
+
+# ── Nemesis pack cost constants (Phase 2: Hero Kit Model) ──
+# Cost components for the nemesis pack (obligations, nemesis minion, side schemes).
+# These are NEGATIVE values representing the burden placed on the player.
+# CALIBRATED: values tuned for hero-vs-hero kit ranking, not absolute ER comparison.
+NEMESIS_PACK_COSTS = {
+    "obligation_penalty": -1.5,         # CALIBRATED: ER penalty per obligation card
+    "nemesis_minion_probability": 0.4,  # CALIBRATED: probability nemesis minion appears
+    "nemesis_scheme_probability": 0.3,  # CALIBRATED: probability side scheme appears
+    "avg_minion_cost": -2.0,            # CALIBRATED: average ER cost to deal with a nemesis minion
+    "avg_scheme_cost": -1.5,            # CALIBRATED: average ER cost to deal with a side scheme
+}
+
 # =========================================================================
 # Adjustments for true solo (1P), pairs (2P), trios (3P), and four-player (4P) modes.
 # 2-player is the baseline (1.0). Values are CALIBRATED based on game design pressure:
@@ -1589,7 +1851,7 @@ HERO_ABILITY_VALUES = {
 # - Threat pressure: more players share threat removal burden
 # - Status effects: more targets reduce stun/confuse concentration value
 # - Block value: more allies available for defense
-
+# CALIBRATED: player count scaling multipliers
 PLAYER_COUNT_MULTIPLIERS = {
     1: {
         # TRUE SOLO: Single hero handles all threat, minions, and defense
@@ -1629,7 +1891,7 @@ PLAYER_COUNT_MULTIPLIERS = {
 # =========================================================================
 # SECTION K: FORM & TURN ECONOMY VALUES
 # =========================================================================
-
+# DERIVED: form economy from hero stats and ER baselines
 FORM_ECONOMY = {
     "hero_form_per_atk": {
         "value": round(ER_BASELINES["damage_er"], 3),

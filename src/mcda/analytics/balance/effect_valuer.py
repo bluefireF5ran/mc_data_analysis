@@ -458,9 +458,9 @@ class EffectValuer:
             hero_thw = self.ctx.hero_thw
             hero_def = self.ctx.hero_def
             
-            # Get prevent_er from mechanic_values (ER to prevent 1 damage = 0.750)
+            # Get prevent_er from mechanic_values (ER to prevent 1 damage)
             from mcda.analytics.core.mechanic_values import ER_BASELINES
-            prevent_er = ER_BASELINES.get("prevent_er", 0.750)
+            prevent_er = ER_BASELINES["prevent_er"]
             
             atk_value = hero_atk * self.ctx.damage_er
             thw_value = hero_thw * self.ctx.threat_er
@@ -477,7 +477,7 @@ class EffectValuer:
             val = target_values.get(target, READY_VALUES["unknown"])
 
         if has_cost and not is_response:
-            val *= 0.5
+            val *= TRIGGER_MULTIPLIERS["non_response_cost_penalty"]
 
         return val
 
@@ -531,7 +531,7 @@ class EffectValuer:
                 # For split damage modes, apply a split penalty (~0.6x)
                 # For direct modes, use full value
                 is_split = "split" in str(mode).lower() or mode_dmg == 4  # 4 is typically split in form cards
-                split_penalty = 0.6 if is_split else 1.0
+                split_penalty = NICHE_EFFECT_VALUES["modal_split_penalty"] if is_split else 1.0
                 mode_value = self.value_damage(
                     [mode_dmg],
                     parsed.damage_target,
@@ -566,7 +566,7 @@ class EffectValuer:
             if "damage" in breakdown:
                 # Add the villain stage bonus (average stage 2)
                 stage_bonus = self.value_damage(
-                    [2],  # Average villain stage
+                    [INLINE_EFFECT_PARAMS["villain_avg_stage"]],  # Average villain stage
                     parsed.damage_target,
                     parsed.damage_is_aoe, parsed.damage_is_overkill,
                     parsed.damage_is_piercing,
@@ -592,7 +592,10 @@ class EffectValuer:
                 )
 
         # Threat removal
-        if parsed.threat_amounts:
+        # Phase 1.2 fix: When event_threat_boost is present (e.g., Passion for Justice),
+        # the "threat" and "event_threat_boost" represent the SAME effect (+1 threat removal).
+        # Don't double-count: skip threat if event_threat_boost is also present.
+        if parsed.threat_amounts and not parsed.event_threat_boost:
             counted.add("threat")
             breakdown["threat"] = self.value_threat(
                 parsed.threat_amounts, parsed.threat_target
@@ -919,7 +922,7 @@ class EffectValuer:
                     cost = spawn_info["threat_per_attack_er"]
                     if parsed.minion_spawn_conditional:
                         # Only ~25% chance a minion is among the milled cards
-                        cost *= 0.25
+                        cost *= INLINE_EFFECT_PARAMS["minion_spawn_conditional_prob"]
                     breakdown["minion_spawn"] = -cost
                 else:
                     breakdown["minion_spawn"] = -spawn_info["total_cost_er"]
@@ -942,11 +945,13 @@ class EffectValuer:
         # Aggressive Energy: +1 damage per instance, players target multi-hit events
         # Passion for Justice: +1 threat removal per instance
         # Minimum instances = 2 (players deliberately play these with multi-hit events)
+        # Phase 1.2 fix: If threat_amounts is also present, it's the SAME effect (+1 threat).
+        # Don't double-count: skip event_threat_boost if threat_amounts is present.
         EVENT_MIN_INSTANCES = COST_EFFECT_MULTIPLIERS["event_min_instances"]
         if parsed.event_damage_boost > 0:
             boost_val = parsed.event_damage_boost * EVENT_MIN_INSTANCES * self.ctx.damage_er
             breakdown["event_damage_boost"] = round(boost_val, 3)
-        if parsed.event_threat_boost > 0:
+        if parsed.event_threat_boost > 0 and not parsed.threat_amounts:
             boost_val = parsed.event_threat_boost * EVENT_MIN_INSTANCES * self.ctx.threat_er
             breakdown["event_threat_boost"] = round(boost_val, 3)
 
@@ -1038,7 +1043,7 @@ class EffectValuer:
             from mcda.analytics.core import mechanic_values as mv
             avg_minion_cost = mv.MINION_SPAWN_COSTS["encounter_minion"]["total_cost_er"]
             breakdown["leader_minion_move"] = round(
-                avg_minion_cost * 2.0 * INLINE_EFFECT_PARAMS["leader_minion_move_factor"], 3
+                avg_minion_cost * NICHE_EFFECT_VALUES["leader_minion_move_mult"] * INLINE_EFFECT_PARAMS["leader_minion_move_factor"], 3
             )
             
         # Cosmic entity mechanics (Eternity, Cosmic cards)
@@ -1119,14 +1124,14 @@ class EffectValuer:
             from mcda.analytics.core import mechanic_values as mv
             avg_sch = mv.VILLAIN_STATS["avg_sch"]
             breakdown["scheme_cancel"] = round(
-                2 * avg_sch * self.ctx.threat_er, 3)
+                NICHE_EFFECT_VALUES["scheme_cancel_double"] * avg_sch * self.ctx.threat_er, 3)
 
         # Damage from combined ATK (Mass Attack): X = ally ATKs + hero ATK.
         # Baseline allies 2.0 + hero 2.0 = 4.0 damage.
         # (Already calculated in damage parser with damage_amounts=[4])
         if parsed.damage_from_combined_atk:
             if "damage" in breakdown:
-                breakdown["damage"] = round(breakdown["damage"] * 1.2, 3)
+                breakdown["damage"] = round(breakdown["damage"] * NICHE_EFFECT_VALUES["combined_atk_damage_mult"], 3)
 
         # ──────────────────────────────────────────────────────────────
         # NEW EVENT MECHANICS (Batch 7 Event Cards)
@@ -1150,7 +1155,7 @@ class EffectValuer:
         # Hero ATK baseline = 2. Adds 2 THW to her basic thwart.
         # Value = 2 * threat_er (removes 2 threat instead of normal)
         if parsed.hero_thw_boost_equals_atk:
-            baseline_atk = 2
+            baseline_atk = NICHE_EFFECT_VALUES["hero_atk_baseline"]
             breakdown["hero_thw_boost_atk"] = round(baseline_atk * self.ctx.threat_er, 3)
 
         # 3. ATK/DEF Swap (The Best Defense)
@@ -1160,7 +1165,7 @@ class EffectValuer:
         # Value = 1 * heal_er (saves 1 HP worth of healing)
         if parsed.def_equals_atk:
             # This is often conditional (only when defending), so apply condition factor
-            breakdown["atk_def_swap"] = round(1.0 * self.ctx.heal_er * 0.7, 3)
+            breakdown["atk_def_swap"] = round(1.0 * self.ctx.heal_er * NICHE_EFFECT_VALUES["atk_def_swap_conditional"], 3)
 
         # 4. Leader Scheme Action (The Futurist)
         # "Your Iron Man leader schemes"
@@ -1169,7 +1174,7 @@ class EffectValuer:
         # which is parsed and valued in threat block. Can boost if leader has bonuses.
         if parsed.leader_scheme_action:
             if "threat" not in breakdown:
-                baseline_leader_thw = 2
+                baseline_leader_thw = NICHE_EFFECT_VALUES["leader_thw_baseline"]
                 breakdown["leader_scheme"] = round(baseline_leader_thw * self.ctx.threat_er, 3)
 
         # 5. Add Cards from Discard to Hand (Tried and True)
@@ -1192,7 +1197,7 @@ class EffectValuer:
         # Damage from combined ATK (Mass Attack): X = ally ATKs + hero ATK.
         # Average: 3 allies × 2 ATK + hero 2 ATK = 8 damage.
         if parsed.damage_from_combined_atk:
-            breakdown["combined_atk_damage"] = round(8 * self.ctx.damage_er, 3)
+            breakdown["combined_atk_damage"] = round(NICHE_EFFECT_VALUES["combined_atk_total"] * self.ctx.damage_er, 3)
 
         # Team-wide damage immunity (Go for Champions!):
         # All champion characters can't take damage for a round.
@@ -1200,7 +1205,7 @@ class EffectValuer:
         # Solo: hero + ~2 allies = 3 champions. Removed from game (one-time).
         if parsed.team_immunity:
             from mcda.analytics.core.mechanic_values import TOUGH_VALUE
-            breakdown["team_immunity"] = round(3 * TOUGH_VALUE, 3)
+            breakdown["team_immunity"] = round(EFFECT_CALCULATION_CONSTANTS["team_immunity_avg_champions"] * TOUGH_VALUE, 3)
 
         # Threat from total stats (Push Ahead): ATK + THW + DEF.
         # Average hero: 2+2+2 = 6 threat. Exhausts hero (cost already in card).
@@ -1215,7 +1220,7 @@ class EffectValuer:
         # Net gain = hand_size - current_hand. Average: hand_size=5, had ~3 cards = +2.
         # Value = net_draw × DRAW_VALUE.
         if parsed.hand_redraw:
-            net_draw = 2  # Average net gain
+            net_draw = EFFECT_CALCULATION_CONSTANTS["hand_redraw_avg_draw"]
             breakdown["hand_redraw"] = round(net_draw * DRAW_VALUE, 3)
 
         # Form flip (Split Personality, Armor Up, Bodyslide): change form as part of effect
@@ -1225,7 +1230,7 @@ class EffectValuer:
             # benefits with ~50% probability (optional + situational).
             if getattr(parsed, "form_flip_other_players", False):
                 breakdown["form_flip_other_players"] = round(
-                    NICHE_EFFECT_VALUES["form_flip_value"] * 0.5, 3
+                    NICHE_EFFECT_VALUES["form_flip_value"] * NICHE_EFFECT_VALUES["form_flip_other_prob"], 3
                 )
 
         # Cards from discard (Tried and True)
@@ -1241,7 +1246,7 @@ class EffectValuer:
             
         # DEF equals ATK (The Best Defense...)
         if getattr(parsed, "def_equals_atk", False):
-            breakdown["def_equals_atk"] = round(2.0 * ER_BASELINES["block_er"], 3)
+            breakdown["def_equals_atk"] = round(NICHE_EFFECT_VALUES["def_atk_swap_savings"] * ER_BASELINES["block_er"], 3)
             
         # Hero/Upgrade counters (Fruition, etc.)
         if getattr(parsed, "hero_counters", 0) > 0:
@@ -1291,7 +1296,7 @@ class EffectValuer:
 
         # 6. Damage Cap (Energy Conversion)
         if getattr(parsed, "damage_cap", 0) > 0:
-            breakdown["damage_cap"] = round(3 * ER_BASELINES["prevent_er"], 3)
+            breakdown["damage_cap"] = round(NICHE_EFFECT_VALUES["damage_cap_prevent"] * ER_BASELINES["prevent_er"], 3)
 
         # 7. Counter Placement (Super Spies)
         if getattr(parsed, "counters_placed", 0) > 0:
@@ -1301,7 +1306,7 @@ class EffectValuer:
         # replay ignoring cost + re-triggers enters-play effects.
         # Value = count × avg_ally_cost × 0.8 + enters_play bonus per ally.
         if parsed.free_ally_replay:
-            count = parsed.free_ally_replay_count if parsed.free_ally_replay_count > 0 else 2
+            count = parsed.free_ally_replay_count if parsed.free_ally_replay_count > 0 else INLINE_EFFECT_PARAMS["free_ally_replay_default_count"]
             # Savings from not paying cost + enters-play trigger value
             ally_savings = (
                 count
@@ -1354,7 +1359,7 @@ class EffectValuer:
         # Keyword grants: "gains piercing/overkill/ranged" for an attack.
         kw_grants = getattr(parsed, "keyword_grants", [])
         if kw_grants:
-            kw_val = sum(KEYWORD_GRANT_VALUES.get(kw, 0.3) for kw in kw_grants)
+            kw_val = sum(KEYWORD_GRANT_VALUES.get(kw, NICHE_EFFECT_VALUES["keyword_grant_default"]) for kw in kw_grants)
             breakdown["keyword_grants"] = round(kw_val, 3)
 
         # ── Category B new mechanics ────────────────────────────────────
@@ -1462,13 +1467,13 @@ class EffectValuer:
         # Discard cost (discard X cards)
         elif getattr(parsed, "self_discard_cost", 0) > 0:
             # Discard typically costs ~1 ER per card for event utility
-            self_cost_value = getattr(parsed, "self_discard_cost", 0) * 1.0
+            self_cost_value = getattr(parsed, "self_discard_cost", 0) * NICHE_EFFECT_VALUES["self_discard_cost_per_card"]
             self_cost_name = "self_discard_cost"
             breakdown["self_discard_cost"] = round(-self_cost_value, 3)
 
         # Sacrifice cost
         elif getattr(parsed, "self_sacrifice_cost", 0) > 0:
-            sacrifice_val = 1.0 * getattr(parsed, "self_sacrifice_cost", 0)  # CALIBRATED: ~1 ER
+            sacrifice_val = NICHE_EFFECT_VALUES["self_sacrifice_cost_per_unit"] * getattr(parsed, "self_sacrifice_cost", 0)
             self_cost_value = sacrifice_val
             self_cost_name = "self_sacrifice_cost"
             breakdown["self_sacrifice_cost"] = round(-sacrifice_val, 3)

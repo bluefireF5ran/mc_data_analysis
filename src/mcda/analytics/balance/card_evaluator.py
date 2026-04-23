@@ -17,7 +17,7 @@ from mcda.analytics.core.villain_context import (
     ContextualValues,
     VillainProfile,
 )
-from mcda.analytics.core.mechanic_values import ER_BASELINES, AVG_HERO_STATS, ALLY_AVG_STATS, CARD_EVALUATOR_PARAMS, CARD_EVAL_SCALING, PVP_LEADER_STATS
+from mcda.analytics.core.mechanic_values import ER_BASELINES, AVG_HERO_STATS, ALLY_AVG_STATS, CARD_EVALUATOR_PARAMS, CARD_EVAL_SCALING, PVP_LEADER_STATS, RESOURCE_VALUES, RESOURCE_COLORS, CONDITIONALITY_TIER_PENALTIES, RESOURCE_CONDITIONALITY
 from mcda.analytics.balance.text_parser import CardTextParser, ParsedEffects
 from mcda.analytics.balance.effect_valuer import EffectValuer
 from mcda.analytics.mathematical.er_model import (
@@ -106,6 +106,64 @@ class CardEvaluator:
         else:
             return EffectValuer(ctx)  # Create new valuer with hero context
 
+    @staticmethod
+    def _effective_effect_count(breakdown: dict) -> int:
+        """Count distinct effects for versatility bonus.
+        Resource baseline+bonus pairs count as ONE effect (not two)."""
+        n = len(breakdown)
+        # Each *_baseline key has a matching *_bonus key — they represent one resource type
+        baseline_keys = [k for k in breakdown if k.endswith("_baseline")]
+        n -= len(baseline_keys)  # subtract the "extra" keys from splitting
+        return n
+
+    @staticmethod
+    def _compute_resource_icons_value(card: dict) -> dict:
+        """
+        Compute the ER value of a card's printed resource icons, split by type.
+
+        In Marvel Champions, ANY card can be discarded to pay for other cards.
+        The card provides resources equal to its printed icons:
+        - Wild: baseline + wild_bonus = 1.5 ER
+        - Mental: baseline + mental_bonus = 1.169 ER
+        - Energy: baseline + energy_bonus = 1.172 ER
+        - Physical: baseline + physical_bonus = 1.159 ER
+
+        This represents the card's "floor value" — even if you never play
+        it for its effect, you can always use it as a resource.
+
+        Returns:
+            dict with keys like 'resource_wild_baseline', 'resource_wild_bonus',
+            'resource_physical_baseline', 'resource_physical_bonus', etc.
+            Only includes types with count > 0. Each baseline = count × 1.0,
+            each bonus = count × type-specific bonus.
+        """
+        baseline = RESOURCE_VALUES["resource_baseline"]    # 1.0
+        wild_bonus = RESOURCE_VALUES["wild_bonus"]          # 0.5
+        mental_bonus = RESOURCE_VALUES["mental_bonus"]      # 0.169
+        energy_bonus = RESOURCE_VALUES["energy_bonus"]      # 0.172
+        physical_bonus = RESOURCE_VALUES["physical_bonus"]  # 0.159
+
+        r_wild = int(_safe_float(card.get("resource_wild", 0)))
+        r_mental = int(_safe_float(card.get("resource_mental", 0)))
+        r_energy = int(_safe_float(card.get("resource_energy", 0)))
+        r_physical = int(_safe_float(card.get("resource_physical", 0)))
+
+        result = {}
+        if r_wild > 0:
+            result["resource_wild_baseline"] = round(r_wild * baseline, 3)
+            result["resource_wild_bonus"] = round(r_wild * wild_bonus, 3)
+        if r_mental > 0:
+            result["resource_mental_baseline"] = round(r_mental * baseline, 3)
+            result["resource_mental_bonus"] = round(r_mental * mental_bonus, 3)
+        if r_energy > 0:
+            result["resource_energy_baseline"] = round(r_energy * baseline, 3)
+            result["resource_energy_bonus"] = round(r_energy * energy_bonus, 3)
+        if r_physical > 0:
+            result["resource_physical_baseline"] = round(r_physical * baseline, 3)
+            result["resource_physical_bonus"] = round(r_physical * physical_bonus, 3)
+
+        return result
+
     def evaluate_card(self, card: dict) -> CardEvaluation:
         """Dispatch to type-specific evaluator."""
         card_type = card.get("type_code", "").lower()
@@ -149,6 +207,10 @@ class CardEvaluator:
 
         # 3. Effects
         breakdown = valuer.value_effects(parsed, "ally")
+
+        # 3b. Resource icons value (floor value when used as a resource)
+        breakdown.update(self._compute_resource_icons_value(card))
+
         effect_value = sum(breakdown.values())
 
         # 4. Cost penalty
@@ -162,7 +224,7 @@ class CardEvaluator:
             parsed.trait_restrictions, parsed.form_restriction
         )
         versatility_bonus = self.er_model.compute_versatility_bonus(
-            len(breakdown)
+            self._effective_effect_count(breakdown)
         )
 
         ev = CardEvaluation(
@@ -324,6 +386,9 @@ class CardEvaluator:
             breakdown.pop("search", None)
             breakdown["pvp_encounter_burden"] = PVP_LEADER_STATS["pvp_encounter_burden_er"]
 
+        # Resource icons value (floor value when used as a resource)
+        breakdown.update(self._compute_resource_icons_value(card))
+
         effect_value = sum(breakdown.values())
 
         # Check if this is a defense event (provides block)
@@ -345,7 +410,7 @@ class CardEvaluator:
             restriction_factor *= CARD_EVALUATOR_PARAMS["resource_type_restriction_factor"]
 
         versatility_bonus = self.er_model.compute_versatility_bonus(
-            len(breakdown)
+            self._effective_effect_count(breakdown)
         )
 
         ev = CardEvaluation(
@@ -394,6 +459,9 @@ class CardEvaluator:
         # are structural/utility cards that do something the parser can't model.
         if not breakdown and text.strip() and cost > 0:
             breakdown["structural_utility"] = CARD_EVAL_SCALING["structural_utility_floor"]
+
+        # Resource icons value (floor value when used as a resource)
+        breakdown.update(self._compute_resource_icons_value(card))
 
         # Differentiate between one-shot and recurring effects
         # Key insight: interrupt/response effects ("When X, do Y") fire once
@@ -475,6 +543,16 @@ class CardEvaluator:
                     scaled_val = val * uses_count
                 else:
                     scaled_val = val  # existing: permanent boost valued per-use
+            elif effect_name == "resource_icons_value":
+                # Floor value when discarded as resource — one-shot, never scaled
+                scaled_val = val
+            elif effect_name.startswith("resource_") and (
+                effect_name.endswith("_value")
+                or effect_name.endswith("_baseline")
+                or effect_name.endswith("_bonus")
+            ):
+                # Per-type resource floor values (wild/mental/energy/physical) — one-shot, never scaled
+                scaled_val = val
             else:
                 # Search, scout, spend_cost, cancel_treachery, etc.
                 if uses_count > 0:
@@ -499,7 +577,7 @@ class CardEvaluator:
             parsed.trait_restrictions, parsed.form_restriction
         )
         versatility_bonus = self.er_model.compute_versatility_bonus(
-            len(breakdown)
+            self._effective_effect_count(breakdown)
         )
 
         ev = CardEvaluation(
@@ -546,12 +624,25 @@ class CardEvaluator:
         if not breakdown and text.strip() and cost > 0:
             breakdown["structural_utility"] = CARD_EVAL_SCALING["structural_utility_floor"]
 
+        # Resource icons value (floor value when used as a resource)
+        breakdown.update(self._compute_resource_icons_value(card))
+
         effect_value = 0.0
         scaled_breakdown = {}
         is_triggered = parsed.is_interrupt or parsed.is_response or parsed.is_forced_response
         uses_count = parsed.uses_count
         for effect_name, val in breakdown.items():
-            if uses_count > 0:
+            if effect_name == "resource_icons_value":
+                # Floor value when discarded as resource — one-shot, never scaled
+                scaled_val = val
+            elif effect_name.startswith("resource_") and (
+                effect_name.endswith("_value")
+                or effect_name.endswith("_baseline")
+                or effect_name.endswith("_bonus")
+            ):
+                # Per-type resource floor values (wild/mental/energy/physical) — one-shot, never scaled
+                scaled_val = val
+            elif uses_count > 0:
                 # Counter-limited: finite uses cap all scaleable effects
                 scaled_val = val * uses_count
             elif is_triggered:
@@ -586,7 +677,7 @@ class CardEvaluator:
             parsed.trait_restrictions, parsed.form_restriction
         )
         versatility_bonus = self.er_model.compute_versatility_bonus(
-            len(breakdown)
+            self._effective_effect_count(breakdown)
         )
 
         ev = CardEvaluation(
@@ -613,88 +704,128 @@ class CardEvaluator:
         """
         Resource cards generate resources when discarded to pay for other cards.
 
-        Their value comes from:
-        1. Base resource generation (from printed resource icons)
-        2. Conditional doubling effects (The Power of X, Self Confidence)
-        3. Rider effects (damage, draw, tough, etc.)
+        ERT baseline: 1 wild resource = 1.0 ERT (definition/anchor).
+        Typed resources: discount by RESOURCE_VALUES typed_discount_factor.
+        Rider effects: valued same as event effects (one-shot).
+        No cost penalty: cost is always 0 for resource cards.
+        Conditionality tiers: per-card classification from RESOURCE_CONDITIONALITY.
 
-        ER logic:
-        - Card costs 1 ER (the card itself, printed cost = 0)
-        - Card generates N resources = N ER of value
-        - Net ER = N - 1, plus rider effects
+        Phase 1.2 changes:
+        - Floor guarantee: tier penalty applies ONLY to conditional bonus, not guaranteed base
+        - Leader format: base resources always work, only rider effects penalized
+        - Compact bonus: cards with 2+ printed resources show efficiency bonus
+
+        ER = printed_cost + 1 = 0 + 1 = 1 for all resource cards.
+        Efficiency = total_value / 1.0 = total_value.
         """
         import re
+        import math
         text = str(card.get("text", "") or "")
         text_lower = text.lower()
+        card_name = str(card.get("name", ""))
         parsed = self.parser.parse(text)
-        er_cost = 1  # The card itself
 
         breakdown = {}
 
         # ── 1. Base resource generation from printed icons ──
-        import math
         r_energy = int(card["resource_energy"]) if not math.isnan(card.get("resource_energy", float("nan"))) else 0
         r_mental = int(card["resource_mental"]) if not math.isnan(card.get("resource_mental", float("nan"))) else 0
         r_physical = int(card["resource_physical"]) if not math.isnan(card.get("resource_physical", float("nan"))) else 0
         r_wild = int(card["resource_wild"]) if not math.isnan(card.get("resource_wild", float("nan"))) else 0
-        base_resources = r_energy + r_mental + r_physical + r_wild
 
-        # ── 2. Check for conditional doubling ──
+        typed_count = r_energy + r_mental + r_physical
+        wild_count = r_wild
+
+        # Phase 1.3: data-driven resource value model
+        # - Any resource provides baseline 1.0 ER (can pay for any card effect)
+        # - Bonus pool of 0.5 split: wild=0.5, mental/energy/physical proportionally
+        baseline = RESOURCE_VALUES["resource_baseline"]  # 1.0
+        wild_bonus = RESOURCE_VALUES["wild_bonus"]        # 0.5
+        mental_bonus = RESOURCE_VALUES["mental_bonus"]   # 0.169
+        energy_bonus = RESOURCE_VALUES["energy_bonus"]   # 0.172
+        physical_bonus = RESOURCE_VALUES["physical_bonus"] # 0.159
+        
+        # Each resource type: baseline + type-specific bonus
+        base_wild_value = wild_count * (baseline + wild_bonus)
+        base_mental_value = r_mental * (baseline + mental_bonus)
+        base_energy_value = r_energy * (baseline + energy_bonus)
+        base_physical_value = r_physical * (baseline + physical_bonus)
+        
+        base_resource_value = base_wild_value + base_mental_value + base_energy_value + base_physical_value
+
+        if base_wild_value > 0:
+            breakdown["resource_base_wild_baseline"] = round(wild_count * baseline, 3)
+            breakdown["resource_base_wild_bonus"] = round(wild_count * wild_bonus, 3)
+        if base_mental_value > 0:
+            breakdown["resource_base_mental_baseline"] = round(r_mental * baseline, 3)
+            breakdown["resource_base_mental_bonus"] = round(r_mental * mental_bonus, 3)
+        if base_energy_value > 0:
+            breakdown["resource_base_energy_baseline"] = round(r_energy * baseline, 3)
+            breakdown["resource_base_energy_bonus"] = round(r_energy * energy_bonus, 3)
+        if base_physical_value > 0:
+            breakdown["resource_base_physical_baseline"] = round(r_physical * baseline, 3)
+            breakdown["resource_base_physical_bonus"] = round(r_physical * physical_bonus, 3)
+
+        base_resources = r_energy + r_mental + r_physical + r_wild  # raw count
+
+        # ── 2. Check for conditional doubling / special cards ──
         has_double = "double the number of resources" in text_lower
         is_band_together = "generates [wild] for each ally" in text_lower
         is_energy_siphon = "generates 1 additional" in text_lower and "damage" in text_lower
 
-        # Doubling rates vary by how broad the condition is:
-        # - Basic cards: ~80% (every deck plays basics like Avengers Mansion, Quincarrier)
-        # - Aspect cards: ~50% (only matches same-aspect cards in deck)
-        # - Trait cards: ~50% (narrower pool but build-around decks maximize it)
-        # - Self X (sustained damage): ~60% (damage is common in most games)
+        # Detect skill resource cards (Audacity, Determination, Innovation, Preservation)
+        is_skill_resource = (
+            card_name in ("Audacity", "Determination", "Innovation", "Preservation")
+            and base_resources > 0
+        )
+
+        # Phase 1.2: Track conditional bonus separately for floor guarantee
+        conditional_bonus = 0.0
+
         if has_double and base_resources > 0:
             if "paying for a basic" in text_lower:
                 double_rate = CARD_EVAL_SCALING["resource_double_rate_basic"]
-            elif "sustained le" in text_lower:  # Self Confidence/Control/Preservation
-                # "Double if <5 dmg, triple if 0 dmg"
-                # With endurance/HP cards, staying under 5 is very common (~80%)
-                # Triple at full HP bumps expected value: 0.8 * 2 + 0.2 * 3 = 2.2 avg multiplier
-                # Net: base * 2.2 - base already counted = base + base * 1.2
+            elif "sustained le" in text_lower:
                 double_rate = CARD_EVAL_SCALING["resource_double_rate_sustained"]
-            elif re.search(r"paying for an? \[\[", text_lower):  # trait-locked (Aerial, Psionic)
+            elif re.search(r"paying for an? \[\[", text_lower):
                 double_rate = CARD_EVAL_SCALING["resource_double_rate_trait"]
-            else:  # aspect-locked (Power of Aggression, etc.)
+            else:
                 double_rate = CARD_EVAL_SCALING["resource_double_rate_aspect"]
-            resource_value = base_resources + base_resources * double_rate
+            doubling_bonus = base_resource_value * double_rate
+            conditional_bonus = doubling_bonus
+            breakdown["resource_doubling_bonus"] = round(doubling_bonus, 3)
         elif is_band_together:
-            # Band Together: 0 base, generates 1 wild per ally (max 3)
-            # Can be dead early game; avg ~1.5 allies in a typical turn
             resource_value = CARD_EVAL_SCALING["resource_band_together_avg"]
+            conditional_bonus = resource_value - base_resource_value
+            if conditional_bonus > 0:
+                breakdown["resource_conditional_bonus"] = round(conditional_bonus, 3)
         elif is_energy_siphon:
-            # Energy Siphon: 1 base energy + 1 per damage taken (max 3 extra)
-            # Taking 1-2 damage is realistic; the damage itself has opportunity cost
             resource_value = CARD_EVAL_SCALING["resource_energy_siphon_avg"]
-        else:
-            resource_value = float(base_resources)
-
-        breakdown["resource_gen"] = round(resource_value, 2)
-        breakdown["resource_net"] = round(resource_value - er_cost, 3)
-
-        # ── 2b. Wild resource versatility ──
-        # Wild resources pay for anything — small flexibility premium
-        wild_count = r_wild
-        if is_band_together:
-            wild_count = 1  # generates wild per ally
-        if wild_count > 0:
-            breakdown["wild_versatility"] = round(wild_count * 0.1, 3)
+            conditional_bonus = resource_value - base_resource_value
+            if conditional_bonus > 0:
+                breakdown["resource_conditional_bonus"] = round(conditional_bonus, 3)
+        elif is_skill_resource:
+            skill_bonus = CARD_EVAL_SCALING["resource_skill_conditional_bonus"]
+            if skill_bonus > 0:
+                conditional_bonus = skill_bonus
+                breakdown["resource_conditional_bonus"] = round(skill_bonus, 3)
 
         # ── 3. Rider effects (damage, threat, draw, tough, etc.) ──
         valuer = self._get_valuer_for_card(card)
         rider_breakdown = valuer.value_effects(parsed, "resource")
+
+        # For skill resource cards, the parser may pick up damage/threat/heal
+        # from the "After you spend this card" text. This is the same bonus
+        # we just modelled as resource_conditional_bonus, so skip the rider
+        # to avoid double-counting.
+        if is_skill_resource:
+            rider_breakdown = {}
 
         # "Do X OR do Y" effects are mutually exclusive — take max, not sum
         if parsed.heal_amounts and parsed.draw_count > 0:
             heal_key = "heal" if "heal" in rider_breakdown else None
             draw_key = "draw" if "draw" in rider_breakdown else None
             if heal_key and draw_key:
-                # Keep only the higher value
                 if rider_breakdown[heal_key] >= rider_breakdown[draw_key]:
                     rider_breakdown[draw_key] = 0.0
                 else:
@@ -703,33 +834,88 @@ class CardEvaluator:
         for key, val in rider_breakdown.items():
             breakdown[key] = val
 
-        effect_value = sum(breakdown.values())
+        # ── 4. Conditionality tier ──
+        tier = RESOURCE_CONDITIONALITY.get(card_name, "none")
+        breakdown["restriction_tier"] = tier
 
-        # ── 4. Restriction factor ──
+        # ── 5. Form/trait restriction (only for cards with actual restrictions) ──
         restriction_factor = self.er_model.compute_restriction_factor(
             parsed.trait_restrictions, parsed.form_restriction
         )
-        if has_double and base_resources > 0:
+        has_form_restriction = parsed.form_restriction or parsed.trait_restrictions
+
+        if has_double and base_resources > 0 and tier == "none":
+            # Only apply old-style restriction adjustments for cards NOT in the tier system
             if "paying for a basic" in text_lower:
-                # Basic doubling is barely a restriction — basics in every deck
                 restriction_factor = min(restriction_factor * 1.0, 1.0)
             elif re.search(r"paying for an? \[\[", text_lower):
-                # Trait-locked doubling: in build-around decks it's ~100%,
-                # so reduce the restriction penalty.
                 restriction_factor = max(restriction_factor, CARD_EVAL_SCALING["resource_trait_restriction_floor"])
             else:
-                # Aspect doubling — slight conditional restriction
                 restriction_factor *= CARD_EVAL_SCALING["resource_aspect_restriction_factor"]
+        elif not has_form_restriction:
+            # No form restriction detected by parser, and no doubling card override:
+            # reset to 1.0 so the breakdown additive penalties are the sole source.
+            restriction_factor = 1.0
+
+        # Show form restriction as a separate breakdown key when non-trivial
+        if abs(restriction_factor - 1.0) > 0.005:
+            pre_restriction_value = base_resource_value + conditional_bonus + sum(v for v in rider_breakdown.values())
+            restriction_penalty = round(pre_restriction_value * (restriction_factor - 1.0), 3)
+            if abs(restriction_penalty) > 0.001:
+                breakdown["form_restriction"] = restriction_penalty
+
+        # ── 6. Phase 1.2: Floor guarantee & conditionality application ──
+        # Phase 1.2 fix: guaranteed_base should ONLY be printed resources (never penalized)
+        # Conditional bonus includes: doubling_bonus, skill_bonus, band_together bonus
+        # Rider effects are everything else from value_effects()
+        guaranteed_base = base_resource_value
+        breakdown["guaranteed_base"] = round(guaranteed_base, 3)
+
+        # All conditional value = conditional_bonus + rider effects from value_effects()
+        # Keys from base that shouldn't be in conditional_value calculation (these ARE conditional)
+        non_conditional_keys = {"resource_base_wild", "resource_base_typed", "form_restriction",
+                               "restriction_tier", "compact_bonus", "guaranteed_base",
+                               "resource_doubling_bonus", "resource_conditional_bonus",
+                               "resource_base_energy", "resource_base_mental", "resource_base_physical",
+                               "resource_base_wild_baseline", "resource_base_wild_bonus",
+                               "resource_base_mental_baseline", "resource_base_mental_bonus",
+                               "resource_base_energy_baseline", "resource_base_energy_bonus",
+                               "resource_base_physical_baseline", "resource_base_physical_bonus"}
+        rider_effects_value = sum(v for k, v in breakdown.items() if k not in non_conditional_keys)
+        conditional_value = conditional_bonus + rider_effects_value
+
+        # Handle leader_format specially: base resources always work, only rider penalized
+        if tier == "leader_format":
+            leader_penalty_mult = CONDITIONALITY_TIER_PENALTIES.get("leader_format", 1.0)
+            # Apply leader penalty ONLY to rider effects (not to conditional_bonus)
+            rider_penalty_delta = round(rider_effects_value * (leader_penalty_mult - 1.0), 3)
+            breakdown["leader_format_penalty"] = rider_penalty_delta
+            effect_value = guaranteed_base + conditional_bonus + rider_effects_value + rider_penalty_delta
+        else:
+            # Apply conditionality penalty to the full conditional value
+            penalty_mult = CONDITIONALITY_TIER_PENALTIES.get(tier, 1.0)
+            if penalty_mult < 1.0:
+                conditional_penalty_delta = round(conditional_value * (penalty_mult - 1.0), 3)
+                breakdown["conditionality_penalty"] = conditional_penalty_delta
+                effect_value = guaranteed_base + conditional_value + conditional_penalty_delta
+            else:
+                effect_value = guaranteed_base + conditional_value
+
+        # ── 7. Resource-specific bonus (replaces compact_bonus) ──
+        # Resource-specific bonus: extra value from typed resource flexibility
+        # This is now captured in the base_resource_value (baseline + bonus per type)
+        # No additional compact bonus needed
 
         ev = CardEvaluation(
             code=card.get("code", ""),
-            name=card.get("name", ""),
+            name=card_name,
             card_type="resource",
             cost=0,
             faction=card.get("faction_code", ""),
+            base_stat_value=base_resource_value,
             effect_value=effect_value,
             cost_penalty=0.0,
-            restriction_factor=restriction_factor,
+            restriction_factor=1.0,  # penalties already applied in breakdown
             lifetime_factor=1.0,
             effect_breakdown=breakdown,
         )
@@ -744,6 +930,10 @@ class CardEvaluator:
 
         valuer = self._get_valuer_for_card(card)
         breakdown = valuer.value_effects(parsed, "generic")
+
+        # Resource icons value (floor value when used as a resource)
+        breakdown.update(self._compute_resource_icons_value(card))
+
         effect_value = sum(breakdown.values())
 
         cost_penalty = self.er_model.apply_cost_penalty(cost, "event")
