@@ -13,24 +13,16 @@ import re
 import json
 import hashlib
 from pathlib import Path
-from typing import Dict, List, Any, Optional, Tuple
+from typing import Dict, List, Any, Optional
 from dataclasses import dataclass
 from datetime import datetime
-import logging
 
 try:
     import pdf_inspector
 except ImportError:
     pdf_inspector = None
-    logging.warning("pdf-inspector not available. Install with: maturin develop --release")
 
 from loguru import logger
-import pandas as pd
-
-from mcda.db.rules_models import (
-    Rulebook, RuleSection, Keyword, FAQEntry, RulesExample, RuleInteraction
-)
-from mcda.db.connection import DatabaseManager
 
 
 @dataclass
@@ -57,20 +49,13 @@ class RulebookProcessor:
     - Rule interactions
     """
 
-    def __init__(self, db_manager: Optional[DatabaseManager] = None):
-        """
-        Initialize rulebook processor.
-
-        Args:
-            db_manager: Optional database manager for storing results
-        """
+    def __init__(self):
+        """Initialize rulebook processor."""
         if pdf_inspector is None:
             raise ImportError(
                 "pdf-inspector is not installed. "
                 "Build it with: cd tools/pdf-inspector && maturin develop --release"
             )
-
-        self.db_manager = db_manager or DatabaseManager()
 
         # Regex patterns for Marvel Champions Rules Reference format
         self.section_pattern = re.compile(r'^##\s+(.+)$')  # ## SECTION_NAME
@@ -147,98 +132,6 @@ class RulebookProcessor:
             examples=examples,
             processing_stats=processing_stats
         )
-
-    def store_processed_rulebook(self, processed: ProcessedRulebook,
-                                 title: str, version: str = "v1.0") -> str:
-        """
-        Store processed rulebook data in database.
-
-        Args:
-            processed: Processed rulebook data
-            title: Rulebook title
-            version: Rulebook version
-
-        Returns:
-            Database ID of created rulebook
-        """
-        with self.db_manager.get_sync_session() as session:
-            # Create rulebook entry
-            rulebook = Rulebook(
-                id=processed.rulebook_id,
-                title=title,
-                type_code=processed.metadata['rulebook_type'],
-                pdf_path=processed.metadata['source_file'],
-                version=version,
-                pdf_type=processed.processing_stats['pdf_type'],
-                processing_status='completed',
-                processing_timestamp=datetime.utcnow(),
-                total_pages=processed.metadata.get('total_pages', 0),
-                table_of_contents=processed.metadata.get('table_of_contents', {}),
-                pdf_metadata=processed.metadata,
-                text_quality_score=processed.processing_stats.get('confidence', 0.0)
-            )
-
-            session.add(rulebook)
-            session.flush()  # Get the ID
-
-            # Store sections
-            for section_data in processed.sections:
-                section = RuleSection(
-                    id=self._generate_section_id(processed.rulebook_id, section_data['section_number']),
-                    rulebook_id=processed.rulebook_id,
-                    section_number=section_data['section_number'],
-                    title=section_data['title'],
-                    hierarchy_level=section_data['hierarchy_level'],
-                    content_text=section_data['content'],
-                    content_markdown=section_data.get('markdown', ''),
-                    page_number=section_data.get('page_number'),
-                    extraction_method='pdf-inspector',
-                    extraction_confidence=section_data.get('confidence', 0.8)
-                )
-                session.add(section)
-
-            # Store keywords
-            for keyword_data in processed.keywords:
-                keyword = Keyword(
-                    id=self._generate_keyword_id(keyword_data['term']),
-                    rulebook_id=processed.rulebook_id,
-                    term=keyword_data['term'],
-                    category=keyword_data.get('category', 'game_term'),
-                    definition=keyword_data['definition'],
-                    detailed_explanation=keyword_data.get('explanation'),
-                    page_number=keyword_data.get('page_number'),
-                    examples=keyword_data.get('examples', [])
-                )
-                session.add(keyword)
-
-            # Store FAQs
-            for faq_data in processed.faqs:
-                faq = FAQEntry(
-                    id=self._generate_faq_id(processed.rulebook_id, faq_data['question_number']),
-                    rulebook_id=processed.rulebook_id,
-                    question=faq_data['question'],
-                    answer=faq_data['answer'],
-                    category=faq_data.get('category', 'general'),
-                    question_number=faq_data.get('question_number'),
-                    keywords=faq_data.get('keywords', [])
-                )
-                session.add(faq)
-
-            # Store examples
-            for example_data in processed.examples:
-                example = RulesExample(
-                    id=self._generate_example_id(processed.rulebook_id, example_data.get('title', '')),
-                    section_id=self._generate_section_id(processed.rulebook_id, example_data.get('section_number')),
-                    title=example_data.get('title'),
-                    description=example_data['description'],
-                    page_number=example_data.get('page_number')
-                )
-                session.add(example)
-
-            session.commit()
-            logger.info(f"Stored rulebook {processed.rulebook_id} in database")
-
-            return processed.rulebook_id
 
     def _classify_pdf(self, pdf_path: str) -> Dict[str, Any]:
         """Classify PDF type using pdf-inspector."""
@@ -572,8 +465,7 @@ class RulebookProcessor:
 
 
 def process_rulebook_file(pdf_path: str, title: str,
-                          rulebook_type: str = "core",
-                          version: str = "v1.0") -> str:
+                          rulebook_type: str = "core") -> ProcessedRulebook:
     """
     Convenience function to process a rulebook PDF file.
 
@@ -581,11 +473,9 @@ def process_rulebook_file(pdf_path: str, title: str,
         pdf_path: Path to PDF file
         title: Rulebook title
         rulebook_type: Type of rulebook ('core', 'campaign', 'faq', 'tournament')
-        version: Rulebook version
 
     Returns:
-        Database ID of created rulebook
+        ProcessedRulebook with extracted data
     """
     processor = RulebookProcessor()
-    processed = processor.process_pdf(pdf_path, rulebook_type)
-    return processor.store_processed_rulebook(processed, title, version)
+    return processor.process_pdf(pdf_path, rulebook_type)
