@@ -3,7 +3,7 @@
     "code": "50002",
     "type_code": "ally",
     "cost": 4,
-    "er_score": 0.5
+    "er_score": 2.2
   },
   "Maria Hill": {
     "code": "50001a",
@@ -15,96 +15,96 @@
     "code": "01066",
     "type_code": "ally",
     "cost": 3,
-    "er_score": 0.878
+    "er_score": 2.25
   },
   "Black Cat": {
     "code": "01002",
     "type_code": "ally",
     "cost": 2,
-    "er_score": 2.075
+    "er_score": 3.647
   },
   "Jessica Jones": {
     "code": "01059",
     "type_code": "ally",
     "cost": 3,
-    "er_score": 0.867
+    "er_score": 2.239
   },
   "Heroic Strike": {
     "code": "03004",
     "type_code": "event",
     "cost": 3,
-    "er_score": 5.736
+    "er_score": 7.295
   },
   "Emergency": {
     "code": "01085",
     "type_code": "event",
     "cost": 0,
-    "er_score": 0.867
+    "er_score": 2.239
   },
   "Avengers Assemble!": {
     "code": "03015",
     "type_code": "event",
     "cost": 4,
-    "er_score": 6.451
+    "er_score": 8.023
   },
   "Uppercut": {
     "code": "01054",
     "type_code": "event",
     "cost": 3,
-    "er_score": 3.66
+    "er_score": 5.019
   },
   "Swinging Web Kick": {
     "code": "01005",
     "type_code": "event",
     "cost": 3,
-    "er_score": 5.856
+    "er_score": 7.225
   },
   "Combat Training": {
     "code": "01057",
     "type_code": "upgrade",
     "cost": 2,
-    "er_score": 0.732
+    "er_score": 2.091
   },
   "Indomitable": {
     "code": "01082",
     "type_code": "upgrade",
     "cost": 1,
-    "er_score": 1.327
+    "er_score": 2.699
   },
   "Down Time": {
     "code": "05033",
     "type_code": "upgrade",
     "cost": 1,
-    "er_score": 0.954
+    "er_score": 1.976
   },
   "Spider-Tracer": {
     "code": "01007",
     "type_code": "upgrade",
     "cost": 1,
-    "er_score": 2.601
+    "er_score": 3.973
   },
   "Avengers Mansion": {
     "code": "01091",
     "type_code": "support",
     "cost": 4,
-    "er_score": 1.915
+    "er_score": 3.284
   },
   "Energy": {
     "code": "01088",
     "type_code": "resource",
     "cost": 0,
-    "er_score": 3.0
+    "er_score": 2.344
   },
   "Strength": {
     "code": "01090",
     "type_code": "resource",
     "cost": 0,
-    "er_score": 3.0
+    "er_score": 2.318
   },
   "Genius": {
     "code": "01089",
     "type_code": "resource",
     "cost": 0,
-    "er_score": 3.0
+    "er_score": 2.338
   }
 }

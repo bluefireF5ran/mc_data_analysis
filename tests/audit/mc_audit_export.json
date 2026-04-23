@@ -1,0 +1,397 @@
+[
+  {
+    "name": "Passion for Justice",
+    "code": "34020",
+    "text": "Max 2 per deck.\n<b>Interrupt</b>: When you spend this card to play a [[THWART]] event, that event removes 1 additional threat.",
+    "cost": 0,
+    "type": "resource",
+    "faction": "justice",
+    "tier": "A",
+    "er_score": 2.51,
+    "er_efficiency": 2.51,
+    "breakdown": {
+      "resource_base_wild": 1.0,
+      "threat": 0.867,
+      "event_threat_boost": 1.734,
+      "restriction_tier": "board_state",
+      "form_restriction": -0.54,
+      "conditionality_penalty": -0.551
+    },
+    "notes": ""
+  },
+  {
+    "name": "Organizational Support",
+    "code": "50014",
+    "text": "<b>Interrupt</b>: When you spend this card, exhaust up to 3 allies and/or supports you control that share a [[Trait]] with your identity → generate the printed resources on each card exhausted this way.",
+    "cost": 0,
+    "type": "resource",
+    "faction": "leadership",
+    "tier": "B",
+    "er_score": 1.936,
+    "er_efficiency": 1.936,
+    "breakdown": {
+      "resource_base_typed": 0.95,
+      "exhaust_resources": 1.5,
+      "restriction_tier": "construction_time",
+      "form_restriction": -0.368,
+      "conditionality_penalty": -0.146
+    },
+    "notes": ""
+  },
+  {
+    "name": "Energy",
+    "code": "01088",
+    "text": "Max 1 per deck.",
+    "cost": 0,
+    "type": "resource",
+    "faction": "basic",
+    "tier": "B",
+    "er_score": 1.9,
+    "er_efficiency": 1.9,
+    "breakdown": {
+      "resource_base_typed": 1.9,
+      "restriction_tier": "none"
+    },
+    "notes": ""
+  },
+  {
+    "name": "Genius",
+    "code": "01089",
+    "text": "Max 1 per deck.",
+    "cost": 0,
+    "type": "resource",
+    "faction": "basic",
+    "tier": "B",
+    "er_score": 1.9,
+    "er_efficiency": 1.9,
+    "breakdown": {
+      "resource_base_typed": 1.9,
+      "restriction_tier": "none"
+    },
+    "notes": ""
+  },
+  {
+    "name": "Strength",
+    "code": "01090",
+    "text": "Max 1 per deck.",
+    "cost": 0,
+    "type": "resource",
+    "faction": "basic",
+    "tier": "B",
+    "er_score": 1.9,
+    "er_efficiency": 1.9,
+    "breakdown": {
+      "resource_base_typed": 1.9,
+      "restriction_tier": "none"
+    },
+    "notes": ""
+  },
+  {
+    "name": "Digging Deep",
+    "code": "40060",
+    "text": "<b>Response</b>: After this card is discarded from the top of your deck, add it to your hand.",
+    "cost": 0,
+    "type": "resource",
+    "faction": "basic",
+    "tier": "B",
+    "er_score": 1.804,
+    "er_efficiency": 1.804,
+    "breakdown": {
+      "resource_base_wild": 1.0,
+      "recursion": 1.2,
+      "restriction_tier": "board_state",
+      "conditionality_penalty": -0.396
+    },
+    "notes": ""
+  },
+  {
+    "name": "Aggressive Energy",
+    "code": "32047",
+    "text": "Max 2 per deck.\n<b>Hero Interrupt</b>: When you spend this card to play a [[Attack]] event, that event deals 1 additional damage.",
+    "cost": 0,
+    "type": "resource",
+    "faction": "aggression",
+    "tier": "B",
+    "er_score": 1.717,
+    "er_efficiency": 1.717,
+    "breakdown": {
+      "resource_base_wild": 1.0,
+      "event_damage_boost": 1.464,
+      "restriction_tier": "board_state",
+      "form_restriction": -0.37,
+      "conditionality_penalty": -0.377
+    },
+    "notes": ""
+  },
+  {
+    "name": "Band Together",
+    "code": "21018",
+    "text": "This card generates [wild] for each ally you control (to a maximum of 3)",
+    "cost": 0,
+    "type": "resource",
+    "faction": "leadership",
+    "tier": "B",
+    "er_score": 1.674,
+    "er_efficiency": 1.674,
+    "breakdown": {
+      "resource_conditional_bonus": 1.8,
+      "restriction_tier": "construction_time",
+      "conditionality_penalty": -0.126
+    },
+    "notes": ""
+  },
+  {
+    "name": "The Power in All of Us",
+    "code": "13024",
+    "text": "Max 2 per deck.\nDouble the number of resources this card generates when paying for a Basic (gray) card.",
+    "cost": 0,
+    "type": "resource",
+    "faction": "basic",
+    "tier": "B",
+    "er_score": 1.674,
+    "er_efficiency": 1.674,
+    "breakdown": {
+      "resource_base_wild": 1.0,
+      "resource_doubling_bonus": 0.8,
+      "restriction_tier": "construction_time",
+      "conditionality_penalty": -0.126
+    },
+    "notes": ""
+  },
+  {
+    "name": "Defensive Energy",
+    "code": "32018",
+    "text": "Max 2 per deck.\n<b>Hero Interrupt</b>: When you spend this card to play a [[Defense]] event, draw 1 card.",
+    "cost": 0,
+    "type": "resource",
+    "faction": "protection",
+    "tier": "B",
+    "er_score": 1.587,
+    "er_efficiency": 1.587,
+    "breakdown": {
+      "resource_base_wild": 1.0,
+      "draw": 1.277,
+      "restriction_tier": "board_state",
+      "form_restriction": -0.342,
+      "conditionality_penalty": -0.348
+    },
+    "notes": ""
+  },
+  {
+    "name": "Effective Leadership",
+    "code": "33018",
+    "text": "Max 2 per deck.\n<b>Interrupt</b>: When you spend this card to play an ally, that ally gets +1 THW and +1 ATK until the end of the phase.",
+    "cost": 0,
+    "type": "resource",
+    "faction": "leadership",
+    "tier": "C",
+    "er_score": 1.414,
+    "er_efficiency": 1.414,
+    "breakdown": {
+      "resource_base_wild": 1.0,
+      "ally_stat_boost": 0.52,
+      "restriction_tier": "construction_time",
+      "conditionality_penalty": -0.106
+    },
+    "notes": ""
+  },
+  {
+    "name": "The Power of Flight",
+    "code": "42022",
+    "text": "Double the number of resources this card generates while paying for an [[AERIAL]] card.",
+    "cost": 0,
+    "type": "resource",
+    "faction": "basic",
+    "tier": "C",
+    "er_score": 1.325,
+    "er_efficiency": 1.325,
+    "breakdown": {
+      "resource_base_typed": 0.95,
+      "resource_doubling_bonus": 0.475,
+      "restriction_tier": "construction_time",
+      "conditionality_penalty": -0.1
+    },
+    "notes": ""
+  },
+  {
+    "name": "Everyday Hero",
+    "code": "28019",
+    "text": "While your identity has the [[Civilian]] trait, this card can be spent for any player and gains the text: \"<b>Response</b>: After you spend this card for a player, heal 1 damage from that player's identity.\"",
+    "cost": 0,
+    "type": "resource",
+    "faction": "basic",
+    "tier": "C",
+    "er_score": 1.293,
+    "er_efficiency": 1.293,
+    "breakdown": {
+      "resource_base_wild": 1.0,
+      "heal": 0.66,
+      "restriction_tier": "board_state",
+      "form_restriction": -0.083,
+      "conditionality_penalty": -0.284
+    },
+    "notes": ""
+  },
+  {
+    "name": "The Power of Aggression",
+    "code": "01055",
+    "text": "Max 2 per deck.\nDouble the number of resources this card generates while paying for a Aggression <i>(red)</i> card.",
+    "cost": 0,
+    "type": "resource",
+    "faction": "aggression",
+    "tier": "C",
+    "er_score": 1.08,
+    "er_efficiency": 1.08,
+    "breakdown": {
+      "resource_base_wild": 1.0,
+      "resource_doubling_bonus": 0.5,
+      "restriction_tier": "hand_state",
+      "conditionality_penalty": -0.42
+    },
+    "notes": ""
+  },
+  {
+    "name": "The Power of Justice",
+    "code": "01062",
+    "text": "Max 2 per deck.\nDouble the number of resources this card generates while paying for a Justice <i>(yellow)</i> card.",
+    "cost": 0,
+    "type": "resource",
+    "faction": "justice",
+    "tier": "C",
+    "er_score": 1.08,
+    "er_efficiency": 1.08,
+    "breakdown": {
+      "resource_base_wild": 1.0,
+      "resource_doubling_bonus": 0.5,
+      "restriction_tier": "hand_state",
+      "conditionality_penalty": -0.42
+    },
+    "notes": ""
+  },
+  {
+    "name": "The Power of Leadership",
+    "code": "01072",
+    "text": "Max 2 per deck.\nDouble the number of resources this card generates while paying for a Leadership <i>(blue)</i> card.",
+    "cost": 0,
+    "type": "resource",
+    "faction": "leadership",
+    "tier": "C",
+    "er_score": 1.08,
+    "er_efficiency": 1.08,
+    "breakdown": {
+      "resource_base_wild": 1.0,
+      "resource_doubling_bonus": 0.5,
+      "restriction_tier": "hand_state",
+      "conditionality_penalty": -0.42
+    },
+    "notes": ""
+  },
+  {
+    "name": "The Power of Protection",
+    "code": "01079",
+    "text": "Max 2 per deck.\nDouble the number of resources this card generates while paying for a Protection <i>(green)</i> card.",
+    "cost": 0,
+    "type": "resource",
+    "faction": "protection",
+    "tier": "C",
+    "er_score": 1.08,
+    "er_efficiency": 1.08,
+    "breakdown": {
+      "resource_base_wild": 1.0,
+      "resource_doubling_bonus": 0.5,
+      "restriction_tier": "hand_state",
+      "conditionality_penalty": -0.42
+    },
+    "notes": ""
+  },
+  {
+    "name": "The Power of the Mind",
+    "code": "40028",
+    "text": "Double the number of resources this card generates while paying for a [[PSIONIC]] card.",
+    "cost": 0,
+    "type": "resource",
+    "faction": "basic",
+    "tier": "C",
+    "er_score": 1.026,
+    "er_efficiency": 1.026,
+    "breakdown": {
+      "resource_base_typed": 0.95,
+      "resource_doubling_bonus": 0.475,
+      "restriction_tier": "hand_state",
+      "conditionality_penalty": -0.399
+    },
+    "notes": ""
+  },
+  {
+    "name": "Audacity",
+    "code": "21046",
+    "text": "Max 1 per deck.\n<b>Hero Response</b>: After you spend this card, deal 1 damage to the villain.",
+    "cost": 0,
+    "type": "resource",
+    "faction": "aggression",
+    "tier": "C",
+    "er_score": 0.902,
+    "er_efficiency": 0.902,
+    "breakdown": {
+      "resource_base_wild": 1.0,
+      "resource_conditional_bonus": 0.1,
+      "restriction_tier": "board_state",
+      "conditionality_penalty": -0.198
+    },
+    "notes": ""
+  },
+  {
+    "name": "Determination",
+    "code": "21052",
+    "text": "Max 1 per deck.\n<b>Hero Response</b>: After you spend this card, remove 1 threat from the main scheme.",
+    "cost": 0,
+    "type": "resource",
+    "faction": "justice",
+    "tier": "C",
+    "er_score": 0.902,
+    "er_efficiency": 0.902,
+    "breakdown": {
+      "resource_base_wild": 1.0,
+      "resource_conditional_bonus": 0.1,
+      "restriction_tier": "board_state",
+      "conditionality_penalty": -0.198
+    },
+    "notes": ""
+  },
+  {
+    "name": "Innovation",
+    "code": "21058",
+    "text": "Max 1 per deck.\n<b>Hero Response</b>: After you spend this card, heal 1 damage from an ally you control.",
+    "cost": 0,
+    "type": "resource",
+    "faction": "leadership",
+    "tier": "C",
+    "er_score": 0.902,
+    "er_efficiency": 0.902,
+    "breakdown": {
+      "resource_base_wild": 1.0,
+      "resource_conditional_bonus": 0.1,
+      "restriction_tier": "board_state",
+      "conditionality_penalty": -0.198
+    },
+    "notes": ""
+  },
+  {
+    "name": "Preservation",
+    "code": "21064",
+    "text": "Max 1 per deck.\n<b>Hero Response</b>: After you spend this card, heal 1 damage from your hero.",
+    "cost": 0,
+    "type": "resource",
+    "faction": "protection",
+    "tier": "C",
+    "er_score": 0.902,
+    "er_efficiency": 0.902,
+    "breakdown": {
+      "resource_base_wild": 1.0,
+      "resource_conditional_bonus": 0.1,
+      "restriction_tier": "board_state",
+      "conditionality_penalty": -0.198
+    },
+    "notes": ""
+  }
+]
