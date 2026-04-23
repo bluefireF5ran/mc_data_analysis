@@ -1,0 +1,25 @@
+Total constants audited: 95
+With provenance label:   95
+Missing provenance:      0
+
+All constants have provenance labels.
+
+Section summary:
+  SECTION A     :  14 constants  OK
+  SECTION B     :   1 constants  OK
+  SECTION B2    :   4 constants  OK
+  SECTION C     :  17 constants  OK
+  SECTION C1    :   6 constants  OK
+  SECTION C2    :  22 constants  OK
+  SECTION D     :   1 constants  OK
+  SECTION E     :   7 constants  OK
+  SECTION F     :   5 constants  OK
+  SECTION G     :   1 constants  OK
+  SECTION H     :   1 constants  OK
+  SECTION I     :   8 constants  OK
+  SECTION J     :   1 constants  OK
+  SECTION J2    :   1 constants  OK
+  SECTION J4    :   1 constants  OK
+  SECTION J4A   :   2 constants  OK
+  SECTION K     :   1 constants  OK
+  SECTION PREAMBLE:   2 constants  OK

@@ -1,0 +1,35 @@
+Cards analyzed: 1527
+Zero parsed effects: 149 (9.8%)
+With parsed effects:  1378 (90.2%)
+
+Per-type coverage:
+  ally                     :  62/319 zero-effect (19% miss)
+  event                    :  13/521 zero-effect (2% miss)
+  player_side_scheme       :  14/ 28 zero-effect (50% miss)
+  resource                 :  17/ 43 zero-effect (40% miss)
+  support                  :  17/158 zero-effect (11% miss)
+  upgrade                  :  26/458 zero-effect (6% miss)
+
+Sample unhandled cards:
+  [player_side_scheme  ] Render Medical Aid            : Victory 0.
+<b>When Defeated</b>: Each player heals a total of 5 damage from among characters they co
+  [resource            ] The Power of Flight           : Double the number of resources this card generates while paying for an [[AERIAL]] card.
+  [ally                ] Stinger                       : Play only if your identity has the [[Avenger]] trait.
+Stinger does not count against your ally limit
+  [support             ] Limbo                         : <b>Response</b>: After the villain phase begins, exhaust Limbo → swap a card in your hand with the t
+  [ally                ] Goldballs                     : [star] <b>Interrupt</b>: When Goldballs attacks, discard up to 3 cards from the top of your deck → G
+  [ally                ] Psionic Inhuman               : Does not count against your ally limit.
+[star] <b>Response</b>: After this ally thwarts, remove 1 lo
+  [support             ] The Pericles                  : Uses (2 supply counters).
+<b>Action</b>: Exhaust The Pericles and remove 1 supply counter from it → 
+  [support             ] Front Organization            : Play under any player's control. Max 1 per player.
+<b>Interrupt</b>: When an encounter card effect w
+  [ally                ] Maria Hill                    : [star] <b>Interrupt</b>: When Maria Hill thwarts, place the removed threat on your suit form upgrade
+  [upgrade             ] Eyepatch Camera               : <b>Hero Interrupt</b>: When any amount of threat would be placed on the main scheme, discard Eyepatc
+  [ally                ] Winter Soldier                : Reduce the cost to play Winter Soldier by 1 for each [[Preparation]] card you control.
+  [upgrade             ] Attacrobatics                 : <b>Hero Interrupt</b> <i>(attack)</i>: When a boost card is turned faceup, discard Attacrobatics → c
+  [upgrade             ] Target Acquired               : Max 1 per player.
+<b>Hero Response</b>: After a boost card is turned faceup, discard Target Acquired
+  [upgrade             ] Counterattack                 : Max 1 per player.
+<b>Hero Response</b> <i>(attack)</i>: After you take damage from an enemy attack, 
+  [support             ] Queen Ramonda                 : <b>Alter-Ego Action</b>: Exhaust Queen Ramonda → heal damage from an alter-ego with the [[Wakanda]] 
