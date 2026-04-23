@@ -1,0 +1,1302 @@
+[
+  {
+    "set_code": "angel",
+    "hero_name": "Angel",
+    "kit_ert": 6.027,
+    "kit_efficiency": 6.027,
+    "effective_atk": 1.0,
+    "effective_thw": 0.667,
+    "effective_def": 1.667,
+    "effective_rec": 3.0,
+    "effective_hp": 12.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.578,
+      "hero_def_value": 0.977,
+      "hero_hp_value": 1.8,
+      "hero_ability_value": 0.8,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "ant",
+    "hero_name": "Ant-Man",
+    "kit_ert": 6.651,
+    "kit_efficiency": 6.651,
+    "effective_atk": 1.667,
+    "effective_thw": 1.0,
+    "effective_def": 1.667,
+    "effective_rec": 3.0,
+    "effective_hp": 12.0,
+    "components": {
+      "hero_atk_value": 1.22,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.977,
+      "hero_hp_value": 1.8,
+      "hero_ability_value": 0.647,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "bishop",
+    "hero_name": "Bishop",
+    "kit_ert": 6.012,
+    "kit_efficiency": 6.012,
+    "effective_atk": 1.0,
+    "effective_thw": 1.0,
+    "effective_def": 0.5,
+    "effective_rec": 4.0,
+    "effective_hp": 12.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.293,
+      "hero_hp_value": 1.8,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 3.52,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "black_panther",
+    "hero_name": "Black Panther",
+    "kit_ert": 6.375,
+    "kit_efficiency": 6.375,
+    "effective_atk": 1.0,
+    "effective_thw": 1.0,
+    "effective_def": 1.0,
+    "effective_rec": 4.0,
+    "effective_hp": 11.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.65,
+      "hero_ability_value": 0.52,
+      "ae_recovery_value": 3.52,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "black_panther_shuri",
+    "hero_name": "Black Panther",
+    "kit_ert": 5.789,
+    "kit_efficiency": 5.789,
+    "effective_atk": 0.5,
+    "effective_thw": 1.0,
+    "effective_def": 1.0,
+    "effective_rec": 4.0,
+    "effective_hp": 11.0,
+    "components": {
+      "hero_atk_value": 0.366,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.65,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 3.52,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "black_widow",
+    "hero_name": "Black Widow",
+    "kit_ert": 5.895,
+    "kit_efficiency": 5.895,
+    "effective_atk": 1.0,
+    "effective_thw": 1.0,
+    "effective_def": 1.0,
+    "effective_rec": 3.0,
+    "effective_hp": 9.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.35,
+      "hero_ability_value": 0.52,
+      "ae_recovery_value": 3.34,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "cable",
+    "hero_name": "Cable",
+    "kit_ert": 6.805,
+    "kit_efficiency": 6.805,
+    "effective_atk": 1.0,
+    "effective_thw": 1.0,
+    "effective_def": 1.0,
+    "effective_rec": 4.0,
+    "effective_hp": 12.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.8,
+      "hero_ability_value": 0.8,
+      "ae_recovery_value": 3.52,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "captain_america",
+    "hero_name": "Captain America",
+    "kit_ert": 5.775,
+    "kit_efficiency": 5.775,
+    "effective_atk": 1.0,
+    "effective_thw": 1.0,
+    "effective_def": 1.0,
+    "effective_rec": 3.0,
+    "effective_hp": 11.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.65,
+      "hero_ability_value": 0.8,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "captain_marvel",
+    "hero_name": "Captain Marvel",
+    "kit_ert": 7.212,
+    "kit_efficiency": 7.212,
+    "effective_atk": 1.0,
+    "effective_thw": 1.0,
+    "effective_def": 0.5,
+    "effective_rec": 4.0,
+    "effective_hp": 12.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.293,
+      "hero_hp_value": 1.8,
+      "hero_ability_value": 0.8,
+      "ae_recovery_value": 4.22,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "colossus",
+    "hero_name": "Colossus",
+    "kit_ert": 6.171,
+    "kit_efficiency": 6.171,
+    "effective_atk": 1.0,
+    "effective_thw": 0.5,
+    "effective_def": 1.0,
+    "effective_rec": 4.0,
+    "effective_hp": 14.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 2.1,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 3.52,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "cyclops",
+    "hero_name": "Cyclops",
+    "kit_ert": 5.418,
+    "kit_efficiency": 5.418,
+    "effective_atk": 0.5,
+    "effective_thw": 1.0,
+    "effective_def": 1.0,
+    "effective_rec": 3.0,
+    "effective_hp": 10.0,
+    "components": {
+      "hero_atk_value": 0.366,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.5,
+      "hero_ability_value": 0.959,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "deadpool",
+    "hero_name": "Deadpool",
+    "kit_ert": 9.082,
+    "kit_efficiency": 9.082,
+    "effective_atk": 1.0,
+    "effective_thw": 1.0,
+    "effective_def": 0.5,
+    "effective_rec": 8.0,
+    "effective_hp": 9.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.293,
+      "hero_hp_value": 1.35,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 7.04,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "doctor_strange",
+    "hero_name": "Doctor Strange",
+    "kit_ert": 4.759,
+    "kit_efficiency": 4.759,
+    "effective_atk": 0.5,
+    "effective_thw": 1.0,
+    "effective_def": 1.0,
+    "effective_rec": 3.0,
+    "effective_hp": 10.0,
+    "components": {
+      "hero_atk_value": 0.366,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.5,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "domino",
+    "hero_name": "Domino",
+    "kit_ert": 4.835,
+    "kit_efficiency": 4.835,
+    "effective_atk": 1.0,
+    "effective_thw": 0.5,
+    "effective_def": 1.5,
+    "effective_rec": 3.0,
+    "effective_hp": 9.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.879,
+      "hero_hp_value": 1.35,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "drax",
+    "hero_name": "Drax",
+    "kit_ert": 6.306,
+    "kit_efficiency": 6.306,
+    "effective_atk": 0.5,
+    "effective_thw": 0.5,
+    "effective_def": 1.0,
+    "effective_rec": 4.0,
+    "effective_hp": 14.0,
+    "components": {
+      "hero_atk_value": 0.366,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 2.1,
+      "hero_ability_value": 0.8,
+      "ae_recovery_value": 3.52,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "falcon",
+    "hero_name": "Falcon",
+    "kit_ert": 5.125,
+    "kit_efficiency": 5.125,
+    "effective_atk": 1.0,
+    "effective_thw": 1.0,
+    "effective_def": 1.0,
+    "effective_rec": 3.0,
+    "effective_hp": 10.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.5,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "gam",
+    "hero_name": "Gamora",
+    "kit_ert": 5.691,
+    "kit_efficiency": 5.691,
+    "effective_atk": 1.0,
+    "effective_thw": 1.0,
+    "effective_def": 1.0,
+    "effective_rec": 3.0,
+    "effective_hp": 10.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.5,
+      "hero_ability_value": 0.866,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "gambit",
+    "hero_name": "Gambit",
+    "kit_ert": 4.835,
+    "kit_efficiency": 4.835,
+    "effective_atk": 1.0,
+    "effective_thw": 0.5,
+    "effective_def": 1.5,
+    "effective_rec": 3.0,
+    "effective_hp": 9.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.879,
+      "hero_hp_value": 1.35,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "ghost_spider",
+    "hero_name": "Ghost-Spider",
+    "kit_ert": 5.485,
+    "kit_efficiency": 5.485,
+    "effective_atk": 1.0,
+    "effective_thw": 0.5,
+    "effective_def": 1.5,
+    "effective_rec": 3.0,
+    "effective_hp": 10.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.879,
+      "hero_hp_value": 1.5,
+      "hero_ability_value": 0.8,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "groot",
+    "hero_name": "Groot",
+    "kit_ert": 5.864,
+    "kit_efficiency": 5.864,
+    "effective_atk": 1.0,
+    "effective_thw": 0.5,
+    "effective_def": 1.5,
+    "effective_rec": 4.0,
+    "effective_hp": 10.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.879,
+      "hero_hp_value": 1.5,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 3.52,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "hawkeye",
+    "hero_name": "Hawkeye",
+    "kit_ert": 4.748,
+    "kit_efficiency": 4.748,
+    "effective_atk": 1.0,
+    "effective_thw": 0.5,
+    "effective_def": 0.5,
+    "effective_rec": 3.0,
+    "effective_hp": 9.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.293,
+      "hero_hp_value": 1.35,
+      "hero_ability_value": 0.8,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "hercules",
+    "hero_name": "Hercules",
+    "kit_ert": 7.037,
+    "kit_efficiency": 7.037,
+    "effective_atk": 1.5,
+    "effective_thw": 0.5,
+    "effective_def": 1.0,
+    "effective_rec": 4.0,
+    "effective_hp": 14.0,
+    "components": {
+      "hero_atk_value": 1.098,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 2.1,
+      "hero_ability_value": 0.8,
+      "ae_recovery_value": 3.52,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "hulk",
+    "hero_name": "Hulk",
+    "kit_ert": 7.697,
+    "kit_efficiency": 7.697,
+    "effective_atk": 1.5,
+    "effective_thw": 0.0,
+    "effective_def": 1.5,
+    "effective_rec": 4.0,
+    "effective_hp": 18.0,
+    "components": {
+      "hero_atk_value": 1.098,
+      "hero_thw_value": 0.0,
+      "hero_def_value": 0.879,
+      "hero_hp_value": 2.7,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 4.22,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "hulkling",
+    "hero_name": "Hulkling",
+    "kit_ert": 5.863,
+    "kit_efficiency": 5.863,
+    "effective_atk": 0.5,
+    "effective_thw": 0.5,
+    "effective_def": 0.5,
+    "effective_rec": 4.0,
+    "effective_hp": 13.0,
+    "components": {
+      "hero_atk_value": 0.366,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.293,
+      "hero_hp_value": 1.95,
+      "hero_ability_value": 0.8,
+      "ae_recovery_value": 3.52,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "iceman",
+    "hero_name": "Iceman",
+    "kit_ert": 5.721,
+    "kit_efficiency": 5.721,
+    "effective_atk": 1.0,
+    "effective_thw": 0.5,
+    "effective_def": 1.0,
+    "effective_rec": 4.0,
+    "effective_hp": 11.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.65,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 3.52,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "iron_man",
+    "hero_name": "Iron Man",
+    "kit_ert": 4.316,
+    "kit_efficiency": 4.316,
+    "effective_atk": 0.5,
+    "effective_thw": 1.0,
+    "effective_def": 0.5,
+    "effective_rec": 3.0,
+    "effective_hp": 9.0,
+    "components": {
+      "hero_atk_value": 0.366,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.293,
+      "hero_hp_value": 1.35,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "ironheart",
+    "hero_name": "Ironheart",
+    "kit_ert": 5.918,
+    "kit_efficiency": 5.918,
+    "effective_atk": 1.0,
+    "effective_thw": 1.0,
+    "effective_def": 1.5,
+    "effective_rec": 3.0,
+    "effective_hp": 10.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.879,
+      "hero_hp_value": 1.5,
+      "hero_ability_value": 0.8,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "jubilee",
+    "hero_name": "Jubilee",
+    "kit_ert": 4.175,
+    "kit_efficiency": 4.175,
+    "effective_atk": 0.5,
+    "effective_thw": 0.5,
+    "effective_def": 1.0,
+    "effective_rec": 3.0,
+    "effective_hp": 9.0,
+    "components": {
+      "hero_atk_value": 0.366,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.35,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "magik",
+    "hero_name": "Magik",
+    "kit_ert": 4.691,
+    "kit_efficiency": 4.691,
+    "effective_atk": 1.0,
+    "effective_thw": 0.5,
+    "effective_def": 1.0,
+    "effective_rec": 3.0,
+    "effective_hp": 10.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.5,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "magneto",
+    "hero_name": "Magneto",
+    "kit_ert": 5.125,
+    "kit_efficiency": 5.125,
+    "effective_atk": 1.0,
+    "effective_thw": 1.0,
+    "effective_def": 1.0,
+    "effective_rec": 3.0,
+    "effective_hp": 10.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.5,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "maria_hill",
+    "hero_name": "Maria Hill",
+    "kit_ert": 4.609,
+    "kit_efficiency": 4.609,
+    "effective_atk": 0.5,
+    "effective_thw": 1.0,
+    "effective_def": 1.0,
+    "effective_rec": 3.0,
+    "effective_hp": 9.0,
+    "components": {
+      "hero_atk_value": 0.366,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.35,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "ms_marvel",
+    "hero_name": "Ms. Marvel",
+    "kit_ert": 5.793,
+    "kit_efficiency": 5.793,
+    "effective_atk": 0.5,
+    "effective_thw": 0.5,
+    "effective_def": 0.5,
+    "effective_rec": 5.0,
+    "effective_hp": 10.0,
+    "components": {
+      "hero_atk_value": 0.366,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.293,
+      "hero_hp_value": 1.5,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 4.4,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "nebu",
+    "hero_name": "Nebula",
+    "kit_ert": 6.375,
+    "kit_efficiency": 6.375,
+    "effective_atk": 1.0,
+    "effective_thw": 1.0,
+    "effective_def": 1.0,
+    "effective_rec": 3.0,
+    "effective_hp": 9.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.35,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 4.04,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "nick_fury",
+    "hero_name": "Nick Fury",
+    "kit_ert": 6.005,
+    "kit_efficiency": 6.005,
+    "effective_atk": 1.0,
+    "effective_thw": 1.0,
+    "effective_def": 1.0,
+    "effective_rec": 4.0,
+    "effective_hp": 10.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.5,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 3.52,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "nightcrawler",
+    "hero_name": "Nightcrawler",
+    "kit_ert": 4.902,
+    "kit_efficiency": 4.902,
+    "effective_atk": 0.5,
+    "effective_thw": 1.0,
+    "effective_def": 1.5,
+    "effective_rec": 3.0,
+    "effective_hp": 9.0,
+    "components": {
+      "hero_atk_value": 0.366,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.879,
+      "hero_hp_value": 1.35,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "nova",
+    "hero_name": "Nova",
+    "kit_ert": 4.825,
+    "kit_efficiency": 4.825,
+    "effective_atk": 0.5,
+    "effective_thw": 0.5,
+    "effective_def": 1.0,
+    "effective_rec": 3.0,
+    "effective_hp": 10.0,
+    "components": {
+      "hero_atk_value": 0.366,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.5,
+      "hero_ability_value": 0.8,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "phoenix",
+    "hero_name": "Phoenix",
+    "kit_ert": 5.043,
+    "kit_efficiency": 5.043,
+    "effective_atk": 0.5,
+    "effective_thw": 1.5,
+    "effective_def": 1.0,
+    "effective_rec": 3.0,
+    "effective_hp": 9.0,
+    "components": {
+      "hero_atk_value": 0.366,
+      "hero_thw_value": 1.3,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.35,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "psylocke",
+    "hero_name": "Psylocke",
+    "kit_ert": 4.325,
+    "kit_efficiency": 4.325,
+    "effective_atk": 0.5,
+    "effective_thw": 0.5,
+    "effective_def": 1.0,
+    "effective_rec": 3.0,
+    "effective_hp": 10.0,
+    "components": {
+      "hero_atk_value": 0.366,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.5,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "qsv",
+    "hero_name": "Quicksilver",
+    "kit_ert": 7.883,
+    "kit_efficiency": 7.883,
+    "effective_atk": 0.5,
+    "effective_thw": 0.5,
+    "effective_def": 0.5,
+    "effective_rec": 3.0,
+    "effective_hp": 9.0,
+    "components": {
+      "hero_atk_value": 0.366,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.293,
+      "hero_hp_value": 1.35,
+      "hero_ability_value": 0.8,
+      "ae_recovery_value": 6.14,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "rocket",
+    "hero_name": "Rocket Raccoon",
+    "kit_ert": 6.216,
+    "kit_efficiency": 6.216,
+    "effective_atk": 0.5,
+    "effective_thw": 1.0,
+    "effective_def": 0.5,
+    "effective_rec": 3.0,
+    "effective_hp": 9.0,
+    "components": {
+      "hero_atk_value": 0.366,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.293,
+      "hero_hp_value": 1.35,
+      "hero_ability_value": 0.8,
+      "ae_recovery_value": 4.04,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "rogue",
+    "hero_name": "Rogue",
+    "kit_ert": 5.275,
+    "kit_efficiency": 5.275,
+    "effective_atk": 1.0,
+    "effective_thw": 1.0,
+    "effective_def": 1.0,
+    "effective_rec": 3.0,
+    "effective_hp": 11.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.65,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "scw",
+    "hero_name": "Scarlet Witch",
+    "kit_ert": 8.259,
+    "kit_efficiency": 8.259,
+    "effective_atk": 0.5,
+    "effective_thw": 1.0,
+    "effective_def": 1.0,
+    "effective_rec": 3.0,
+    "effective_hp": 10.0,
+    "components": {
+      "hero_atk_value": 0.366,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.5,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 6.14,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "shadowcat",
+    "hero_name": "Shadowcat",
+    "kit_ert": 4.975,
+    "kit_efficiency": 4.975,
+    "effective_atk": 1.0,
+    "effective_thw": 1.0,
+    "effective_def": 1.0,
+    "effective_rec": 3.0,
+    "effective_hp": 9.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.35,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "she_hulk",
+    "hero_name": "She-Hulk",
+    "kit_ert": 8.006,
+    "kit_efficiency": 8.006,
+    "effective_atk": 1.5,
+    "effective_thw": 0.5,
+    "effective_def": 1.0,
+    "effective_rec": 5.0,
+    "effective_hp": 15.0,
+    "components": {
+      "hero_atk_value": 1.098,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 2.25,
+      "hero_ability_value": 0.739,
+      "ae_recovery_value": 4.4,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "silk",
+    "hero_name": "Silk",
+    "kit_ert": 6.385,
+    "kit_efficiency": 6.385,
+    "effective_atk": 1.0,
+    "effective_thw": 0.5,
+    "effective_def": 1.5,
+    "effective_rec": 3.0,
+    "effective_hp": 10.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.879,
+      "hero_hp_value": 1.5,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 4.04,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "spdr",
+    "hero_name": "SP//dr Suit",
+    "kit_ert": 8.005,
+    "kit_efficiency": 8.005,
+    "effective_atk": 1.0,
+    "effective_thw": 1.0,
+    "effective_def": 1.0,
+    "effective_rec": 4.0,
+    "effective_hp": 14.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 2.1,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 4.92,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "spectrum",
+    "hero_name": "Spectrum",
+    "kit_ert": 4.182,
+    "kit_efficiency": 4.182,
+    "effective_atk": 0.5,
+    "effective_thw": 0.5,
+    "effective_def": 0.5,
+    "effective_rec": 3.0,
+    "effective_hp": 11.0,
+    "components": {
+      "hero_atk_value": 0.366,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.293,
+      "hero_hp_value": 1.65,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "spider_man",
+    "hero_name": "Spider-Man",
+    "kit_ert": 5.485,
+    "kit_efficiency": 5.485,
+    "effective_atk": 1.0,
+    "effective_thw": 0.5,
+    "effective_def": 1.5,
+    "effective_rec": 3.0,
+    "effective_hp": 10.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.879,
+      "hero_hp_value": 1.5,
+      "hero_ability_value": 0.8,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "spider_man_morales",
+    "hero_name": "Spider-Man",
+    "kit_ert": 6.294,
+    "kit_efficiency": 6.294,
+    "effective_atk": 1.0,
+    "effective_thw": 1.0,
+    "effective_def": 1.0,
+    "effective_rec": 4.0,
+    "effective_hp": 9.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.35,
+      "hero_ability_value": 0.739,
+      "ae_recovery_value": 3.52,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "spider_woman",
+    "hero_name": "Spider-Woman",
+    "kit_ert": 4.182,
+    "kit_efficiency": 4.182,
+    "effective_atk": 0.5,
+    "effective_thw": 0.5,
+    "effective_def": 0.5,
+    "effective_rec": 3.0,
+    "effective_hp": 11.0,
+    "components": {
+      "hero_atk_value": 0.366,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.293,
+      "hero_hp_value": 1.65,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "spiderham",
+    "hero_name": "Spider-Ham",
+    "kit_ert": 6.526,
+    "kit_efficiency": 6.526,
+    "effective_atk": 0.5,
+    "effective_thw": 1.0,
+    "effective_def": 0.5,
+    "effective_rec": 5.0,
+    "effective_hp": 12.0,
+    "components": {
+      "hero_atk_value": 0.366,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.293,
+      "hero_hp_value": 1.8,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 4.4,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "stld",
+    "hero_name": "Star-Lord",
+    "kit_ert": 4.832,
+    "kit_efficiency": 4.832,
+    "effective_atk": 1.0,
+    "effective_thw": 1.0,
+    "effective_def": 0.5,
+    "effective_rec": 3.0,
+    "effective_hp": 10.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.293,
+      "hero_hp_value": 1.5,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "storm",
+    "hero_name": "Storm",
+    "kit_ert": 4.399,
+    "kit_efficiency": 4.399,
+    "effective_atk": 1.0,
+    "effective_thw": 0.5,
+    "effective_def": 0.5,
+    "effective_rec": 3.0,
+    "effective_hp": 10.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.293,
+      "hero_hp_value": 1.5,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "thor",
+    "hero_name": "Thor",
+    "kit_ert": 6.671,
+    "kit_efficiency": 6.671,
+    "effective_atk": 1.0,
+    "effective_thw": 0.5,
+    "effective_def": 1.0,
+    "effective_rec": 4.0,
+    "effective_hp": 14.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 2.1,
+      "hero_ability_value": 0.8,
+      "ae_recovery_value": 3.52,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "tigra",
+    "hero_name": "Tigra",
+    "kit_ert": 5.485,
+    "kit_efficiency": 5.485,
+    "effective_atk": 1.0,
+    "effective_thw": 0.5,
+    "effective_def": 1.5,
+    "effective_rec": 3.0,
+    "effective_hp": 10.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.879,
+      "hero_hp_value": 1.5,
+      "hero_ability_value": 0.8,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "valk",
+    "hero_name": "Valkyrie",
+    "kit_ert": 5.579,
+    "kit_efficiency": 5.579,
+    "effective_atk": 1.0,
+    "effective_thw": 0.5,
+    "effective_def": 0.5,
+    "effective_rec": 4.0,
+    "effective_hp": 12.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.293,
+      "hero_hp_value": 1.8,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 3.52,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "vision",
+    "hero_name": "Vision",
+    "kit_ert": 3.957,
+    "kit_efficiency": 3.957,
+    "effective_atk": 0.0,
+    "effective_thw": 1.0,
+    "effective_def": 0.0,
+    "effective_rec": 3.0,
+    "effective_hp": 11.0,
+    "components": {
+      "hero_atk_value": 0.0,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.0,
+      "hero_hp_value": 1.65,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "vnm",
+    "hero_name": "Venom",
+    "kit_ert": 5.871,
+    "kit_efficiency": 5.871,
+    "effective_atk": 1.0,
+    "effective_thw": 0.5,
+    "effective_def": 1.0,
+    "effective_rec": 4.0,
+    "effective_hp": 12.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.8,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 3.52,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "warlock",
+    "hero_name": "Adam Warlock",
+    "kit_ert": 5.261,
+    "kit_efficiency": 5.261,
+    "effective_atk": 0.5,
+    "effective_thw": 0.5,
+    "effective_def": 1.0,
+    "effective_rec": 3.0,
+    "effective_hp": 11.0,
+    "components": {
+      "hero_atk_value": 0.366,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.65,
+      "hero_ability_value": 1.086,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "warm",
+    "hero_name": "War Machine",
+    "kit_ert": 4.691,
+    "kit_efficiency": 4.691,
+    "effective_atk": 1.0,
+    "effective_thw": 0.5,
+    "effective_def": 1.0,
+    "effective_rec": 3.0,
+    "effective_hp": 10.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.433,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.5,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "winter_soldier",
+    "hero_name": "Winter Soldier",
+    "kit_ert": 5.622,
+    "kit_efficiency": 5.622,
+    "effective_atk": 1.0,
+    "effective_thw": 1.0,
+    "effective_def": 1.0,
+    "effective_rec": 3.0,
+    "effective_hp": 11.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.65,
+      "hero_ability_value": 0.647,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "wolverine",
+    "hero_name": "Wolverine",
+    "kit_ert": 7.765,
+    "kit_efficiency": 7.765,
+    "effective_atk": 1.0,
+    "effective_thw": 1.0,
+    "effective_def": 1.0,
+    "effective_rec": 6.0,
+    "effective_hp": 10.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.5,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 5.28,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "wonder_man",
+    "hero_name": "Wonder Man",
+    "kit_ert": 5.059,
+    "kit_efficiency": 5.059,
+    "effective_atk": 0.5,
+    "effective_thw": 1.0,
+    "effective_def": 1.0,
+    "effective_rec": 3.0,
+    "effective_hp": 12.0,
+    "components": {
+      "hero_atk_value": 0.366,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.8,
+      "hero_ability_value": 0.3,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "wsp",
+    "hero_name": "Wasp",
+    "kit_ert": 5.886,
+    "kit_efficiency": 5.886,
+    "effective_atk": 1.0,
+    "effective_thw": 1.0,
+    "effective_def": 1.667,
+    "effective_rec": 3.0,
+    "effective_hp": 11.0,
+    "components": {
+      "hero_atk_value": 0.732,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.977,
+      "hero_hp_value": 1.65,
+      "hero_ability_value": 0.52,
+      "ae_recovery_value": 2.64,
+      "nemesis_cost": -1.5
+    }
+  },
+  {
+    "set_code": "x23",
+    "hero_name": "X-23",
+    "kit_ert": 8.599,
+    "kit_efficiency": 8.599,
+    "effective_atk": 0.5,
+    "effective_thw": 1.0,
+    "effective_def": 1.0,
+    "effective_rec": 6.0,
+    "effective_hp": 10.0,
+    "components": {
+      "hero_atk_value": 0.366,
+      "hero_thw_value": 0.867,
+      "hero_def_value": 0.586,
+      "hero_hp_value": 1.5,
+      "hero_ability_value": 0.8,
+      "ae_recovery_value": 5.98,
+      "nemesis_cost": -1.5
+    }
+  }
+]

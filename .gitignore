@@ -174,4 +174,4 @@ cython_debug/
 .pypirc
 
 # LLM API key settings (contains secrets)
-llm_settings.json
+config/llm_settings.json

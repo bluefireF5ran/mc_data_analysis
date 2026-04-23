@@ -1,1 +1,1 @@
-{"tiers": ["D"], "types": ["event"], "factions": ["basic", "aggression", "justice", "leadership", "protection", "hero", "pool", "campaign"], "cost_range": [-1, 6], "sort_by": "ER Efficiency"}
+{"tiers": ["S+", "S", "A", "B", "C", "D", "E", "F"], "types": ["ally", "event", "upgrade", "support", "resource", "player_side_scheme"], "factions": ["hero", "basic", "aggression", "justice", "leadership", "protection", "pool", "campaign", "pvp"], "cost_range": [-1, 6], "sort_by": "ER Efficiency"}

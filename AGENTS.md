@@ -194,4 +194,4 @@ $env:PYTHONIOENCODING="utf-8"
 ```
 
 **Python**: `.venv\Scripts\python.exe` — never system Python.  
-**LLM config**: Copy `llm_settings.template.json` → `llm_settings.json` and fill in `api_key`. This file is gitignored.
+**LLM config**: Copy `config/llm_settings.template.json` → `config/llm_settings.json` and fill in `api_key`. This file is gitignored.

@@ -18,7 +18,24 @@
       "Bash(rm:*)",
       "Bash(python -m pytest tests/ -v)",
       "Bash(python -m scripts.compute.card_tiering_engine)",
-      "Bash(grep -E \"\\\\\\\\.py$\")"
+      "Bash(grep -E \"\\\\\\\\.py$\")",
+      "Bash(export PYTHONIOENCODING=utf-8)",
+      "Bash(.venv/Scripts/python.exe -m pytest tests/ --tb=short -q)",
+      "Bash(.venv/Scripts/python.exe -m scripts.diagnostics.audit_constants)",
+      "Bash(.venv/Scripts/python.exe -m scripts.diagnostics.parser_coverage)",
+      "Bash(.venv/Scripts/python.exe -c \"import sys; print\\(sys.path[:5]\\)\")",
+      "Bash(.venv/Scripts/python.exe -c \"import mcda; print\\('ok'\\)\")",
+      "Bash(.venv/Scripts/python.exe -m scripts.diagnostics.gen_regression_fixtures)",
+      "Bash(.venv/Scripts/python.exe -c \"import json; data=json.load\\(open\\('tests/regression_fixtures.json'\\)\\); res=[k for k in data if data[k].get\\('card_type'\\)=='resource']; print\\(f'{len\\(res\\)} resource cards in fixtures'\\); [print\\(f'  {k}: {data[k]}'\\) for k in res[:5]]\")",
+      "Bash(.venv/Scripts/python.exe -c ':*)",
+      "Bash(PYTHONIOENCODING=utf-8 .venv/Scripts/python.exe -m scripts.compute.compute_resource_er_scores)",
+      "Bash(.venv/Scripts/python.exe -c \"import sys; sys.path.insert\\(0, 'src'\\); exec\\(open\\('scripts/compute/compute_resource_er_scores.py'\\).read\\(\\).replace\\('if __name__', '#if __name__'\\)\\); from compute_resource_er_scores import main; main\\(\\)\")",
+      "Bash(.venv/Scripts/python.exe -m scripts.compute.compute_er_baselines)",
+      "Bash(.venv/Scripts/python.exe -c \"import sys; print\\('\\\\n'.join\\(sys.path\\)\\)\")",
+      "Bash(.venv/Scripts/python.exe -m scripts.compute.compute_resource_er_scores)",
+      "Bash(.venv/Scripts/python.exe -c \"import streamlit; print\\(streamlit.__version__\\)\")",
+      "Bash(.venv/Scripts/python.exe -c \"import ast; ast.parse\\(open\\('app.py'\\).read\\(\\)\\); print\\('app.py syntax OK'\\)\")",
+      "Bash(.venv/Scripts/python.exe -c \"import ast; ast.parse\\(open\\('app.py', encoding='utf-8'\\).read\\(\\)\\); print\\('app.py syntax OK'\\)\")"
     ]
   }
 }

@@ -1,0 +1,1000 @@
+[
+  {
+    "code": "56136",
+    "name": "Raw Power",
+    "cost": 0,
+    "er_efficiency": 4.212,
+    "raw_score": 4.212000000000001,
+    "base_resource_value": 3.0,
+    "rider_value": 4.212,
+    "breakdown": {
+      "resource_base_wild": 3.0,
+      "leader_counters": 1.464,
+      "hero_counters": 2.0,
+      "restriction_tier": "leader_format",
+      "guaranteed_base": 3.0,
+      "leader_format_penalty": -2.252
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "leader_format",
+    "notes": "2 wild × 1.500 = 3.000 ERT; leader_counters: +1.464 ERT; hero_counters: +2.000 ERT; guaranteed_base: +3.000 ERT; leader_format_penalty: -2.252 ERT"
+  },
+  {
+    "code": "57035",
+    "name": "Legal Counsel",
+    "cost": 0,
+    "er_efficiency": 3.85,
+    "raw_score": 3.8499999999999996,
+    "base_resource_value": 3.0,
+    "rider_value": 3.8499999999999996,
+    "breakdown": {
+      "resource_base_wild": 3.0,
+      "move_threat": 0.694,
+      "leader_threat_move": 1.734,
+      "restriction_tier": "leader_format",
+      "guaranteed_base": 3.0,
+      "leader_format_penalty": -1.578
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "leader_format",
+    "notes": "2 wild × 1.500 = 3.000 ERT; move_threat: +0.694 ERT; leader_threat_move: +1.734 ERT; guaranteed_base: +3.000 ERT; leader_format_penalty: -1.578 ERT"
+  },
+  {
+    "code": "01014",
+    "name": "Energy Absorption",
+    "cost": 0,
+    "er_efficiency": 3.516,
+    "raw_score": 3.516,
+    "base_resource_value": 3.516,
+    "rider_value": 7.032,
+    "breakdown": {
+      "resource_base_energy": 3.516,
+      "restriction_tier": "none",
+      "guaranteed_base": 3.516
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "none",
+    "notes": "3 energy × 1.172 = 3.516 ERT; resource_base_energy: +3.516 ERT; guaranteed_base: +3.516 ERT"
+  },
+  {
+    "code": "56214",
+    "name": "Secret Contact",
+    "cost": 0,
+    "er_efficiency": 3.512,
+    "raw_score": 3.5120000000000005,
+    "base_resource_value": 3.0,
+    "rider_value": 3.512,
+    "breakdown": {
+      "resource_base_wild": 3.0,
+      "leader_counters": 1.464,
+      "restriction_tier": "leader_format",
+      "guaranteed_base": 3.0,
+      "leader_format_penalty": -0.952
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "leader_format",
+    "notes": "2 wild × 1.500 = 3.000 ERT; leader_counters: +1.464 ERT; guaranteed_base: +3.000 ERT; leader_format_penalty: -0.952 ERT"
+  },
+  {
+    "code": "21183",
+    "name": "Shawarma",
+    "cost": 0,
+    "er_efficiency": 3.5,
+    "raw_score": 3.5,
+    "base_resource_value": 3.5,
+    "rider_value": 7.0,
+    "breakdown": {
+      "resource_base_mental": 1.169,
+      "resource_base_energy": 1.172,
+      "resource_base_physical": 1.159,
+      "restriction_tier": "none",
+      "guaranteed_base": 3.5
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "none",
+    "notes": "1 mental × 1.169 = 1.169 ERT; 1 energy × 1.172 = 1.172 ERT; 1 physical × 1.159 = 1.159 ERT; resource_base_mental: +1.169 ERT; resource_base_energy: +1.172 ERT; resource_base_physical: +1.159 ERT; guaranteed_base: +3.500 ERT"
+  },
+  {
+    "code": "40043",
+    "name": "Jackpot!",
+    "cost": 0,
+    "er_efficiency": 3.5,
+    "raw_score": 3.5,
+    "base_resource_value": 3.5,
+    "rider_value": 7.0,
+    "breakdown": {
+      "resource_base_mental": 1.169,
+      "resource_base_energy": 1.172,
+      "resource_base_physical": 1.159,
+      "restriction_tier": "none",
+      "guaranteed_base": 3.5
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "none",
+    "notes": "1 mental × 1.169 = 1.169 ERT; 1 energy × 1.172 = 1.172 ERT; 1 physical × 1.159 = 1.159 ERT; resource_base_mental: +1.169 ERT; resource_base_energy: +1.172 ERT; resource_base_physical: +1.159 ERT; guaranteed_base: +3.500 ERT"
+  },
+  {
+    "code": "10007",
+    "name": "Limitless Strength",
+    "cost": 0,
+    "er_efficiency": 3.477,
+    "raw_score": 3.4770000000000003,
+    "base_resource_value": 3.4770000000000003,
+    "rider_value": 6.954,
+    "breakdown": {
+      "resource_base_physical": 3.477,
+      "restriction_tier": "none",
+      "form_restriction": -0.522,
+      "guaranteed_base": 3.477
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "none",
+    "notes": "3 physical × 1.159 = 3.477 ERT; form restriction: -0.522 ERT; resource_base_physical: +3.477 ERT; guaranteed_base: +3.477 ERT"
+  },
+  {
+    "code": "57077",
+    "name": "Android Assistance",
+    "cost": 0,
+    "er_efficiency": 3.449,
+    "raw_score": 3.4487949999999996,
+    "base_resource_value": 3.0,
+    "rider_value": 3.448795,
+    "breakdown": {
+      "resource_base_wild": 3.0,
+      "leader_form_flip": 1.281795,
+      "restriction_tier": "leader_format",
+      "guaranteed_base": 3.0,
+      "leader_format_penalty": -0.833
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "leader_format",
+    "notes": "2 wild × 1.500 = 3.000 ERT; leader_form_flip: +1.282 ERT; guaranteed_base: +3.000 ERT; leader_format_penalty: -0.833 ERT"
+  },
+  {
+    "code": "12006",
+    "name": "Pym Particles",
+    "cost": 0,
+    "er_efficiency": 3.304,
+    "raw_score": 3.3040000000000003,
+    "base_resource_value": 1.5,
+    "rider_value": 3.7,
+    "breakdown": {
+      "resource_base_wild": 1.5,
+      "heal": 2.2,
+      "draw": 0.0,
+      "restriction_tier": "board_state",
+      "form_restriction": -0.555,
+      "guaranteed_base": 1.5,
+      "conditionality_penalty": -0.396
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "board_state",
+    "notes": "1 wild × 1.500 = 1.500 ERT; form restriction: -0.555 ERT; conditionality (board_state): -0.396 ERT; heal: +2.200 ERT; guaranteed_base: +1.500 ERT"
+  },
+  {
+    "code": "13007",
+    "name": "Pym Particles",
+    "cost": 0,
+    "er_efficiency": 3.304,
+    "raw_score": 3.3040000000000003,
+    "base_resource_value": 1.5,
+    "rider_value": 3.7,
+    "breakdown": {
+      "resource_base_wild": 1.5,
+      "heal": 2.2,
+      "draw": 0.0,
+      "restriction_tier": "board_state",
+      "form_restriction": -0.555,
+      "guaranteed_base": 1.5,
+      "conditionality_penalty": -0.396
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "board_state",
+    "notes": "1 wild × 1.500 = 1.500 ERT; form restriction: -0.555 ERT; conditionality (board_state): -0.396 ERT; heal: +2.200 ERT; guaranteed_base: +1.500 ERT"
+  },
+  {
+    "code": "56210",
+    "name": "The People's Hero",
+    "cost": 0,
+    "er_efficiency": 3.256,
+    "raw_score": 3.2560000000000002,
+    "base_resource_value": 3.0,
+    "rider_value": 3.2560000000000002,
+    "breakdown": {
+      "resource_base_wild": 3.0,
+      "leader_boost": 0.732,
+      "restriction_tier": "leader_format",
+      "guaranteed_base": 3.0,
+      "leader_format_penalty": -0.476
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "leader_format",
+    "notes": "2 wild × 1.500 = 3.000 ERT; leader_boost: +0.732 ERT; guaranteed_base: +3.000 ERT; leader_format_penalty: -0.476 ERT"
+  },
+  {
+    "code": "29009",
+    "name": "Stroke of Genius",
+    "cost": 0,
+    "er_efficiency": 3.178,
+    "raw_score": 3.178,
+    "base_resource_value": 1.169,
+    "rider_value": 4.3469999999999995,
+    "breakdown": {
+      "resource_base_mental": 1.169,
+      "draw": 1.277,
+      "progress_counter": 0.732,
+      "restriction_tier": "none",
+      "guaranteed_base": 1.169
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "none",
+    "notes": "1 mental × 1.169 = 1.169 ERT; resource_base_mental: +1.169 ERT; draw: +1.277 ERT; progress_counter: +0.732 ERT; guaranteed_base: +1.169 ERT"
+  },
+  {
+    "code": "56132",
+    "name": "Suit Up",
+    "cost": 0,
+    "er_efficiency": 3.116,
+    "raw_score": 3.115592892857143,
+    "base_resource_value": 3.0,
+    "rider_value": 3.115592892857143,
+    "breakdown": {
+      "resource_base_wild": 3.0,
+      "tough": 0.33159289285714283,
+      "restriction_tier": "leader_format",
+      "guaranteed_base": 3.0,
+      "leader_format_penalty": -0.216
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "leader_format",
+    "notes": "2 wild × 1.500 = 3.000 ERT; tough: +0.332 ERT; guaranteed_base: +3.000 ERT; leader_format_penalty: -0.216 ERT"
+  },
+  {
+    "code": "16033",
+    "name": "Salvage",
+    "cost": 0,
+    "er_efficiency": 3.104,
+    "raw_score": 3.104,
+    "base_resource_value": 2.669,
+    "rider_value": 4.338,
+    "breakdown": {
+      "resource_base_wild": 1.5,
+      "resource_base_mental": 1.169,
+      "deck_recovery": 0.5,
+      "restriction_tier": "board_state_soft",
+      "form_restriction": -0.475,
+      "guaranteed_base": 2.669,
+      "conditionality_penalty": -0.065
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "board_state_soft",
+    "notes": "1 wild × 1.500 = 1.500 ERT; 1 mental × 1.169 = 1.169 ERT; form restriction: -0.475 ERT; conditionality (board_state_soft): -0.065 ERT; resource_base_mental: +1.169 ERT; deck_recovery: +0.500 ERT; guaranteed_base: +2.669 ERT"
+  },
+  {
+    "code": "37010",
+    "name": "Molecular Acceleration",
+    "cost": 0,
+    "er_efficiency": 3.063,
+    "raw_score": 3.0629999999999997,
+    "base_resource_value": 2.331,
+    "rider_value": 5.394,
+    "breakdown": {
+      "resource_base_energy": 1.172,
+      "resource_base_physical": 1.159,
+      "charge_counter": 0.732,
+      "restriction_tier": "none",
+      "guaranteed_base": 2.331
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "none",
+    "notes": "1 energy × 1.172 = 1.172 ERT; 1 physical × 1.159 = 1.159 ERT; resource_base_energy: +1.172 ERT; resource_base_physical: +1.159 ERT; charge_counter: +0.732 ERT; guaranteed_base: +2.331 ERT"
+  },
+  {
+    "code": "51006",
+    "name": "Vibranium",
+    "cost": 0,
+    "er_efficiency": 3.0,
+    "raw_score": 3.0,
+    "base_resource_value": 3.0,
+    "rider_value": 3.0,
+    "breakdown": {
+      "resource_base_wild": 3.0,
+      "restriction_tier": "none",
+      "guaranteed_base": 3.0
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "none",
+    "notes": "2 wild × 1.500 = 3.000 ERT; guaranteed_base: +3.000 ERT"
+  },
+  {
+    "code": "01044",
+    "name": "Vibranium",
+    "cost": 0,
+    "er_efficiency": 3.0,
+    "raw_score": 3.0,
+    "base_resource_value": 3.0,
+    "rider_value": 3.0,
+    "breakdown": {
+      "resource_base_wild": 3.0,
+      "restriction_tier": "none",
+      "guaranteed_base": 3.0
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "none",
+    "notes": "2 wild × 1.500 = 3.000 ERT; guaranteed_base: +3.000 ERT"
+  },
+  {
+    "code": "40196",
+    "name": "Pouches",
+    "cost": 0,
+    "er_efficiency": 3.0,
+    "raw_score": 3.0,
+    "base_resource_value": 3.0,
+    "rider_value": 3.0,
+    "breakdown": {
+      "resource_base_wild": 3.0,
+      "restriction_tier": "none",
+      "guaranteed_base": 3.0
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "none",
+    "notes": "2 wild × 1.500 = 3.000 ERT; guaranteed_base: +3.000 ERT"
+  },
+  {
+    "code": "50007",
+    "name": "Special Funding",
+    "cost": 0,
+    "er_efficiency": 2.828,
+    "raw_score": 2.8280000000000003,
+    "base_resource_value": 2.3280000000000003,
+    "rider_value": 5.156,
+    "breakdown": {
+      "resource_base_mental": 1.169,
+      "resource_base_physical": 1.159,
+      "all_purpose_counter": 0.5,
+      "restriction_tier": "none",
+      "guaranteed_base": 2.328
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "none",
+    "notes": "1 mental × 1.169 = 1.169 ERT; 1 physical × 1.159 = 1.159 ERT; resource_base_mental: +1.169 ERT; resource_base_physical: +1.159 ERT; all_purpose_counter: +0.500 ERT; guaranteed_base: +2.328 ERT"
+  },
+  {
+    "code": "13024",
+    "name": "The Power in All of Us",
+    "cost": 0,
+    "er_efficiency": 2.616,
+    "raw_score": 2.616,
+    "base_resource_value": 1.5,
+    "rider_value": 1.5,
+    "breakdown": {
+      "resource_base_wild": 1.5,
+      "resource_doubling_bonus": 1.2,
+      "restriction_tier": "construction_time",
+      "guaranteed_base": 1.5,
+      "conditionality_penalty": -0.084
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "construction_time",
+    "notes": "1 wild × 1.500 = 1.500 ERT; doubling bonus: +1.200 ERT; conditionality (construction_time): -0.084 ERT; guaranteed_base: +1.500 ERT"
+  },
+  {
+    "code": "28007",
+    "name": "Connection to the Worldmind",
+    "cost": 0,
+    "er_efficiency": 2.611,
+    "raw_score": 2.611,
+    "base_resource_value": 1.5,
+    "rider_value": 2.777,
+    "breakdown": {
+      "resource_base_wild": 1.5,
+      "hand_size_draw": 1.277,
+      "restriction_tier": "board_state_soft",
+      "guaranteed_base": 1.5,
+      "conditionality_penalty": -0.166
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "board_state_soft",
+    "notes": "1 wild × 1.500 = 1.500 ERT; conditionality (board_state_soft): -0.166 ERT; hand_size_draw: +1.277 ERT; guaranteed_base: +1.500 ERT"
+  },
+  {
+    "code": "50014",
+    "name": "Organizational Support",
+    "cost": 0,
+    "er_efficiency": 2.564,
+    "raw_score": 2.564,
+    "base_resource_value": 1.169,
+    "rider_value": 3.838,
+    "breakdown": {
+      "resource_base_mental": 1.169,
+      "exhaust_resources": 1.5,
+      "restriction_tier": "construction_time",
+      "form_restriction": -0.4,
+      "guaranteed_base": 1.169,
+      "conditionality_penalty": -0.105
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "construction_time",
+    "notes": "1 mental × 1.169 = 1.169 ERT; form restriction: -0.400 ERT; conditionality (construction_time): -0.105 ERT; resource_base_mental: +1.169 ERT; exhaust_resources: +1.500 ERT; guaranteed_base: +1.169 ERT"
+  },
+  {
+    "code": "32018",
+    "name": "Defensive Energy",
+    "cost": 0,
+    "er_efficiency": 2.547,
+    "raw_score": 2.547,
+    "base_resource_value": 1.5,
+    "rider_value": 2.777,
+    "breakdown": {
+      "resource_base_wild": 1.5,
+      "draw": 1.277,
+      "restriction_tier": "board_state",
+      "form_restriction": -0.417,
+      "guaranteed_base": 1.5,
+      "conditionality_penalty": -0.23
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "board_state",
+    "notes": "1 wild × 1.500 = 1.500 ERT; form restriction: -0.417 ERT; conditionality (board_state): -0.230 ERT; draw: +1.277 ERT; guaranteed_base: +1.500 ERT"
+  },
+  {
+    "code": "42008",
+    "name": "Avian Anatomy",
+    "cost": 0,
+    "er_efficiency": 2.544,
+    "raw_score": 2.544,
+    "base_resource_value": 1.5,
+    "rider_value": 2.7,
+    "breakdown": {
+      "resource_base_wild": 1.5,
+      "recursion": 1.2,
+      "restriction_tier": "board_state_soft",
+      "guaranteed_base": 1.5,
+      "conditionality_penalty": -0.156
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "board_state_soft",
+    "notes": "1 wild × 1.500 = 1.500 ERT; conditionality (board_state_soft): -0.156 ERT; recursion: +1.200 ERT; guaranteed_base: +1.500 ERT"
+  },
+  {
+    "code": "40060",
+    "name": "Digging Deep",
+    "cost": 0,
+    "er_efficiency": 2.544,
+    "raw_score": 2.544,
+    "base_resource_value": 1.5,
+    "rider_value": 2.7,
+    "breakdown": {
+      "resource_base_wild": 1.5,
+      "recursion": 1.2,
+      "restriction_tier": "board_state_soft",
+      "guaranteed_base": 1.5,
+      "conditionality_penalty": -0.156
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "board_state_soft",
+    "notes": "1 wild × 1.500 = 1.500 ERT; conditionality (board_state_soft): -0.156 ERT; recursion: +1.200 ERT; guaranteed_base: +1.500 ERT"
+  },
+  {
+    "code": "44007",
+    "name": "Montage",
+    "cost": 0,
+    "er_efficiency": 2.475,
+    "raw_score": 2.475,
+    "base_resource_value": 1.5,
+    "rider_value": 3.0,
+    "breakdown": {
+      "resource_base_wild": 1.5,
+      "acceleration_resources": 1.5,
+      "restriction_tier": "board_state_hard",
+      "guaranteed_base": 1.5,
+      "conditionality_penalty": -0.525
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "board_state_hard",
+    "notes": "1 wild × 1.500 = 1.500 ERT; conditionality (board_state_hard): -0.525 ERT; acceleration_resources: +1.500 ERT; guaranteed_base: +1.500 ERT"
+  },
+  {
+    "code": "32047",
+    "name": "Aggressive Energy",
+    "cost": 0,
+    "er_efficiency": 2.452,
+    "raw_score": 2.452,
+    "base_resource_value": 1.5,
+    "rider_value": 2.964,
+    "breakdown": {
+      "resource_base_wild": 1.5,
+      "event_damage_boost": 1.464,
+      "restriction_tier": "board_state_hard",
+      "form_restriction": -0.445,
+      "guaranteed_base": 1.5,
+      "conditionality_penalty": -0.512
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "board_state_hard",
+    "notes": "1 wild × 1.500 = 1.500 ERT; form restriction: -0.445 ERT; conditionality (board_state_hard): -0.512 ERT; event_damage_boost: +1.464 ERT; guaranteed_base: +1.500 ERT"
+  },
+  {
+    "code": "01088",
+    "name": "Energy",
+    "cost": 0,
+    "er_efficiency": 2.344,
+    "raw_score": 2.344,
+    "base_resource_value": 2.344,
+    "rider_value": 4.688,
+    "breakdown": {
+      "resource_base_energy": 2.344,
+      "restriction_tier": "none",
+      "guaranteed_base": 2.344
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "none",
+    "notes": "2 energy × 1.172 = 2.344 ERT; resource_base_energy: +2.344 ERT; guaranteed_base: +2.344 ERT"
+  },
+  {
+    "code": "47010a",
+    "name": "Plasmoid Energy",
+    "cost": 0,
+    "er_efficiency": 2.341,
+    "raw_score": 2.341,
+    "base_resource_value": 2.341,
+    "rider_value": 4.682,
+    "breakdown": {
+      "resource_base_mental": 1.169,
+      "resource_base_energy": 1.172,
+      "restriction_tier": "none",
+      "guaranteed_base": 2.341
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "none",
+    "notes": "1 mental × 1.169 = 1.169 ERT; 1 energy × 1.172 = 1.172 ERT; resource_base_mental: +1.169 ERT; resource_base_energy: +1.172 ERT; guaranteed_base: +2.341 ERT"
+  },
+  {
+    "code": "49011",
+    "name": "Master of Magnetism",
+    "cost": 0,
+    "er_efficiency": 2.341,
+    "raw_score": 2.341,
+    "base_resource_value": 2.341,
+    "rider_value": 4.682,
+    "breakdown": {
+      "resource_base_mental": 1.169,
+      "resource_base_energy": 1.172,
+      "restriction_tier": "none",
+      "guaranteed_base": 2.341
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "none",
+    "notes": "1 mental × 1.169 = 1.169 ERT; 1 energy × 1.172 = 1.172 ERT; resource_base_mental: +1.169 ERT; resource_base_energy: +1.172 ERT; guaranteed_base: +2.341 ERT"
+  },
+  {
+    "code": "01089",
+    "name": "Genius",
+    "cost": 0,
+    "er_efficiency": 2.338,
+    "raw_score": 2.338,
+    "base_resource_value": 2.338,
+    "rider_value": 4.676,
+    "breakdown": {
+      "resource_base_mental": 2.338,
+      "restriction_tier": "none",
+      "guaranteed_base": 2.338
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "none",
+    "notes": "2 mental × 1.169 = 2.338 ERT; resource_base_mental: +2.338 ERT; guaranteed_base: +2.338 ERT"
+  },
+  {
+    "code": "45010",
+    "name": "Stored Energy",
+    "cost": 0,
+    "er_efficiency": 2.331,
+    "raw_score": 2.331,
+    "base_resource_value": 2.331,
+    "rider_value": 4.662,
+    "breakdown": {
+      "resource_base_energy": 1.172,
+      "resource_base_physical": 1.159,
+      "restriction_tier": "none",
+      "guaranteed_base": 2.331
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "none",
+    "notes": "1 energy × 1.172 = 1.172 ERT; 1 physical × 1.159 = 1.159 ERT; resource_base_energy: +1.172 ERT; resource_base_physical: +1.159 ERT; guaranteed_base: +2.331 ERT"
+  },
+  {
+    "code": "47010b",
+    "name": "Plasmoid Energy",
+    "cost": 0,
+    "er_efficiency": 2.331,
+    "raw_score": 2.331,
+    "base_resource_value": 2.331,
+    "rider_value": 4.662,
+    "breakdown": {
+      "resource_base_energy": 1.172,
+      "resource_base_physical": 1.159,
+      "restriction_tier": "none",
+      "guaranteed_base": 2.331
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "none",
+    "notes": "1 energy × 1.172 = 1.172 ERT; 1 physical × 1.159 = 1.159 ERT; resource_base_energy: +1.172 ERT; resource_base_physical: +1.159 ERT; guaranteed_base: +2.331 ERT"
+  },
+  {
+    "code": "47010c",
+    "name": "Plasmoid Energy",
+    "cost": 0,
+    "er_efficiency": 2.328,
+    "raw_score": 2.3280000000000003,
+    "base_resource_value": 2.3280000000000003,
+    "rider_value": 4.656,
+    "breakdown": {
+      "resource_base_mental": 1.169,
+      "resource_base_physical": 1.159,
+      "restriction_tier": "none",
+      "guaranteed_base": 2.328
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "none",
+    "notes": "1 mental × 1.169 = 1.169 ERT; 1 physical × 1.159 = 1.159 ERT; resource_base_mental: +1.169 ERT; resource_base_physical: +1.159 ERT; guaranteed_base: +2.328 ERT"
+  },
+  {
+    "code": "58006",
+    "name": "Energy Siphon",
+    "cost": 0,
+    "er_efficiency": 2.327,
+    "raw_score": 2.327,
+    "base_resource_value": 1.172,
+    "rider_value": 2.344,
+    "breakdown": {
+      "resource_base_energy": 1.172,
+      "resource_conditional_bonus": 1.328,
+      "restriction_tier": "board_state_soft",
+      "guaranteed_base": 1.172,
+      "conditionality_penalty": -0.173
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "board_state_soft",
+    "notes": "1 energy × 1.172 = 1.172 ERT; conditional bonus: +1.328 ERT; conditionality (board_state_soft): -0.173 ERT; resource_base_energy: +1.172 ERT; guaranteed_base: +1.172 ERT"
+  },
+  {
+    "code": "01090",
+    "name": "Strength",
+    "cost": 0,
+    "er_efficiency": 2.318,
+    "raw_score": 2.318,
+    "base_resource_value": 2.318,
+    "rider_value": 4.636,
+    "breakdown": {
+      "resource_base_physical": 2.318,
+      "restriction_tier": "none",
+      "guaranteed_base": 2.318
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "none",
+    "notes": "2 physical × 1.159 = 2.318 ERT; resource_base_physical: +2.318 ERT; guaranteed_base: +2.318 ERT"
+  },
+  {
+    "code": "44027",
+    "name": "Self Preservation",
+    "cost": 0,
+    "er_efficiency": 2.192,
+    "raw_score": 2.1919999999999997,
+    "base_resource_value": 1.172,
+    "rider_value": 2.344,
+    "breakdown": {
+      "resource_base_energy": 1.172,
+      "resource_doubling_bonus": 1.172,
+      "restriction_tier": "board_state_soft",
+      "guaranteed_base": 1.172,
+      "conditionality_penalty": -0.152
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "board_state_soft",
+    "notes": "1 energy × 1.172 = 1.172 ERT; doubling bonus: +1.172 ERT; conditionality (board_state_soft): -0.152 ERT; resource_base_energy: +1.172 ERT; guaranteed_base: +1.172 ERT"
+  },
+  {
+    "code": "44026",
+    "name": "Self Control",
+    "cost": 0,
+    "er_efficiency": 2.186,
+    "raw_score": 2.186,
+    "base_resource_value": 1.169,
+    "rider_value": 2.338,
+    "breakdown": {
+      "resource_base_mental": 1.169,
+      "resource_doubling_bonus": 1.169,
+      "restriction_tier": "board_state_soft",
+      "guaranteed_base": 1.169,
+      "conditionality_penalty": -0.152
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "board_state_soft",
+    "notes": "1 mental × 1.169 = 1.169 ERT; doubling bonus: +1.169 ERT; conditionality (board_state_soft): -0.152 ERT; resource_base_mental: +1.169 ERT; guaranteed_base: +1.169 ERT"
+  },
+  {
+    "code": "44025",
+    "name": "Self Confidence",
+    "cost": 0,
+    "er_efficiency": 2.167,
+    "raw_score": 2.1670000000000003,
+    "base_resource_value": 1.159,
+    "rider_value": 2.318,
+    "breakdown": {
+      "resource_base_physical": 1.159,
+      "resource_doubling_bonus": 1.159,
+      "restriction_tier": "board_state_soft",
+      "guaranteed_base": 1.159,
+      "conditionality_penalty": -0.151
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "board_state_soft",
+    "notes": "1 physical × 1.159 = 1.159 ERT; doubling bonus: +1.159 ERT; conditionality (board_state_soft): -0.151 ERT; resource_base_physical: +1.159 ERT; guaranteed_base: +1.159 ERT"
+  },
+  {
+    "code": "01055",
+    "name": "The Power of Aggression",
+    "cost": 0,
+    "er_efficiency": 2.04,
+    "raw_score": 2.04,
+    "base_resource_value": 1.5,
+    "rider_value": 1.5,
+    "breakdown": {
+      "resource_base_wild": 1.5,
+      "resource_doubling_bonus": 0.75,
+      "restriction_tier": "hand_state",
+      "guaranteed_base": 1.5,
+      "conditionality_penalty": -0.21
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "hand_state",
+    "notes": "1 wild × 1.500 = 1.500 ERT; doubling bonus: +0.750 ERT; conditionality (hand_state): -0.210 ERT; guaranteed_base: +1.500 ERT"
+  },
+  {
+    "code": "01062",
+    "name": "The Power of Justice",
+    "cost": 0,
+    "er_efficiency": 2.04,
+    "raw_score": 2.04,
+    "base_resource_value": 1.5,
+    "rider_value": 1.5,
+    "breakdown": {
+      "resource_base_wild": 1.5,
+      "resource_doubling_bonus": 0.75,
+      "restriction_tier": "hand_state",
+      "guaranteed_base": 1.5,
+      "conditionality_penalty": -0.21
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "hand_state",
+    "notes": "1 wild × 1.500 = 1.500 ERT; doubling bonus: +0.750 ERT; conditionality (hand_state): -0.210 ERT; guaranteed_base: +1.500 ERT"
+  },
+  {
+    "code": "01072",
+    "name": "The Power of Leadership",
+    "cost": 0,
+    "er_efficiency": 2.04,
+    "raw_score": 2.04,
+    "base_resource_value": 1.5,
+    "rider_value": 1.5,
+    "breakdown": {
+      "resource_base_wild": 1.5,
+      "resource_doubling_bonus": 0.75,
+      "restriction_tier": "hand_state",
+      "guaranteed_base": 1.5,
+      "conditionality_penalty": -0.21
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "hand_state",
+    "notes": "1 wild × 1.500 = 1.500 ERT; doubling bonus: +0.750 ERT; conditionality (hand_state): -0.210 ERT; guaranteed_base: +1.500 ERT"
+  },
+  {
+    "code": "01079",
+    "name": "The Power of Protection",
+    "cost": 0,
+    "er_efficiency": 2.04,
+    "raw_score": 2.04,
+    "base_resource_value": 1.5,
+    "rider_value": 1.5,
+    "breakdown": {
+      "resource_base_wild": 1.5,
+      "resource_doubling_bonus": 0.75,
+      "restriction_tier": "hand_state",
+      "guaranteed_base": 1.5,
+      "conditionality_penalty": -0.21
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "hand_state",
+    "notes": "1 wild × 1.500 = 1.500 ERT; doubling bonus: +0.750 ERT; conditionality (hand_state): -0.210 ERT; guaranteed_base: +1.500 ERT"
+  },
+  {
+    "code": "33018",
+    "name": "Effective Leadership",
+    "cost": 0,
+    "er_efficiency": 1.984,
+    "raw_score": 1.984,
+    "base_resource_value": 1.5,
+    "rider_value": 2.02,
+    "breakdown": {
+      "resource_base_wild": 1.5,
+      "ally_stat_boost": 0.52,
+      "restriction_tier": "construction_time",
+      "guaranteed_base": 1.5,
+      "conditionality_penalty": -0.036
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "construction_time",
+    "notes": "1 wild × 1.500 = 1.500 ERT; conditionality (construction_time): -0.036 ERT; ally_stat_boost: +0.520 ERT; guaranteed_base: +1.500 ERT"
+  },
+  {
+    "code": "28019",
+    "name": "Everyday Hero",
+    "cost": 0,
+    "er_efficiency": 1.929,
+    "raw_score": 1.929,
+    "base_resource_value": 1.5,
+    "rider_value": 2.16,
+    "breakdown": {
+      "resource_base_wild": 1.5,
+      "heal": 0.66,
+      "restriction_tier": "board_state_hard",
+      "form_restriction": -0.108,
+      "guaranteed_base": 1.5,
+      "conditionality_penalty": -0.231
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "board_state_hard",
+    "notes": "1 wild × 1.500 = 1.500 ERT; form restriction: -0.108 ERT; conditionality (board_state_hard): -0.231 ERT; heal: +0.660 ERT; guaranteed_base: +1.500 ERT"
+  },
+  {
+    "code": "42022",
+    "name": "The Power of Flight",
+    "cost": 0,
+    "er_efficiency": 1.717,
+    "raw_score": 1.717,
+    "base_resource_value": 1.172,
+    "rider_value": 2.344,
+    "breakdown": {
+      "resource_base_energy": 1.172,
+      "resource_doubling_bonus": 0.586,
+      "restriction_tier": "construction_time",
+      "guaranteed_base": 1.172,
+      "conditionality_penalty": -0.041
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "construction_time",
+    "notes": "1 energy × 1.172 = 1.172 ERT; doubling bonus: +0.586 ERT; conditionality (construction_time): -0.041 ERT; resource_base_energy: +1.172 ERT; guaranteed_base: +1.172 ERT"
+  },
+  {
+    "code": "21018",
+    "name": "Band Together",
+    "cost": 0,
+    "er_efficiency": 1.674,
+    "raw_score": 1.674,
+    "base_resource_value": 0.0,
+    "rider_value": 0.0,
+    "breakdown": {
+      "resource_conditional_bonus": 1.8,
+      "restriction_tier": "construction_time",
+      "guaranteed_base": 0.0,
+      "conditionality_penalty": -0.126
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "construction_time",
+    "notes": "conditional bonus: +1.800 ERT; conditionality (construction_time): -0.126 ERT"
+  },
+  {
+    "code": "40028",
+    "name": "The Power of the Mind",
+    "cost": 0,
+    "er_efficiency": 1.59,
+    "raw_score": 1.5895000000000001,
+    "base_resource_value": 1.169,
+    "rider_value": 2.338,
+    "breakdown": {
+      "resource_base_mental": 1.169,
+      "resource_doubling_bonus": 0.585,
+      "restriction_tier": "hand_state",
+      "guaranteed_base": 1.169,
+      "conditionality_penalty": -0.164
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "hand_state",
+    "notes": "1 mental × 1.169 = 1.169 ERT; doubling bonus: +0.585 ERT; conditionality (hand_state): -0.164 ERT; resource_base_mental: +1.169 ERT; guaranteed_base: +1.169 ERT"
+  },
+  {
+    "code": "21046",
+    "name": "Audacity",
+    "cost": 0,
+    "er_efficiency": 1.582,
+    "raw_score": 1.582,
+    "base_resource_value": 1.5,
+    "rider_value": 1.5,
+    "breakdown": {
+      "resource_base_wild": 1.5,
+      "resource_conditional_bonus": 0.1,
+      "restriction_tier": "board_state",
+      "guaranteed_base": 1.5,
+      "conditionality_penalty": -0.018
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "board_state",
+    "notes": "1 wild × 1.500 = 1.500 ERT; conditional bonus: +0.100 ERT; conditionality (board_state): -0.018 ERT; guaranteed_base: +1.500 ERT"
+  },
+  {
+    "code": "21052",
+    "name": "Determination",
+    "cost": 0,
+    "er_efficiency": 1.582,
+    "raw_score": 1.582,
+    "base_resource_value": 1.5,
+    "rider_value": 1.5,
+    "breakdown": {
+      "resource_base_wild": 1.5,
+      "resource_conditional_bonus": 0.1,
+      "restriction_tier": "board_state",
+      "guaranteed_base": 1.5,
+      "conditionality_penalty": -0.018
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "board_state",
+    "notes": "1 wild × 1.500 = 1.500 ERT; conditional bonus: +0.100 ERT; conditionality (board_state): -0.018 ERT; guaranteed_base: +1.500 ERT"
+  },
+  {
+    "code": "21058",
+    "name": "Innovation",
+    "cost": 0,
+    "er_efficiency": 1.582,
+    "raw_score": 1.582,
+    "base_resource_value": 1.5,
+    "rider_value": 1.5,
+    "breakdown": {
+      "resource_base_wild": 1.5,
+      "resource_conditional_bonus": 0.1,
+      "restriction_tier": "board_state",
+      "guaranteed_base": 1.5,
+      "conditionality_penalty": -0.018
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "board_state",
+    "notes": "1 wild × 1.500 = 1.500 ERT; conditional bonus: +0.100 ERT; conditionality (board_state): -0.018 ERT; guaranteed_base: +1.500 ERT"
+  },
+  {
+    "code": "21064",
+    "name": "Preservation",
+    "cost": 0,
+    "er_efficiency": 1.582,
+    "raw_score": 1.582,
+    "base_resource_value": 1.5,
+    "rider_value": 1.5,
+    "breakdown": {
+      "resource_base_wild": 1.5,
+      "resource_conditional_bonus": 0.1,
+      "restriction_tier": "board_state",
+      "guaranteed_base": 1.5,
+      "conditionality_penalty": -0.018
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "board_state",
+    "notes": "1 wild × 1.500 = 1.500 ERT; conditional bonus: +0.100 ERT; conditionality (board_state): -0.018 ERT; guaranteed_base: +1.500 ERT"
+  },
+  {
+    "code": "34020",
+    "name": "Passion for Justice",
+    "cost": 0,
+    "er_efficiency": 1.5,
+    "raw_score": 1.5,
+    "base_resource_value": 1.5,
+    "rider_value": 1.5,
+    "breakdown": {
+      "resource_base_wild": 1.5,
+      "restriction_tier": "hand_state",
+      "form_restriction": -0.225,
+      "guaranteed_base": 1.5,
+      "conditionality_penalty": -0.0
+    },
+    "restriction_factor": 1.0,
+    "restriction_tier": "hand_state",
+    "notes": "1 wild × 1.500 = 1.500 ERT; form restriction: -0.225 ERT; guaranteed_base: +1.500 ERT"
+  }
+]

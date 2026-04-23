@@ -194,7 +194,7 @@ $env:PYTHONIOENCODING="utf-8"
 ```
 
 **Python**: `.venv\Scripts\python.exe` — never system Python.  
-**LLM config**: Copy `llm_settings.template.json` → `llm_settings.json` and fill in `api_key`. This file is gitignored.
+**LLM config**: Copy `config/llm_settings.template.json` → `config/llm_settings.json` and fill in `api_key`. This file is gitignored.
 
 ---
 
@@ -257,7 +257,7 @@ Passes 0–10 extract structured rules from `data/raw/rules_glossary_v17.json` i
 }
 ```
 
-Copy from `llm_settings.template.json`. The template also lists available models.
+Copy from `config/llm_settings.template.json`. The template also lists available models.
 
 ### Running Individual Passes
 

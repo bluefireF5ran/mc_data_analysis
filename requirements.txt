@@ -45,6 +45,7 @@ prometheus-client>=0.19
 
 # Visualization & Web
 streamlit>=1.30
+plotly>=5.18
 
 # Utilities
 click>=8.1

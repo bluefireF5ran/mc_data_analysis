@@ -2,26 +2,32 @@
   {
     "name": "Stepping Disc",
     "cost": 1.0,
-    "raw_score": 1.327,
+    "raw_score": 2.599,
     "effects": {
-      "ready": 1.327
+      "ready": 1.327,
+      "resource_energy_baseline": 1.0,
+      "resource_energy_bonus": 0.172
     }
   },
   {
     "name": "The Hard Call",
     "cost": 2.0,
-    "raw_score": 4.495,
+    "raw_score": 5.763999999999999,
     "effects": {
-      "damage": 4.495
+      "damage": 4.495,
+      "resource_mental_baseline": 1.0,
+      "resource_mental_bonus": 0.169
     }
   },
   {
     "name": "Concussive Blast",
     "cost": 3.0,
-    "raw_score": 5.818999999999999,
+    "raw_score": 7.177999999999999,
     "effects": {
       "damage": 4.3919999999999995,
-      "ready": 1.327
+      "ready": 1.327,
+      "resource_physical_baseline": 1.0,
+      "resource_physical_bonus": 0.159
     }
   }
 ]
