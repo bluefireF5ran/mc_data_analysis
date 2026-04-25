@@ -582,17 +582,32 @@ class CardEvaluator:
                 else:
                     scaled_val = val
             elif effect_name in ("hero_atk_boost", "hero_thw_boost", "hero_def_boost",
-                                 "hero_rec_boost", "ally_atk_boost", "ally_thw_boost",
-                                 "ally_stat_boost"):
-                # Permanent stat boost (e.g. +1 ATK on Combat Training):
-                # Each point of stats provides value for the card's lifetime.
-                # Per-use value * expected_uses = val_per_turn * lifetime_turns.
+                                 "hero_rec_boost"):
+                # Permanent HERO stat boost (e.g. +1 ATK on Combat Training):
+                # Lasts for the upgrade's entire lifetime.
                 if uses_count > 0:
                     scaled_val = val * uses_count
                 elif parsed.requires_exhaust:
                     scaled_val = val * min(lifetime * 0.5, 4)
                 else:
                     scaled_val = val * lifetime
+            elif effect_name in ("ally_atk_boost", "ally_thw_boost",
+                                 "ally_stat_boost"):
+                # Ally stat boost: scales by ALLY lifetime (~2 turns), not upgrade
+                # lifetime. The upgrade persists but the attached ally dies quickly
+                # (chump block or consequential damage). Over the upgrade's life
+                # you'll attach to multiple allies, but each benefits for ~2 turns.
+                _ally_turns = EXPECTED_LIFETIME["ally"]  # ~2 turns
+                if uses_count > 0:
+                    scaled_val = val * uses_count
+                elif getattr(parsed, "is_team_wide_buff", False):
+                    # Team-wide: applies to all current allies, and you'll play
+                    # new allies over the upgrade's life. Scale by upgrade lifetime
+                    # but at reduced per-turn rate (not all allies attack every turn).
+                    scaled_val = val * min(lifetime * 0.3, 3)
+                else:
+                    # Single-ally attachment: buff lasts only while that ally lives
+                    scaled_val = val * _ally_turns
             elif effect_name == "resource_icons_value":
                 # Floor value when discarded as resource — one-shot, never scaled
                 scaled_val = val
