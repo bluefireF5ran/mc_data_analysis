@@ -325,6 +325,9 @@ class ParsedEffects:
     # Has any meaningful effect
     has_effects: bool = False
 
+    # Temporary ally: discarded at end of round (Professor X, etc.)
+    is_temporary_ally: bool = False
+
     # Static keywords printed on the card (not granted to attacks)
     has_retaliate: int = 0            # Retaliate X on this card (ally/upgrade)
     has_toughness: bool = False       # Toughness keyword on this card
@@ -665,6 +668,10 @@ class CardTextParser:
         if re.search(r'(?:when|after)\b.*?\benters play\b', text_lower):
             parsed.is_enter_play_effect = True
 
+        # ── Temporary ally detection ──
+        if re.search(r'discard (?:him|her|it|this card|this ally) at the end of the round', text_lower):
+            parsed.is_temporary_ally = True
+
         return parsed
 
     def _parse_triggers(self, parsed: ParsedEffects, text: str) -> None:
@@ -802,6 +809,10 @@ class CardTextParser:
             parsed.form_restriction = "hero"
         elif "alter-ego" in text and "hero" not in text:
             parsed.form_restriction = "alter_ego"
+
+        # Combat restriction: "cannot attack minions" reduces ATK value (Drax)
+        if re.search(r"cannot attack minions", text):
+            parsed.damage_per_variable = "no_minion_attack"  # flag for evaluator
 
     def _parse_damage(self, parsed: ParsedEffects, text: str) -> None:
         # PvP Civil War leader attack: "Your X leader attacks the enemy leader."
@@ -1336,6 +1347,14 @@ class CardTextParser:
             parsed.draw_count = val * 2  # Assume 2 allies
             return
 
+        # Draw per resource spent (Moon Girl: "draw 1 card for each [mental] resource")
+        if re.search(r"draw \d+ cards?.*?for each.*?resource", text):
+            match = re.search(r"draw (\d+) card", text)
+            val = int(match.group(1)) if match else 1
+            parsed.draw_count = val * 2  # Assume 2 matching resources on average
+            parsed.draw_is_conditional = False  # Guaranteed on play
+            return
+
         match = self._RE_DRAW.search(text)
         if not match:
             return
@@ -1351,9 +1370,13 @@ class CardTextParser:
         parsed.draw_count = int(match.group(1))
 
         # Conditional draws: "after X happens, draw Y"
-        # NOT triggered by the card's own response/interrupt (e.g. "After you spend this card")
+        # NOT conditional if triggered by the card's own entry (guaranteed on play)
         if "after" in text and not re.search(r"after you spend this card", text):
-            parsed.draw_is_conditional = True
+            if re.search(r"after you play \w+ from your hand", text):
+                # Entry draw (Ironheart, etc.) — guaranteed when you play the card
+                parsed.draw_is_conditional = False
+            else:
+                parsed.draw_is_conditional = True
             if "defeats a side scheme" in text or "side scheme is defeated" in text:
                 parsed.draw_condition = "defeats_side_scheme"
             elif "damages a confused enemy" in text:
@@ -1415,7 +1438,8 @@ class CardTextParser:
 
         # Free ally play from hand (Joining Forces, Sneak Attack)
         if re.search(r"put.*?(?:ally|allies).*?into play from.*?(?:hand|discard)", text) or \
-           re.search(r"choose an ally in your hand.*?put .*?into play", text):
+           re.search(r"choose an ally in your hand.*?put .*?into play", text) or \
+           re.search(r"put (?:him|her|it|them) into play under your control", text):
             # Count how many allies (look for "1 ... ally and 1 ... ally" pattern)
             ally_count = len(re.findall(r"\b1\b.*?ally", text))
             if ally_count < 2:
@@ -1529,6 +1553,14 @@ class CardTextParser:
     def _parse_recursion(self, parsed: ParsedEffects, text: str) -> None:
         has_return = "return" in text or "returns" in text
         has_to_hand = "to your hand" in text or "to their hand" in text
+
+        # Play from discard pile (Lockjaw: "you may play X from your discard pile")
+        if re.search(r"play \w+ from your discard pile", text):
+            parsed.recursion_type = "action"
+            parsed.play_ally_from_discard = True
+            parsed.has_effects = True
+            return
+
         if not has_return and not has_to_hand:
             return
 
@@ -1567,6 +1599,14 @@ class CardTextParser:
                 parsed.cost_reduction_target = "event"
             else:
                 parsed.cost_reduction_target = "any"
+            return
+
+        # Pattern: "reduce the cost to play [this card] by N" (Martinex, Yondu)
+        m = re.search(r"reduce the cost to play \w+ by (\d+)", text)
+        if m:
+            parsed.cost_reduction = int(m.group(1))
+            parsed.cost_reduction_target = "self"
+            parsed.has_effects = True
             return
 
         # Pattern: "reduce the (resource) cost of the next [TYPE] ... by N"
@@ -1697,6 +1737,14 @@ class CardTextParser:
         # "You Got This!" / "Unified Strike": add matching power
         if re.search(r"add .*? matching power", text):
             parsed.basic_power_boost = 2
+
+        # Variable stat boost: "exhaust up to N cards, +1 for each" (Dum Dum Dugan)
+        m = re.search(r"exhaust up to (\d+).*?for each.*?\+(\d+) to that power", text)
+        if m:
+            max_cards = int(m.group(1))
+            per_card = int(m.group(2))
+            # Assume ~2 cards exhausted on average
+            parsed.basic_power_boost = min(per_card * 2, per_card * max_cards)
 
     def _parse_resource_riders(self, parsed: ParsedEffects, text: str) -> None:
         """Detect resource card rider effects.

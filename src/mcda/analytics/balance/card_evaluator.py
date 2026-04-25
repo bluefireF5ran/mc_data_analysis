@@ -246,6 +246,15 @@ class CardEvaluator:
         # 5. Tempo tax
         tempo_tax = self.er_model.apply_tempo_tax("ally", health)
 
+        # 5b. Temporary ally penalty (discarded at end of round)
+        # Reduces block value since ally only survives 1 turn instead of ~2.
+        is_temp = getattr(parsed, "is_temporary_ally", False)
+        if is_temp:
+            # Block value already computed for full HP; reduce by ~50%
+            block_value *= 0.5
+            # Less tempo tax since ally doesn't stay
+            tempo_tax *= 0.5
+
         # Restriction and versatility
         restriction_factor = self.er_model.compute_restriction_factor(
             parsed.trait_restrictions, parsed.form_restriction
