@@ -217,10 +217,28 @@ class ERModel:
         return 0.0
 
     def compute_er_score(self, evaluation: CardEvaluation) -> float:
-        """Compute final ER score: just effect value (no cost penalty deduction)."""
-        # ER_Efficiency = effect_value / (cost + 1)
-        # So raw_score = effect_value
-        return evaluation.effect_value
+        """
+        Compute final ER score from all value components.
+        
+        Previously only used effect_value, ignoring base_stat_value, block_value,
+        cost_penalty, and tempo_tax — all of which were computed and stored
+        but never applied to the final score.
+        
+        Components:
+        - effect_value:    text effects (restriction-adjusted, lifetime-scaled for permanents)
+        - base_stat_value: ATK/THW stat value (per-use for allies, lifetime for upgrades)
+        - block_value:     HP blocking value (allies only, events have partial)
+        - cost_penalty:    power-law cost curve (negative, per type)
+        - tempo_tax:       tempo opportunity cost (negative, per type)
+        - board_slot_cost: board slot opportunity cost (supports only, negative)
+        """
+        score = evaluation.effect_value
+        score += evaluation.base_stat_value
+        score += evaluation.block_value
+        score += evaluation.cost_penalty
+        score += evaluation.tempo_tax
+        score += evaluation.board_slot_cost
+        return score
 
     @staticmethod
     def compute_efficiency(raw_score: float, cost: int) -> float:

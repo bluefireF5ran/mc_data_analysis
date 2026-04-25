@@ -272,10 +272,21 @@ class EffectValuer:
     # Block (ally blocking)
     # ------------------------------------------------------------------
     def value_block(self, health: int) -> float:
-        """Block value for an ally with given health."""
+        """Block value for an ally with given health.
+        
+        Previously returned flat ctx.block regardless of HP. Now scales
+        with HP: higher-HP allies can survive small hits and block
+        multiple times. Each extra HP gives ~15% more blocking flexibility.
+        
+        Examples:
+          HP 1: 1.00x  (dies after one block)
+          HP 3: 1.30x  (avg ally, can survive splash)
+          HP 5: 1.60x  (bulky, multiple blocks possible)
+        """
         if health <= 0:
             return 0.0
-        return self.ctx.block
+        hp_mult = 1.0 + (health - 1) * 0.15
+        return round(self.ctx.block * hp_mult, 3)
 
     # ------------------------------------------------------------------
     # Prevent (defense that prevents damage)
@@ -914,14 +925,13 @@ class EffectValuer:
         if parsed.minion_spawn_type:
             spawn_info = MINION_SPAWN_COSTS.get(parsed.minion_spawn_type)
             if spawn_info:
-                if card_type in ("event", "hero"):
+                if card_type in ("event", "hero", "support", "upgrade"):
                     # Voluntary engagement: the player chose to pull this minion.
                     # Clearance resources (damage to kill it) would have been spent on
                     # the villain anyway — no extra opportunity cost.
                     # The only real cost is the one incoming attack before it dies.
                     cost = spawn_info["threat_per_attack_er"]
                     if parsed.minion_spawn_conditional:
-                        # Only ~25% chance a minion is among the milled cards
                         cost *= INLINE_EFFECT_PARAMS["minion_spawn_conditional_prob"]
                     breakdown["minion_spawn"] = -cost
                 else:
@@ -1357,9 +1367,23 @@ class EffectValuer:
             breakdown["extra_activation"] = max(extra_val, READY_VALUES["unknown"])
 
         # Keyword grants: "gains piercing/overkill/ranged" for an attack.
+        # Value scales with damage dealt: overkill on 8 dmg is worth more than on 2 dmg.
         kw_grants = getattr(parsed, "keyword_grants", [])
         if kw_grants:
-            kw_val = sum(KEYWORD_GRANT_VALUES.get(kw, NICHE_EFFECT_VALUES["keyword_grant_default"]) for kw in kw_grants)
+            # Find the damage amount this keyword applies to
+            total_damage = sum(parsed.damage_amounts) if getattr(parsed, "damage_amounts", None) else 0
+            kw_val = 0.0
+            for kw in kw_grants:
+                base_val = KEYWORD_GRANT_VALUES.get(kw, NICHE_EFFECT_VALUES["keyword_grant_default"])
+                if kw == "overkill" and total_damage > 0:
+                    # Overkill value scales with damage: more damage = more spill potential
+                    # Base 0.5 + 0.1 per 2 damage (e.g., 8 dmg = 0.5 + 0.4 = 0.9)
+                    kw_val += base_val + (total_damage // 2) * 0.1
+                elif kw == "piercing" and total_damage > 0:
+                    # Piercing value scales slightly: bypassing tough on big hits matters more
+                    kw_val += base_val + (total_damage // 4) * 0.05
+                else:
+                    kw_val += base_val
             breakdown["keyword_grants"] = round(kw_val, 3)
 
         # ── Category B new mechanics ────────────────────────────────────
@@ -1402,6 +1426,19 @@ class EffectValuer:
             breakdown["death_prevention"] = round(
                 NICHE_EFFECT_VALUES["death_prevention_base"] * NICHE_EFFECT_VALUES["death_prevention_conditional_mult"], 3
             )
+
+        # ── Multi-effect synergy discount ─────────────────────────────────────
+        # Cards with 3+ distinct effects (jack-of-all-trades) get a small
+        # stacking penalty because each effect is diluted across the card's focus.
+        # From real data analysis: damage+stun+confuse cards (Adaptive Plumage)
+        # score 3.26x cost, suggesting effect bundling is overvalued without
+        # a discount for unfocused design.
+        positive_effects = [k for k, v in breakdown.items() if v > 0]
+        if len(positive_effects) >= 3:
+            # -10% for 3 effects, -15% for 4+, diminishing marginal focus
+            synergy_penalty = 1.0 - min(0.05 * len(positive_effects), 0.20)
+            for key in positive_effects:
+                breakdown[key] = round(breakdown[key] * synergy_penalty, 3)
 
         # ── RULES FIDELITY: Multiplayer restriction keywords ────────────────────
         # Peril: "You cannot use 'help' effects while Peril is active"
@@ -1455,28 +1492,37 @@ class EffectValuer:
 
         # PHASE 2: Multi-effect cost detection for event cards
         # Add self-cost penalties as negative values (reduce net effect value)
-        self_cost_value = 0.0
-        self_cost_name = ""
+        # Each cost type is independent and additive (changed from elif to if)
 
         # Threat loss cost (lose 1 threat)
         if getattr(parsed, "self_threat_cost", 0) > 0:
-            self_cost_value = self.threat_er * getattr(parsed, "self_threat_cost", 0)
-            self_cost_name = "self_threat_cost"
-            breakdown["self_threat_cost"] = round(-self_cost_value, 3)
+            cost_val = self.ctx.threat_er * getattr(parsed, "self_threat_cost", 0)
+            breakdown["self_threat_cost"] = round(-cost_val, 3)
 
         # Discard cost (discard X cards)
-        elif getattr(parsed, "self_discard_cost", 0) > 0:
-            # Discard typically costs ~1 ER per card for event utility
-            self_cost_value = getattr(parsed, "self_discard_cost", 0) * NICHE_EFFECT_VALUES["self_discard_cost_per_card"]
-            self_cost_name = "self_discard_cost"
-            breakdown["self_discard_cost"] = round(-self_cost_value, 3)
+        if getattr(parsed, "self_discard_cost", 0) > 0:
+            cost_val = getattr(parsed, "self_discard_cost", 0) * NICHE_EFFECT_VALUES["self_discard_cost_per_card"]
+            breakdown["self_discard_cost"] = round(-cost_val, 3)
 
         # Sacrifice cost
-        elif getattr(parsed, "self_sacrifice_cost", 0) > 0:
+        if getattr(parsed, "self_sacrifice_cost", 0) > 0:
             sacrifice_val = NICHE_EFFECT_VALUES["self_sacrifice_cost_per_unit"] * getattr(parsed, "self_sacrifice_cost", 0)
-            self_cost_value = sacrifice_val
-            self_cost_name = "self_sacrifice_cost"
             breakdown["self_sacrifice_cost"] = round(-sacrifice_val, 3)
+
+        # Self-damage cost (take damage as part of effect, e.g. Arctic Attack)
+        if getattr(parsed, "self_damage_cost", 0) > 0:
+            # Cost = damage taken * heal_er (ER to heal that damage back)
+            # Discounted by ~20% because players only play these when they have HP to spare
+            damage_taken = getattr(parsed, "self_damage_cost", 0)
+            base_penalty = SELF_DAMAGE_PARAMS["base_penalty"]
+            recovery_factor = max(
+                SELF_DAMAGE_PARAMS["recovery_floor"],
+                1.0 - (self.ctx.hero_recovery - SELF_DAMAGE_PARAMS["recovery_offset"])
+                / SELF_DAMAGE_PARAMS["recovery_divisor"],
+            )
+            adjusted_penalty = base_penalty * recovery_factor
+            cost_val = round(damage_taken * self.ctx.heal_er * adjusted_penalty, 3)
+            breakdown["self_damage_cost"] = -cost_val
 
         return breakdown
 

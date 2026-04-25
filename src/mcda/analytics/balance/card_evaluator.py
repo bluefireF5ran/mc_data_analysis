@@ -20,6 +20,7 @@ from mcda.analytics.core.villain_context import (
 from mcda.analytics.core.mechanic_values import ER_BASELINES, AVG_HERO_STATS, ALLY_AVG_STATS, CARD_EVALUATOR_PARAMS, CARD_EVAL_SCALING, PVP_LEADER_STATS, RESOURCE_VALUES, RESOURCE_COLORS, CONDITIONALITY_TIER_PENALTIES, RESOURCE_CONDITIONALITY
 from mcda.analytics.balance.text_parser import CardTextParser, ParsedEffects
 from mcda.analytics.balance.effect_valuer import EffectValuer
+from mcda.analytics.balance.pool_effect_evaluator import PoolEffectBridge
 from mcda.analytics.mathematical.er_model import (
     CardEvaluation,
     ERModel,
@@ -49,9 +50,11 @@ class CardEvaluator:
         result = evaluator.evaluate_card(card_dict)
     """
 
-    def __init__(self, valuer: EffectValuer, parser: Optional[CardTextParser] = None):
+    def __init__(self, valuer: EffectValuer, parser: Optional[CardTextParser] = None,
+                 pool_bridge: Optional[PoolEffectBridge] = None):
         self.valuer = valuer
         self.parser = parser or CardTextParser()
+        self.pool_bridge = pool_bridge
         self.er_model = ERModel()
         self.base_ctx = valuer.ctx  # Keep reference to base context
 
@@ -105,6 +108,25 @@ class CardEvaluator:
             return self.valuer  # Reuse existing valuer
         else:
             return EffectValuer(ctx)  # Create new valuer with hero context
+
+    def _get_parsed_effects(self, card: dict) -> ParsedEffects:
+        """
+        Get parsed effects for a card, preferring the pool bridge over text parsing.
+        
+        Falls back to regex-based text parsing when:
+        1. No pool bridge is configured
+        2. Card is not found in the pool
+        3. Pool entry has no structured effects
+        """
+        text = str(card.get("text", "") or "")
+        name = str(card.get("name", "") or "")
+
+        if self.pool_bridge:
+            pool_parsed = self.pool_bridge.try_parse_from_pool(name, text)
+            if pool_parsed is not None:
+                return pool_parsed
+
+        return self.parser.parse(text)
 
     @staticmethod
     def _effective_effect_count(breakdown: dict) -> int:
@@ -192,8 +214,7 @@ class CardEvaluator:
         4. Cost penalty: from COST_PENALTIES table
         5. Tempo tax: -0.5 * (health - 1)
         """
-        text = str(card.get("text", "") or "")
-        parsed = self.parser.parse(text)
+        parsed = self._get_parsed_effects(card)
 
         cost = int(_safe_float(card.get("cost", 0)))
         health = int(_safe_float(card.get("health", 0)))
@@ -260,7 +281,7 @@ class CardEvaluator:
         Effects scale with X — stun X enemies, remove threat from X schemes, etc.
         """
         text = str(card.get("text", "") or "")
-        parsed = self.parser.parse(text)
+        parsed = self._get_parsed_effects(card)
 
         cost = int(_safe_float(card.get("cost", 0)))
 
@@ -441,15 +462,24 @@ class CardEvaluator:
         - Gentler cost penalties (amortized)
         """
         text = str(card.get("text", "") or "")
-        parsed = self.parser.parse(text)
+        parsed = self._get_parsed_effects(card)
 
         cost = int(_safe_float(card.get("cost", 0)))
         lifetime = EXPECTED_LIFETIME["upgrade"]
 
-        # Stat bonuses from the card itself
+        # Stat bonuses from the card's raw attack/thwart fields.
+        # These are lifetime-scaled: a +1 ATK upgrade provides value for ~8 turns.
+        # Used ONLY as fallback when hero_atk_boost is NOT in parsed effects
+        # (e.g. cards not in the pool, where the text parser may miss stat boosts).
+        # When parsed effects already have hero_atk_boost, the scaling loop below
+        # will lifetime-scale it, making base_stat_value redundant.
         atk_bonus = _safe_float(card.get("attack", 0))
         thw_bonus = _safe_float(card.get("thwart", 0))
-        base_stat_value = (atk_bonus * ER_BASELINES["damage_er"] + thw_bonus * ER_BASELINES["threat_er"]) * lifetime
+        has_parsed_stat_boost = (parsed.hero_atk_boost > 0 or parsed.hero_thw_boost > 0)
+        base_stat_value = 0.0
+        if not has_parsed_stat_boost and (atk_bonus > 0 or thw_bonus > 0):
+            base_stat_value = (atk_bonus * ER_BASELINES["damage_er"]
+                               + thw_bonus * ER_BASELINES["threat_er"]) * lifetime
 
         # Effect value (recurring over lifetime)
         valuer = self._get_valuer_for_card(card)
@@ -500,20 +530,22 @@ class CardEvaluator:
                 else:
                     scaled_val = val
             elif effect_name == "draw":
-                # Recurring draw
+                # Recurring draw: same scaling as support (passive fire each turn)
+                if uses_count > 0:
+                    scaled_val = val * uses_count
+                elif is_triggered:
+                    scaled_val = val
+                elif parsed.requires_exhaust:
+                    scaled_val = val * min(lifetime * 0.8, 6)
+                else:
+                    scaled_val = val * min(lifetime * 0.6, 4)
+            elif effect_name == "ready":
                 if uses_count > 0:
                     scaled_val = val * uses_count
                 elif is_triggered:
                     scaled_val = val
                 elif parsed.requires_exhaust:
                     scaled_val = val * min(lifetime * 0.5, 4)
-                else:
-                    scaled_val = val
-            elif effect_name == "ready":
-                if uses_count > 0:
-                    scaled_val = val * uses_count
-                elif is_triggered:
-                    scaled_val = val
                 else:
                     scaled_val = val * min(lifetime * 0.4, 3)
             elif effect_name in ("event_damage_boost", "event_threat_boost"):
@@ -537,12 +569,16 @@ class CardEvaluator:
                 else:
                     scaled_val = val
             elif effect_name in ("hero_atk_boost", "hero_thw_boost", "hero_def_boost",
-                                 "ally_atk_boost", "ally_thw_boost"):
-                # Per-attack stat boosts: scale by uses_count if counter-limited
+                                 "hero_rec_boost", "ally_atk_boost", "ally_thw_boost"):
+                # Permanent stat boost (e.g. +1 ATK on Combat Training):
+                # Each point of stats provides value for the card's lifetime.
+                # Per-use value * expected_uses = val_per_turn * lifetime_turns.
                 if uses_count > 0:
                     scaled_val = val * uses_count
+                elif parsed.requires_exhaust:
+                    scaled_val = val * min(lifetime * 0.5, 4)
                 else:
-                    scaled_val = val  # existing: permanent boost valued per-use
+                    scaled_val = val * lifetime
             elif effect_name == "resource_icons_value":
                 # Floor value when discarded as resource — one-shot, never scaled
                 scaled_val = val
@@ -608,7 +644,7 @@ class CardEvaluator:
         - Higher variance in power level
         """
         text = str(card.get("text", "") or "")
-        parsed = self.parser.parse(text)
+        parsed = self._get_parsed_effects(card)
 
         cost = int(_safe_float(card.get("cost", 0)))
         lifetime = EXPECTED_LIFETIME["support"]
@@ -648,9 +684,12 @@ class CardEvaluator:
             elif is_triggered:
                 scaled_val = val  # one-shot triggered effect
             elif parsed.requires_exhaust:
-                scaled_val = val * min(lifetime * 0.5, 3)
+                # Exhaust-to-trigger: usable once per turn, full lifetime
+                scaled_val = val * min(lifetime * 0.8, 6)
             else:
-                scaled_val = val * min(lifetime * 0.3, 2)
+                # Passive/ongoing effects (draw per turn, heal per turn, etc.):
+                # Fire reliably each turn, not just 30% of the time.
+                scaled_val = val * min(lifetime * 0.6, 4)
             effect_value += scaled_val
             scaled_breakdown[effect_name] = round(scaled_val, 3)
 
@@ -723,7 +762,7 @@ class CardEvaluator:
         text = str(card.get("text", "") or "")
         text_lower = text.lower()
         card_name = str(card.get("name", ""))
-        parsed = self.parser.parse(text)
+        parsed = self._get_parsed_effects(card)
 
         breakdown = {}
 
@@ -912,7 +951,7 @@ class CardEvaluator:
             card_type="resource",
             cost=0,
             faction=card.get("faction_code", ""),
-            base_stat_value=base_resource_value,
+            base_stat_value=0.0,  # Resource value is already in effect_value via breakdown
             effect_value=effect_value,
             cost_penalty=0.0,
             restriction_factor=1.0,  # penalties already applied in breakdown
@@ -925,7 +964,7 @@ class CardEvaluator:
     def _evaluate_generic(self, card: dict) -> CardEvaluation:
         """Fallback evaluator for unhandled card types."""
         text = str(card.get("text", "") or "")
-        parsed = self.parser.parse(text)
+        parsed = self._get_parsed_effects(card)
         cost = int(_safe_float(card.get("cost", 0)))
 
         valuer = self._get_valuer_for_card(card)

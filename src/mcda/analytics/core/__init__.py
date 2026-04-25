@@ -9,3 +9,8 @@ from mcda.analytics.core.villain_context import (
     compute_confuse_value,
     compute_tough_value,
 )
+from mcda.analytics.core.improved_mechanic_values import (
+    ImprovedMechanicValues,
+    EffectBaseline,
+    MechanicInteraction,
+)

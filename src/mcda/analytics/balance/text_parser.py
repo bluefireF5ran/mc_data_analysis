@@ -304,6 +304,7 @@ class ParsedEffects:
     self_discard_cost: int = 0        # Discard X cards as part of this effect
     self_sacrifice_cost: int = 0      # Sacrifice X cards as part of this effect
     self_exhaust_cost: int = 0        # Exhaust X characters as part of this effect
+    self_damage_cost: int = 0         # Take X damage as part of this effect
 
     # Hero form conditional bonuses (PHASE 1: Event card improvement)
     hero_form_bonus_type: str = ""      # "angel_ignore_crisis", "archangel_overkill_piercing", etc.
@@ -460,9 +461,15 @@ class CardTextParser:
             parsed.self_sacrifice_cost = 1
             parsed.has_effects = True
 
-        # Detect exhaust patterns for re-attack situations
-        if "exhaust" in text_lower and "ready" in text_lower:
+        # Detect exhaust → ready patterns (pay exhaust for benefit)
+        if re.search(r"exhaust.*?(?:\u2192|->|,|;|to ).*?ready", text_lower):
             parsed.self_exhaust_cost = 1
+            parsed.has_effects = True
+
+        # Detect "take X damage" as self-cost (Arctic Attack, etc.)
+        self_dmg = re.search(r"take\s+(\d+)\s+damage.*?(?:to\s+)?(?:deal|remove)", text_lower)
+        if self_dmg:
+            parsed.self_damage_cost = int(self_dmg.group(1))
             parsed.has_effects = True
 
         # PHASE 2B: Generic split-effect detection for multi-paragraph cards
@@ -497,9 +504,11 @@ class CardTextParser:
             parsed.self_sacrifice_cost = int(1)  # Simple 1-card sacrifice
             parsed.has_effects = True
 
-        # Detect "exhaust" patterns as self-costs for ready-based effects
-        if "exhaust" in text_lower and "ready" in text_lower:
-            parsed.self_exhaust_cost = int(1)  # Exhaust a character
+        # Detect "exhaust → ready" patterns as self-costs (pay exhaust for benefit)
+        # Must have explicit chain indicator (arrow, comma, period) between exhaust and ready
+        # Excludes "ready your hero" alone (readying is benefit, not cost)
+        if re.search(r"exhaust.*?(?:\u2192|->|,|;|to ).*?ready", text_lower):
+            parsed.self_exhaust_cost = int(1)
             parsed.has_effects = True
 
         if "use your atk instead of your def" in text_lower:
@@ -691,15 +700,22 @@ class CardTextParser:
 
         # Detect sacrifice patterns as self-costs
         if "sacrifice" in text and "?" in text:
-            parsed.self_sacrifice_cost = True
+            # Try to parse exact count; default 1
+            sacrifice_count_match = re.search(r"sacrifice\s+(\d+)", text, re.IGNORECASE)
+            parsed.self_sacrifice_cost = int(sacrifice_count_match.group(1)) if sacrifice_count_match else 1
 
-        # Detect "ready your hero" followed by effect as self-exhaust cost
-        # (like Concussive Blast: Ready hero → deal damage)
-        if "ready your hero" in text:
-            # Check if there's a damage/threat removal effect after
-            effect_pattern = r"(deal|remove|take).*?(?:damage|threat)"
-            if re.search(effect_pattern, text, re.IGNORECASE):
-                parsed.self_exhaust_cost = True
+        # Detect "take X damage" patterns as self-costs (Arctic Attack, In Harm's Way)
+        self_dmg_match = re.search(r"take\s+(\d+)\s+damage", text, re.IGNORECASE)
+        if self_dmg_match:
+            # Only count if it's followed by a benefit (deal damage, remove threat)
+            benefit_pattern = r"(?:(?:take\s+\d+\s+damage).*?(?:to\s+)?(?:deal|remove|heal))"
+            if re.search(benefit_pattern, text, re.IGNORECASE):
+                parsed.self_damage_cost = int(self_dmg_match.group(1))
+
+        # Detect "take X" (short form for damage taken as cost, e.g. Maximum Effort)
+        # This also handles "Take any amount of damage" patterns
+        if re.search(r"take\s+(?:any\s+)?(?:amount\s+of\s+)?damage", text, re.IGNORECASE):
+            parsed.has_effects = True
 
     def _parse_restrictions(self, parsed: ParsedEffects,
                             text_orig: str, text: str) -> None:

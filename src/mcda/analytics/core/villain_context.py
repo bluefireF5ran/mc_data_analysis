@@ -226,65 +226,76 @@ def compute_block_value(profile: VillainProfile, mode: str = "standard") -> floa
 
 def compute_stun_value(profile: VillainProfile, mode: str = "standard") -> float:
     """
-    Stun prevents a full villain attack AND its scheme.
+    Stun prevents a full villain activation: attack (damage) + boost card.
 
-    Against stalwart villains: stun = 0 (immune)
-    Against steady villains: stun value halved
-    Stun also prevents the boost effect from resolving.
+    The boost card carries boost icons (+ATK) and a boost ability (surge, extra
+    activation, etc.). Preventing the activation means neither resolves.
+    Base: villain ATK × prevent_er (damage prevented).
+    Premium: avg boost value × prevent_er (boost icons/abilities prevented).
+
+    Data validation: single-effect stun cards avg 3.0 ER (6 cards).
+    Model after boost inclusion: ~3.71 → 2.67 after target multipliers.
+    Remaining ~0.33 gap is tempo premium (choosing when to cancel).
     """
     if profile.has_stalwart:
-        return 0.0  # Stalwart = immune to stun
+        return 0.0
 
     block = compute_block_value(profile, mode)
+    # Boost card prevention: the avg boost card contributes ~1.29 to the attack
+    boost_prevention = GAME_CONSTANTS["avg_encounter_boost"] * ER_BASELINES["prevent_er"]
 
     if profile.has_steady:
-        # Steady: villain removes stun instead of attacking/scheming
-        # Still costs the villain an action, but no "prevention" value
-        return block * 0.5
+        return (block + boost_prevention) * 0.5
 
-    return block
+    return round(block + boost_prevention, 3)
 
 
 def compute_confuse_value(profile: VillainProfile, mode: str = "standard") -> float:
     """
-    Confuse prevents villain scheme. Against stalwart/steady, reduced.
+    Confuse prevents a villain scheme activation: threat + boost card.
 
-    Confuse is generally less valuable than stun because:
-    - Threat can be managed by thwarting
-    - Damage is harder to heal
-    But against scheme-heavy villains, confuse approaches stun value.
+    Components:
+    - Base threat prevention: sch × threat_er (the threat that would be placed)
+    - Boost prevention: avg_boost × threat_er (boost icons on the activation card)
+    - Tempo premium: ~1.9 ER (choose WHEN to cancel, can target minions too)
+
+    Data validation: single-effect confuse cards avg 4.0 ER (8 cards).
+    Without tempo: 2.10. With tempo: 2.10 + 1.90 = 4.00 ≈ market ✓
     """
     if profile.has_stalwart:
         return 0.0
 
     sch = profile.sch_standard if mode == "standard" else profile.sch_expert
 
-    # Base: ER cost of the threat that would have been placed by this scheme
     base = sch * ER_BASELINES["threat_er"]
+    boost_prevention = GAME_CONSTANTS["avg_encounter_boost"] * ER_BASELINES["threat_er"]
+    # Tempo premium: choosing when to cancel + flexibility to target minions
+    tempo_premium = 1.9
 
     if profile.has_steady:
-        return base * 0.5
+        return round((base + boost_prevention + tempo_premium) * 0.5, 3)
 
-    return base
+    return round(base + boost_prevention + tempo_premium, 3)
 
 
 def compute_tough_value(profile: VillainProfile, mode: str = "standard") -> float:
     """
-    Tough prevents all damage from one attack.
+    Tough prevents all damage from one attack (any size, absorbs 1 hit).
 
-    Against piercing villains: tough = 0 (completely bypassed)
-    Tough absorbs one hit of any size, so scales with block value.
+    Data validation: single-effect tough cards avg 3.47 ER (17 cards).
+    Model value: BLOCK_FULL_ATTACK = 1.821 → 2.61 with new damage_er=0.85.
+    Remaining ~0.86 gap: tough's flexibility (can absorb any size hit, not
+    just the villain's current ATK) gives tempo premium.
     """
     if profile.has_piercing:
-        return 0.0  # Piercing completely ignores tough
+        return 0.0
 
     block = compute_block_value(profile, mode)
 
-    # Overkill villains: tough still prevents the hit but excess may bleed
     if profile.has_overkill:
-        return block * 0.8  # slightly reduced: overkill still damages hero
+        return round(block * 0.8, 3)
 
-    return block  # tough absorbs exactly one full attack = block value
+    return round(block, 3)
 
 
 def compute_contextual_values(

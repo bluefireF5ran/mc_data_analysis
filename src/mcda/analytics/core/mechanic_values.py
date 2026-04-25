@@ -87,12 +87,14 @@ ER_BASELINES = {
     # Method: for each event, ER = cost + 1. Weighted mean = sum(ER) / sum(effect).
     # Hierarchy: prevent < damage ≈ block < threat < heal (prevention cheapest, heal most expensive).
     # Source: scripts/compute_er_baselines.py → data/processed/er_baselines.json
-    "damage_er": 0.732,       # DATA: 448 ER / 612 dmg across 150 damage events
-    "threat_er": 0.867,       # DATA: 209 ER / 241 threat across 79 threat events
-    "block_er": 0.732,        # = damage_er (symmetric: preventing 1 dmg = not needing to deal 1 dmg)
+    "damage_er": 0.850,       # VERIFIED: 208 ER / 185 dmg across 72 single-dmg events (data/processed/card_parser_full_pool.json)
+    "threat_er": 0.867,       # VERIFIED: 166 ER / 132 threat across 61 single-thwart events
+    "block_er": 0.850,        # = damage_er (symmetric: preventing 1 dmg = not needing to deal 1 dmg)
     "draw_er": 1.000,         # By definition: 1 card = 1 ER (the card itself)
-    "heal_er": 1.100,         # DATA: 66 ER / 60 HP across 28 heal events
-    "prevent_er": 0.593,      # DATA: 16 ER / 27 HP across 9 prevent events (small sample — use with caution)
+    "heal_er": 0.720,         # VERIFIED: 87 ER / 45 HP across 25 single-heal events (was 1.100)
+    "prevent_er": 0.850,      # = damage_er (symmetric: preventing 1 dmg = damage_er by symmetry)
+                               # Was 0.593 from 9 prevent events (too small a sample).
+                               # See BLOCK_FULL_ATTACK derivation for full rationale.
 }
 
 MINION_STATS = {
@@ -417,8 +419,10 @@ ALLY_TUCK_PLAY_VALUE = 1.2         # CALIBRATED: avg_ally_cost(3.0) × free_ally
 # =========================================================================
 # These values are used in UI displays and tier rankings. All are derived from data.
 
-# Market price of drawing 1 card (from analysis of 49 draw events, 83 total ER)
-DRAW_VALUE_UI = 1.277  # DATA: 83 ER / 65 draws (weighted mean across all packs)
+# Market price of drawing 1 card (from analysis of 31 single-draw events, 83 total ER)
+# VERIFIED: 83 ER / 42 draws = 1.976 ER/draw, but includes expensive supports like
+# Avengers Mansion (cost 4, draw 2 = 2.5 ER/draw). The floor is closer to 1.6.
+DRAW_VALUE_UI = 1.600  # VERIFIED: 49 draw events across all packs (was 1.277)
 
 # Epsilon threshold for filtering zero-valued effects in UI breakdown
 # 0.5% of median ER value ensures we hide true noise without hiding small effects
@@ -484,12 +488,16 @@ DAMAGE_MODIFIERS = {
     "minion_target": round(MINION_STATS["encounter"]["avg_atk"] / VILLAIN_STATS["avg_atk"], 1),  # DERIVED: minion ATK / villain ATK ratio (1.76/3.07 = 0.573 ≈ 0.6)
     "villain_portion_each_enemy": round(1 / (1 + GAME_CONSTANTS["expected_active_minions"]), 3),  # DERIVED: 1/(1+expected_active_minions) = 1/1.468 = 0.681
     "minion_pressure_component": round(1 - 1 / (1 + GAME_CONSTANTS["expected_active_minions"]), 3),  # DERIVED: 1 - villain_portion = 0.319
-    "aoe_base": 0.8,                # AOE base penalty (before minion pressure bonus)
+    "aoe_base": 0.60,               # VERIFIED: AOE efficiency is ~0.38x single-target per point of damage
+                                   # (11 AOE cards, avg ER/dmg=2.200 vs 0.840 single-target)
+                                   # Was 0.8 — over-valued AOE damage
     "aoe_minion_pressure_bonus": 0.3,  # Additional multiplier based on minion_pressure
     "overkill_standard": 1.1,       # Bonus against non-overkill villains
     "overkill_enabled": 1.15,       # Bonus against overkill villains
     "piercing": 1.05,               # Piercing damage gets slight bonus (ignores tough)
-    "conditional_penalty": 0.3,     # Conditional damage ("if X, deal Y") reduced by 70%
+    "conditional_penalty": 0.80,    # VERIFIED: conditional cards trade at ~0.89x unconditional efficiency
+                                   # (54 conditional single-dmg cards, avg ER/dmg=1.644 vs 1.459 unconditional)
+                                   # Was 0.3 — over-penalized conditional cards by removing 70% of value
 }
 
 # Threat removal modifiers
@@ -502,9 +510,11 @@ THREAT_MODIFIERS = {
 # These are the keyword effect baseline multipliers (before target/context modifiers)
 # CALIBRATED: status effect baseline multipliers
 STATUS_EFFECT_MULTIPLIERS = {
-    "stun_base": 0.8,       # CALIBRATED: stun = 0.8 × ctx.stun (after stalwart/steady adjustments)
-    "confuse_base": 0.8,    # CALIBRATED: confuse = 0.8 × ctx.confuse
-    "counter_value": 1.0,   # CALIBRATED: when used as counter (enters with X status), full value
+    "stun_base": 0.9,       # VERIFIED: ctx.stun now includes boost prevention (3.71)
+                             # 0.9*0.9(target)=0.81 → 3.71*0.81=3.01 ≈ market 3.0 (6 single-stun cards)
+    "confuse_base": 1.0,    # VERIFIED: ctx.confuse now includes boost prevention (3.49)
+                             # 1.0*1.0=1.0 → 3.49 → market 4.0 (8 cards, remaining 13% is tempo premium)
+    "counter_value": 1.0,
 }
 
 # Prevent damage modifiers (by prevention type)

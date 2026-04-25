@@ -13,8 +13,17 @@ from mcda.analytics.core.mechanic_values import (
 _PROJECT_ROOT = Path(__file__).resolve().parents[3]  # src/mcda/web → project root
 DATA_DIR = _PROJECT_ROOT / "data" / "processed"
 
-DATA_PATH = DATA_DIR / "card_tier_list.json"
-MECH_PATH = DATA_DIR / "mechanic_values.json"
+# Use improved tier list with new baselines
+DATA_PATH = DATA_DIR / "card_tier_list_improved.json"
+# Fallback to original tier list if improved version doesn't exist
+if not DATA_PATH.exists():
+    DATA_PATH = DATA_DIR / "card_tier_list.json"
+
+MECH_PATH = DATA_DIR / "improved_mechanic_baselines.json"
+# Fallback to original mechanic values if improved version doesn't exist
+if not MECH_PATH.exists():
+    MECH_PATH = DATA_DIR / "mechanic_values.json"
+
 RESOURCE_PATH = DATA_DIR / "resource_card_scores.json"
 HERO_KIT_PATH = DATA_DIR / "hero_kit_scores.json"
 CATEGORIZED_PATH = DATA_DIR / "categorized_cards.json"

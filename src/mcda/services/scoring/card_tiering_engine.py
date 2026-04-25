@@ -24,6 +24,7 @@ from mcda.analytics.core.mechanic_values import TIER_THRESHOLDS
 from mcda.analytics.balance.text_parser import CardTextParser
 from mcda.analytics.balance.effect_valuer import EffectValuer
 from mcda.analytics.balance.card_evaluator import CardEvaluator
+from mcda.analytics.balance.pool_effect_evaluator import PoolEffectBridge
 from mcda.analytics.mathematical.er_model import CardEvaluation
 
 PLAYER_TYPES = ["ally", "event", "upgrade", "support", "resource", "player_side_scheme"]
@@ -313,11 +314,12 @@ def main():
         if rec and not pd.isna(rec):
             hero_recovery_lookup[sc] = int(rec)
 
-    print("Building universal evaluator...")
+    print("Building universal evaluator with pool bridge...")
     ctx = build_universal_context()
     parser = CardTextParser()
     valuer = EffectValuer(ctx)
-    evaluator = CardEvaluator(valuer, parser)
+    pool_bridge = PoolEffectBridge()
+    evaluator = CardEvaluator(valuer, parser, pool_bridge=pool_bridge)
 
     print("Evaluating cards...")
     results = evaluate_all(evaluator, df, hero_atk_lookup, hero_thw_lookup, hero_def_lookup, hero_recovery_lookup,

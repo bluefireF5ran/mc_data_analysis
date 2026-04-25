@@ -1,7 +1,8 @@
 # gen_regression_fixtures.py
 # Run once to regenerate fixtures for test_er_model_regression.py
 # Usage: python -m scripts.diagnostics.gen_regression_fixtures
-import json, math, pandas as pd
+import sys, json, math, pandas as pd
+sys.path.insert(0, "src")
 from mcda.analytics.core.universal_context import build_universal_context
 from mcda.analytics.core.villain_context import ContextualValues
 from mcda.analytics.balance.text_parser import CardTextParser
