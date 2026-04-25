@@ -204,7 +204,7 @@ $env:PYTHONIOENCODING="utf-8"
 |------|-------|
 | **Python** | `.venv\Scripts\python.exe` (Windows venv; Python 3.14.3) |
 | **Run tests** | `.venv\Scripts\python.exe -m pytest tests/ --tb=short -q` |
-| **Baseline** | 97 passed, 14 skipped |
+| **Baseline** | 186 passed, 3 skipped |
 | **Run scripts** | `python -m scripts.<subpackage>.<name>` from project root |
 | **Encoding** | Always set `$env:PYTHONIOENCODING="utf-8"` before LLM passes |
 | **Project root** | `F:\Personal_Fran\Juegos\Mesa\Marvel_Champions\mc_research_platform\mc_data_analysis` |
@@ -352,6 +352,11 @@ Every constant has a provenance label in comments:
 
 Private scalars prefixed `_` hold intermediates. Section dicts (`VILLAIN_STATS`, `ER_BASELINES`, `GAME_CONSTANTS`, etc.) are the public API.
 
+### Key Sections Added
+
+- **PLAYER_KEYWORD_VALUES**: Static keyword valuations for Retaliate X, Toughness, and Ranged on player cards
+- **CONDITION_TIERS**: 5-tier condition penalty system (guaranteed/easy/moderate/hard/hero_lock)
+
 ---
 
 ## Compute Pipeline Scripts
@@ -383,7 +388,7 @@ Private scalars prefixed `_` hold intermediates. Section dicts (`VILLAIN_STATS`,
 ## Tests
 
 ```
-tests/unit/        ← 12 test files (mechanic constants, card eval, patterns, pool bridge)
+tests/unit/        ← 13 test files (mechanic constants, card eval, patterns, pool bridge, model improvements)
 tests/regression/  ← 21 card score regression tests (regression_fixtures.json)
 tests/integration/ ← Integration + rules KB tests (test_rules_kb.py)
 ```

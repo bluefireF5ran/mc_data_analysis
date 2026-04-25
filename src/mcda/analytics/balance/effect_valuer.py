@@ -21,6 +21,7 @@ from mcda.analytics.core.mechanic_values import (
     COST_EFFECT_MULTIPLIERS, EFFECT_CALCULATION_CONSTANTS, NICHE_EFFECT_VALUES,
     RULES_FIDELITY_PENALTIES,
     KEYWORD_GRANT_VALUES,
+    PLAYER_KEYWORD_VALUES,
     ATTACK_TO_SCHEME_REDIRECT_ER,
     MINION_CONTROL_VALUE,
     CONSEQ_PREVENT_VALUE,
@@ -966,12 +967,16 @@ class EffectValuer:
             breakdown["event_threat_boost"] = round(boost_val, 3)
 
         # Resource card rider effects
-        # Ally stat boost: only one action per turn (atk OR thwart), so take
-        # the higher value. Reduced by 0.6 for conditional + temporary nature.
+        # Ally stat boost: both ATK and THW provide value.
+        # Reduced by ally_stat_boost_mult for conditional/attachment nature.
+        # Team-wide buffs ("each ally gets +1 ATK") scale by expected ally count.
         if parsed.ally_atk_boost > 0 or parsed.ally_thw_boost > 0:
             atk_val = parsed.ally_atk_boost * self.ctx.damage_er
             thw_val = parsed.ally_thw_boost * self.ctx.threat_er
-            boost_val = max(atk_val, thw_val) * INLINE_EFFECT_PARAMS["ally_stat_boost_mult"]
+            boost_val = (atk_val + thw_val) * INLINE_EFFECT_PARAMS["ally_stat_boost_mult"]
+            if getattr(parsed, "is_team_wide_buff", False):
+                # Buffs all allies simultaneously (e.g., Boot Camp, Command Team)
+                boost_val *= INLINE_EFFECT_PARAMS["team_wide_ally_multiplier"]
             breakdown["ally_stat_boost"] = round(boost_val, 3)
 
         # Technique resolve (Lethal Intent): resolve X technique specials.
@@ -1385,6 +1390,20 @@ class EffectValuer:
                 else:
                     kw_val += base_val
             breakdown["keyword_grants"] = round(kw_val, 3)
+
+        # ── Player-side static keywords ─────────────────────────────────
+        # Retaliate X on this card (ally/upgrade): deals X damage back when attacked
+        if getattr(parsed, "has_retaliate", 0) > 0:
+            breakdown["retaliate_passive"] = round(
+                parsed.has_retaliate * PLAYER_KEYWORD_VALUES["retaliate_per_point"], 3)
+
+        # Toughness keyword: free tough status card on entry
+        if getattr(parsed, "has_toughness", False):
+            breakdown["toughness_passive"] = PLAYER_KEYWORD_VALUES["toughness"]
+
+        # Ranged keyword: avoids retaliate damage
+        if getattr(parsed, "has_ranged", False):
+            breakdown["ranged_passive"] = PLAYER_KEYWORD_VALUES["ranged"]
 
         # ── Category B new mechanics ────────────────────────────────────
         # B1: REC boost (+N REC to hero)

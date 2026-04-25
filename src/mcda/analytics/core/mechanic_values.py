@@ -573,6 +573,28 @@ KEYWORD_GRANT_VALUES = {
     "ranged": 0.3,     # CALIBRATED: avoids retaliate damage (situational)
 }
 
+# Section G2: Player-Side Static Keyword Values
+# DERIVED: values for keywords printed ON player cards (allies, upgrades).
+# These are separate from KEYWORD_GRANT_VALUES (which value granting keywords to attacks).
+PLAYER_KEYWORD_VALUES = {
+    "retaliate_per_point": round(
+        MINION_STATS["avg_retaliate_amount"] * ER_BASELINES["damage_er"] * 0.5, 3
+    ),  # DERIVED: same formula as encounter retaliate value
+    # Unit: ER per point of Retaliate X. Ally expected to be attacked ~0.5 times per turn.
+    "toughness": None,  # DERIVED at module load (needs TOUGH_VALUE, defined later)
+    "ranged": round(KEYWORD_GRANT_VALUES["ranged"], 3),  # DERIVED: reuse grant value
+}
+
+# Section G3: Condition Tier Penalties
+# CALIBRATED: multipliers for how often a conditional effect actually fires.
+CONDITION_TIERS = {
+    "guaranteed": 1.0,   # Unconditional — always active
+    "easy":      0.85,   # Player controls via deckbuilding (e.g., "if you control a [[Leadership]] card")
+    "moderate":  0.65,   # Game-state dependent (e.g., "if you defeated a minion this round")
+    "hard":      0.40,   # Requires specific game state (e.g., "if villain stage is III")
+    "hero_lock": 0.30,   # Requires specific hero identity (e.g., "if your identity is Spider-Man")
+}
+
 # Recursion (return to hand) values by type
 # CALIBRATED: recursion timing values
 RECURSION_VALUES = {
@@ -686,6 +708,7 @@ INLINE_EFFECT_PARAMS = {
     "cost_reduction_trait": 0.85,         # DATA: 85.0% of player cards have ≥1 named trait (scripts/compute_6b_values.py)
     "minion_synergy_bonus": 0.7,          # DERIVED: synergy_value(2.9) × trigger_prob(0.25)
     "ally_stat_boost_mult": 0.6,          # CALIBRATED: ally stat boost: conditional + temporary reduction
+    "team_wide_ally_multiplier": 2.0,     # CALIBRATED: "each ally" buffs apply to ~2 allies on average
     "per_technique_damage": 4,            # DATA: median technique card damage = 4 (scripts/compute_6b_values.py)
     "exhaust_resource_net": 0.5,          # CALIBRATED: net resource value from exhausting a card
     "all_purpose_counter_value": 0.5,     # CALIBRATED: all-purpose counter (SHIELD supports)
@@ -1014,6 +1037,9 @@ STUN_VALUE = VILLAIN_STATS["avg_atk"] * ER_BASELINES["prevent_er"] * STUN_KEYWOR
 CONFUSE_VALUE = VILLAIN_STATS["avg_sch"] * ER_BASELINES["threat_er"] * CONFUSE_KEYWORD_FACTOR  # DERIVED: avg_sch * threat_er * keyword_factor
 TOUGH_VALUE = VILLAIN_STATS["avg_atk"] * ER_BASELINES["prevent_er"] * TOUGH_PIERCING_FACTOR  # DERIVED: avg_atk * prevent_er * piercing_factor
 PIERCING_COUNTER_VALUE = TOUGH_VALUE  # DERIVED: = tough_value; piercing negates tough
+
+# Fill in toughness value for PLAYER_KEYWORD_VALUES (defined earlier, before TOUGH_VALUE was available)
+PLAYER_KEYWORD_VALUES["toughness"] = round(TOUGH_VALUE, 3)
 
 # Minion-targeted status effects (same formula, minion stats)
 STUN_MINION_VALUE = MINION_STATS["encounter"]["avg_atk"] * ER_BASELINES["prevent_er"]  # DERIVED: minion_avg_atk * prevent_er

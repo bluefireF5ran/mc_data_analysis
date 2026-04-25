@@ -17,7 +17,7 @@ from mcda.analytics.core.villain_context import (
     ContextualValues,
     VillainProfile,
 )
-from mcda.analytics.core.mechanic_values import ER_BASELINES, AVG_HERO_STATS, ALLY_AVG_STATS, CARD_EVALUATOR_PARAMS, CARD_EVAL_SCALING, PVP_LEADER_STATS, RESOURCE_VALUES, RESOURCE_COLORS, CONDITIONALITY_TIER_PENALTIES, RESOURCE_CONDITIONALITY
+from mcda.analytics.core.mechanic_values import ER_BASELINES, AVG_HERO_STATS, ALLY_AVG_STATS, CARD_EVALUATOR_PARAMS, CARD_EVAL_SCALING, PVP_LEADER_STATS, RESOURCE_VALUES, RESOURCE_COLORS, CONDITIONALITY_TIER_PENALTIES, RESOURCE_CONDITIONALITY, CONDITION_TIERS
 from mcda.analytics.balance.text_parser import CardTextParser, ParsedEffects
 from mcda.analytics.balance.effect_valuer import EffectValuer
 from mcda.analytics.balance.pool_effect_evaluator import PoolEffectBridge
@@ -234,6 +234,12 @@ class CardEvaluator:
 
         effect_value = sum(breakdown.values())
 
+        # Apply condition tier penalty
+        condition_factor = CONDITION_TIERS.get(parsed.condition_tier, 1.0)
+        if condition_factor < 1.0:
+            effect_value *= condition_factor
+            breakdown["condition_tier_penalty"] = round(condition_factor, 3)
+
         # 4. Cost penalty
         cost_penalty = self.er_model.apply_cost_penalty(cost, "ally")
 
@@ -412,6 +418,12 @@ class CardEvaluator:
 
         effect_value = sum(breakdown.values())
 
+        # Apply condition tier penalty
+        condition_factor = CONDITION_TIERS.get(parsed.condition_tier, 1.0)
+        if condition_factor < 1.0:
+            effect_value *= condition_factor
+            breakdown["condition_tier_penalty"] = round(condition_factor, 3)
+
         # Check if this is a defense event (provides block)
         block_value = 0.0
         if parsed.tough_count > 0 or "prevent" in text.lower():
@@ -496,7 +508,8 @@ class CardEvaluator:
         # Differentiate between one-shot and recurring effects
         # Key insight: interrupt/response effects ("When X, do Y") fire once
         # per trigger event, not every turn. They should NOT be lifetime-scaled.
-        is_triggered = parsed.is_interrupt or parsed.is_response or parsed.is_forced_response
+        is_triggered = (parsed.is_interrupt or parsed.is_response
+                        or parsed.is_forced_response or parsed.is_enter_play_effect)
 
         # Counter-limited cards ("Uses (N counters)"): total uses are finite.
         # Scale ALL scaleable effects by uses_count instead of lifetime × factor.
@@ -569,7 +582,8 @@ class CardEvaluator:
                 else:
                     scaled_val = val
             elif effect_name in ("hero_atk_boost", "hero_thw_boost", "hero_def_boost",
-                                 "hero_rec_boost", "ally_atk_boost", "ally_thw_boost"):
+                                 "hero_rec_boost", "ally_atk_boost", "ally_thw_boost",
+                                 "ally_stat_boost"):
                 # Permanent stat boost (e.g. +1 ATK on Combat Training):
                 # Each point of stats provides value for the card's lifetime.
                 # Per-use value * expected_uses = val_per_turn * lifetime_turns.
@@ -590,18 +604,56 @@ class CardEvaluator:
                 # Per-type resource floor values (wild/mental/energy/physical) — one-shot, never scaled
                 scaled_val = val
             else:
-                # Search, scout, spend_cost, cancel_treachery, etc.
-                if uses_count > 0:
-                    # Counter-limited: scale finite-use effects (cancel treachery × 3, etc.)
-                    _scaleable = ("search", "cancel", "heal", "recursion", "spend_cost")
+                # ── Previously unscaled effects ──
+                # Many recurring effects fell through here with no lifetime multiplier.
+
+                # PERMANENT effects: active for the card's entire lifetime.
+                # hp_boost, hand_size_increase, ally_limit_increase are always-on.
+                _permanent = ("hp_boost", "hand_size_increase", "ally_limit_increase")
+                if effect_name in _permanent:
+                    scaled_val = val * lifetime
+
+                # EXHAUST-TRIGGERED effects: usable once per turn via exhaust.
+                # Covers: search, scout, cost_reduction, defeat_minion,
+                # cancel_treachery/attack/boost, extra_activation, minion_lockdown,
+                # minion_control, keyword_grants, retaliate_passive, discard_protection,
+                # heal (recurring), recursion (recurring).
+                elif parsed.requires_exhaust:
+                    if uses_count > 0:
+                        scaled_val = val * uses_count
+                    else:
+                        scaled_val = val * min(lifetime * 0.5, 4)
+
+                # PASSIVE/ONGOING effects: fire reliably but not every turn.
+                # threat_threshold_increase persists on a scheme; search/scout
+                # on non-exhaust triggers fire occasionally.
+                elif effect_name in ("threat_threshold_increase",
+                                     "minion_lockdown", "minion_control"):
+                    scaled_val = val * min(lifetime * 0.4, 3)
+
+                # Counter-limited: scale finite-use effects.
+                elif uses_count > 0:
+                    _scaleable = ("search", "cancel", "heal", "recursion",
+                                  "spend_cost", "scout", "defeat_minion",
+                                  "extra_activation")
                     if any(effect_name.startswith(p) for p in _scaleable):
                         scaled_val = val * uses_count
                     else:
                         scaled_val = val
+
+                # ONE-SHOT / triggered effects: no scaling.
+                # Includes: structural_utility, cancel_* (event-triggered),
+                # move_threat, move_damage, death_prevention, etc.
                 else:
                     scaled_val = val
             effect_value += scaled_val
             scaled_breakdown[effect_name] = round(scaled_val, 3)
+
+        # Apply condition tier penalty (after scaling)
+        condition_factor = CONDITION_TIERS.get(parsed.condition_tier, 1.0)
+        if condition_factor < 1.0:
+            effect_value *= condition_factor
+            breakdown["condition_tier_penalty"] = round(condition_factor, 3)
 
         # Cost penalty (gentler for upgrades)
         cost_penalty = self.er_model.apply_cost_penalty(cost, "upgrade")
@@ -665,7 +717,8 @@ class CardEvaluator:
 
         effect_value = 0.0
         scaled_breakdown = {}
-        is_triggered = parsed.is_interrupt or parsed.is_response or parsed.is_forced_response
+        is_triggered = (parsed.is_interrupt or parsed.is_response
+                        or parsed.is_forced_response or parsed.is_enter_play_effect)
         uses_count = parsed.uses_count
         for effect_name, val in breakdown.items():
             if effect_name == "resource_icons_value":
@@ -683,6 +736,10 @@ class CardEvaluator:
                 scaled_val = val * uses_count
             elif is_triggered:
                 scaled_val = val  # one-shot triggered effect
+            elif effect_name in ("hp_boost", "hand_size_increase",
+                                 "ally_limit_increase"):
+                # PERMANENT: always-on for the card's entire lifetime
+                scaled_val = val * lifetime
             elif parsed.requires_exhaust:
                 # Exhaust-to-trigger: usable once per turn, full lifetime
                 scaled_val = val * min(lifetime * 0.8, 6)
@@ -692,6 +749,12 @@ class CardEvaluator:
                 scaled_val = val * min(lifetime * 0.6, 4)
             effect_value += scaled_val
             scaled_breakdown[effect_name] = round(scaled_val, 3)
+
+        # Apply condition tier penalty (after scaling)
+        condition_factor = CONDITION_TIERS.get(parsed.condition_tier, 1.0)
+        if condition_factor < 1.0:
+            effect_value *= condition_factor
+            breakdown["condition_tier_penalty"] = round(condition_factor, 3)
 
         # Cost penalty
         cost_penalty = self.er_model.apply_cost_penalty(cost, "support")
@@ -974,6 +1037,12 @@ class CardEvaluator:
         breakdown.update(self._compute_resource_icons_value(card))
 
         effect_value = sum(breakdown.values())
+
+        # Apply condition tier penalty
+        condition_factor = CONDITION_TIERS.get(parsed.condition_tier, 1.0)
+        if condition_factor < 1.0:
+            effect_value *= condition_factor
+            breakdown["condition_tier_penalty"] = round(condition_factor, 3)
 
         cost_penalty = self.er_model.apply_cost_penalty(cost, "event")
 

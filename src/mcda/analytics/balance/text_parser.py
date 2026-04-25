@@ -325,9 +325,45 @@ class ParsedEffects:
     # Has any meaningful effect
     has_effects: bool = False
 
+    # Static keywords printed on the card (not granted to attacks)
+    has_retaliate: int = 0            # Retaliate X on this card (ally/upgrade)
+    has_toughness: bool = False       # Toughness keyword on this card
+    has_ranged: bool = False          # Ranged keyword on this card
+
+    # Condition tier classification
+    condition_tier: str = "guaranteed"  # "guaranteed", "easy", "moderate", "hard", "hero_lock"
+
+    # Team-wide buff (applies to all allies, not just one)
+    is_team_wide_buff: bool = False
+
+    # Enters-play effect (one-shot, should not be lifetime-scaled)
+    is_enter_play_effect: bool = False
+
 
 class CardTextParser:
     """Parse marvelsdb-formatted card text into structured ParsedEffects."""
+
+    @staticmethod
+    def _classify_condition(text: str) -> str:
+        """Classify how hard conditions in the card text are to meet.
+
+        Returns one of: "guaranteed", "easy", "moderate", "hard", "hero_lock".
+        """
+        # Hero-lock: requires specific identity
+        if re.search(r"if your identity is ", text):
+            return "hero_lock"
+        # Hard: specific villain game state
+        if re.search(r"if .*? stage", text) or re.search(r"if there (?:are|is) \d+ acceleration", text):
+            return "hard"
+        # Moderate: game-state dependent (~50-60% of rounds)
+        if (re.search(r"if .*? defeate?s?d", text)
+                or re.search(r"if .*? dealt? damage", text)
+                or re.search(r"if .*? has \d+ damage", text)):
+            return "moderate"
+        # Easy: player controls via deckbuilding
+        if re.search(r"if you control ", text) or re.search(r"if you have .*? in play", text):
+            return "easy"
+        return "guaranteed"
 
     # Pre-compiled patterns
     _RE_DAMAGE = re.compile(r"deal (\d+) damage")
@@ -606,6 +642,28 @@ class CardTextParser:
             parsed.threat_threshold_increase > 0 or parsed.death_prevention or
             parsed.damage_soak_hp > 0 or parsed.ally_tuck_play
         )
+
+        # ── Static keyword detection (printed on the card itself) ──
+        retaliate_match = re.search(r'\bretaliate (\d+)\b', text_lower)
+        if retaliate_match:
+            parsed.has_retaliate = int(retaliate_match.group(1))
+            parsed.has_effects = True
+
+        if re.search(r'\btoughness\b', text_lower):
+            parsed.has_toughness = True
+            parsed.has_effects = True
+
+        # Ranged as static keyword (not "gains ranged" which is a keyword_grant)
+        if re.search(r'\branged\b', text_lower) and not re.search(r'gains? ranged', text_lower):
+            parsed.has_ranged = True
+            parsed.has_effects = True
+
+        # ── Condition tier classification ──
+        parsed.condition_tier = self._classify_condition(text_lower)
+
+        # ── Enters-play effect detection ──
+        if re.search(r'(?:when|after)\b.*?\benters play\b', text_lower):
+            parsed.is_enter_play_effect = True
 
         return parsed
 
@@ -1605,24 +1663,31 @@ class CardTextParser:
         atk_match = re.search(r"\+(\d+)\s*atk", text)
         thw_match = re.search(r"\+(\d+)\s*thw", text)
         def_match = re.search(r"\+(\d+)\s*def", text)
-        
+
         is_ally_boost = "ally" in text and "hero" not in text and "identity" not in text
-        
+
         if atk_match:
             if is_ally_boost:
                 parsed.ally_atk_boost = int(atk_match.group(1))
             else:
                 parsed.hero_atk_boost = int(atk_match.group(1))
-                
+            parsed.has_effects = True
+
         if thw_match:
             if is_ally_boost:
                 parsed.ally_thw_boost = int(thw_match.group(1))
             else:
                 parsed.hero_thw_boost = int(thw_match.group(1))
+            parsed.has_effects = True
                 
         if def_match:
             if not is_ally_boost:
                 parsed.hero_def_boost = int(def_match.group(1))
+            parsed.has_effects = True
+
+        # Team-wide buff detection: "each ally you control gets +N ATK"
+        if is_ally_boost and re.search(r"each ally", text):
+            parsed.is_team_wide_buff = True
                 
         # Basic power boost: "+2 to that power" (Rapid Growth)
         basic_match = re.search(r"\+(\d+) to that power", text)

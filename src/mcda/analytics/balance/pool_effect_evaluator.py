@@ -73,9 +73,11 @@ _CONDITION_PENALTIES = {
     r"printed resource is": 0.85,
     # Boss-specific (lowest reliability)
     r"if .*? villain": 0.60,
-    r"if .*? stage": 0.70,
+    r"if .*? stage": 0.40,      # Hard condition: specific villain state
     r"if .*? scheme": 0.65,
     r"if there is": 0.65,
+    # Hero-lock: requires specific identity
+    r"if your identity is": 0.30,
 }
 
 # Trigger flexibility hierarchy (higher = more flexible/valuable)

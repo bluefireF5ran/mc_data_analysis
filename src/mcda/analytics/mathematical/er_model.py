@@ -242,7 +242,7 @@ class ERModel:
 
     @staticmethod
     def compute_efficiency(raw_score: float, cost: int) -> float:
-        """ER efficiency = effect_value / (cost + 1)."""
+        """ER efficiency = raw_score / (cost + 1)."""
         er_cost = cost + 1
         if er_cost == 0:
             return raw_score
