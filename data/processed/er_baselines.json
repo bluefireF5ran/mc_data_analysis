@@ -1,21 +1,24 @@
 {
   "damage_er": {
-    "value": 0.732,
-    "er_sum": 448,
-    "effect_sum": 612,
-    "count": 150
+    "value": 0.850,
+    "er_sum": 208,
+    "effect_sum": 185,
+    "count": 72,
+    "source": "card_parser_full_pool.json — single-effect damage-only cards (72)"
   },
   "threat_er": {
     "value": 0.867,
-    "er_sum": 209,
-    "effect_sum": 241,
-    "count": 79
+    "er_sum": 166,
+    "effect_sum": 132,
+    "count": 61,
+    "source": "card_parser_full_pool.json — single-effect thwart-only cards (61)"
   },
   "heal_er": {
-    "value": 1.1,
-    "er_sum": 66,
-    "effect_sum": 60,
-    "count": 28
+    "value": 0.720,
+    "er_sum": 87,
+    "effect_sum": 45,
+    "count": 25,
+    "source": "card_parser_full_pool.json — single-effect heal-only cards (25)"
   },
   "prevent_er": {
     "value": 0.593,
@@ -24,7 +27,7 @@
     "count": 9
   },
   "block_er": {
-    "value": 0.732,
+    "value": 0.850,
     "note": "= damage_er by symmetry"
   },
   "draw_er": {

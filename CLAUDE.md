@@ -217,26 +217,36 @@ $env:PYTHONIOENCODING="utf-8"
 src/mcda/
 ├── analytics/
 │   ├── core/
-│   │   ├── mechanic_values.py       ← Single source of truth for ALL ER constants
-│   │   ├── villain_context.py       ← Villain-specific context + player count support
-│   │   └── universal_context.py    ← Cross-scenario context
+│   │   ├── mechanic_values.py          ← Single source of truth for ALL ER constants
+│   │   ├── villain_context.py          ← Villain-specific context + player count support
+│   │   ├── improved_mechanic_values.py ← Data-driven ER baselines from card pool
+│   │   ├── improved_effect_valuer.py   ← Enhanced valuer with empirical baselines
+│   │   └── universal_context.py        ← Cross-scenario context
 │   ├── balance/
-│   │   ├── text_parser.py           ← Regex pattern matching (Peril, Team-Up, etc.)
-│   │   ├── effect_valuer.py         ← Card text → ER value per effect
-│   │   ├── card_evaluator.py        ← Scores ally/event/upgrade/support cards
-│   │   ├── hero_ability_parser.py   ← Hero ability text parsing
-│   │   └── hero_evaluator.py        ← Hero identity card scoring (Phase D)
+│   │   ├── text_parser.py              ← Regex pattern matching (Peril, Team-Up, etc.)
+│   │   ├── enhanced_text_parser.py     ← KB-backed parser combining regex + pattern matching
+│   │   ├── effect_valuer.py            ← Card text → ER value per effect
+│   │   ├── card_evaluator.py           ← Scores ally/event/upgrade/support cards
+│   │   ├── card_knowledge_base.py      ← KB from 1,456 pre-parsed cards (effect patterns, stats)
+│   │   ├── card_pattern_matcher.py     ← Rule-based pattern matcher with confidence scoring
+│   │   ├── pool_effect_evaluator.py    ← Bridge from card_parser pool data → ParsedEffects
+│   │   ├── hero_ability_parser.py      ← Hero ability text parsing
+│   │   └── hero_evaluator.py           ← Hero identity card scoring (Phase D)
 │   ├── mathematical/
-│   │   └── er_model.py              ← Power-law cost penalties, CardEvaluation dataclass
+│   │   └── er_model.py                 ← Power-law cost penalties, CardEvaluation dataclass
 │   └── patterns/
-│       └── output.py                ← EvaluationRunner: all cards × all villain contexts
-├── pipeline/                        ← Data ingestion, processing, rules, validation
-├── services/                        ← Business logic
-├── config/                          ← Configuration management
-└── web/                             ← API endpoints (legacy)
+│       └── output.py                   ← EvaluationRunner: all cards × all villain contexts
+├── pipeline/
+│   ├── card_parser/                    ← LLM-driven card text → structured Interlingua pipeline
+│   └── ...                             ← Data ingestion, processing, rules, validation
+├── services/                           ← Business logic
+├── config/                             ← Configuration management
+└── web/                                ← API endpoints (legacy)
 ```
 
-**Data flow**: `mechanic_values.py` → `villain_context.py` → `effect_valuer.py` → `card_evaluator.py` → ER scores
+**Data flow** (base pipeline): `mechanic_values.py` → `villain_context.py` → `effect_valuer.py` → `card_evaluator.py` → ER scores
+
+**Data flow** (improved pipeline): `card_parser/` → `card_parser_full_pool.json` → `card_knowledge_base.py` → `improved_mechanic_values.py` → `improved_effect_valuer.py` → `card_evaluator.py` (with `pool_effect_evaluator.py` bridge)
 
 ---
 
@@ -365,6 +375,7 @@ Private scalars prefixed `_` hold intermediates. Section dicts (`VILLAIN_STATS`,
 | `data/processed/raw_cards.parquet` | 4230 cards, 72 columns (MarvelCDB) |
 | `data/processed/villain_stats_corrected.csv` | 56 villains, standard mode |
 | `data/processed/rules_knowledge_base.json` | 345 KB merged rules KB |
+| `data/processed/card_parser_full_pool.json` | 1,456 pre-parsed cards (structured effects for KB) |
 | `data/raw/rules_glossary_v17.json` | Source glossary (260 terms) |
 
 ---
@@ -372,7 +383,7 @@ Private scalars prefixed `_` hold intermediates. Section dicts (`VILLAIN_STATS`,
 ## Tests
 
 ```
-tests/unit/        ← 11 test files (mechanic constants, card eval, patterns)
+tests/unit/        ← 12 test files (mechanic constants, card eval, patterns, pool bridge)
 tests/regression/  ← 21 card score regression tests (regression_fixtures.json)
 tests/integration/ ← Integration + rules KB tests (test_rules_kb.py)
 ```
@@ -386,3 +397,10 @@ Rules:
 ```powershell
 python -m scripts.diagnostics.gen_regression_fixtures
 ```
+
+---
+
+## Commit Conventions
+
+- Use conventional commit prefixes: `feat:`, `fix:`, `refactor:`, `chore:`, `docs:`, `test:`
+- Do **not** add co-author lines to commits.

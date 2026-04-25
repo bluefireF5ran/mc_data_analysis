@@ -1,0 +1,2029 @@
+{
+  "baselines": {
+    "heal_self": {
+      "effect_type": "heal",
+      "target": "self",
+      "count": 22,
+      "avg_value": 1.4090909090909092,
+      "median_value": 1,
+      "value_range": [
+        0,
+        3
+      ],
+      "er_per_unit": 2.880455407969639,
+      "confidence": 0.6808639180087964
+    },
+    "ready_self": {
+      "effect_type": "ready",
+      "target": "self",
+      "count": 45,
+      "avg_value": 0.9111111111111111,
+      "median_value": 1,
+      "value_range": [
+        0,
+        1
+      ],
+      "er_per_unit": 3.411338167435728,
+      "confidence": 0.831378915840787
+    },
+    "thwart_scheme": {
+      "effect_type": "thwart",
+      "target": "scheme",
+      "count": 193,
+      "avg_value": 1.9637305699481866,
+      "median_value": 2,
+      "value_range": [
+        0,
+        6
+      ],
+      "er_per_unit": 1.5494401184117381,
+      "confidence": 1.0
+    },
+    "confuse_villain": {
+      "effect_type": "confuse",
+      "target": "villain",
+      "count": 42,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.263157894736842,
+      "confidence": 0.8167342277897932
+    },
+    "damage_villain": {
+      "effect_type": "damage",
+      "target": "villain",
+      "count": 306,
+      "avg_value": 2.7549019607843137,
+      "median_value": 2,
+      "value_range": [
+        0,
+        10
+      ],
+      "er_per_unit": 1.1711042418889783,
+      "confidence": 1.0
+    },
+    "stun_villain": {
+      "effect_type": "stun",
+      "target": "villain",
+      "count": 44,
+      "avg_value": 0.9772727272727273,
+      "median_value": 1,
+      "value_range": [
+        0,
+        1
+      ],
+      "er_per_unit": 3.365973072215422,
+      "confidence": 0.8266062568876719
+    },
+    "cancel_villain": {
+      "effect_type": "cancel",
+      "target": "villain",
+      "count": 6,
+      "avg_value": 0.6666666666666666,
+      "median_value": 1,
+      "value_range": [
+        0,
+        1
+      ],
+      "er_per_unit": 4.25,
+      "confidence": 0.4225490200071284
+    },
+    "tough_self": {
+      "effect_type": "tough",
+      "target": "self",
+      "count": 41,
+      "avg_value": 1.024390243902439,
+      "median_value": 1,
+      "value_range": [
+        1,
+        2
+      ],
+      "er_per_unit": 3.6258503401360547,
+      "confidence": 0.8116246451989503
+    },
+    "retaliate_villain": {
+      "effect_type": "retaliate",
+      "target": "villain",
+      "count": 5,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.4,
+      "confidence": 0.3890756251918218
+    },
+    "draw_player": {
+      "effect_type": "draw",
+      "target": "player",
+      "count": 154,
+      "avg_value": 1.2337662337662338,
+      "median_value": 1,
+      "value_range": [
+        0,
+        5
+      ],
+      "er_per_unit": 2.3829473684210525,
+      "confidence": 1.0
+    },
+    "overkill_self": {
+      "effect_type": "overkill",
+      "target": "self",
+      "count": 36,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.4827586206896552,
+      "confidence": 0.7841008620334975
+    },
+    "piercing_self": {
+      "effect_type": "piercing",
+      "target": "self",
+      "count": 34,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.310344827586207,
+      "confidence": 0.7720340221751378
+    },
+    "search_player": {
+      "effect_type": "search",
+      "target": "player",
+      "count": 40,
+      "avg_value": 1.45,
+      "median_value": 1,
+      "value_range": [
+        0,
+        5
+      ],
+      "er_per_unit": 2.110762800417973,
+      "confidence": 0.8063919283598677
+    },
+    "ready_hero": {
+      "effect_type": "ready",
+      "target": "hero",
+      "count": 26,
+      "avg_value": 0.9230769230769231,
+      "median_value": 1,
+      "value_range": [
+        0,
+        1
+      ],
+      "er_per_unit": 2.888888888888889,
+      "confidence": 0.7156818820794937
+    },
+    "cost_reduction_player": {
+      "effect_type": "cost_reduction",
+      "target": "player",
+      "count": 11,
+      "avg_value": 1.7272727272727273,
+      "median_value": 1,
+      "value_range": [
+        1,
+        3
+      ],
+      "er_per_unit": 1.608187134502924,
+      "confidence": 0.5395906230238124
+    },
+    "heal_ally": {
+      "effect_type": "heal",
+      "target": "ally",
+      "count": 10,
+      "avg_value": 1.2,
+      "median_value": 1,
+      "value_range": [
+        1,
+        2
+      ],
+      "er_per_unit": 2.619047619047619,
+      "confidence": 0.5206963425791126
+    },
+    "stun_minion": {
+      "effect_type": "stun",
+      "target": "minion",
+      "count": 8,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.25,
+      "confidence": 0.47712125471966244
+    },
+    "play_from_outside_villain": {
+      "effect_type": "play_from_outside",
+      "target": "villain",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 5.0,
+      "confidence": 0.1505149978319906
+    },
+    "block_self": {
+      "effect_type": "block",
+      "target": "self",
+      "count": 7,
+      "avg_value": 1.8571428571428572,
+      "median_value": 2,
+      "value_range": [
+        0,
+        3
+      ],
+      "er_per_unit": 1.435897435897436,
+      "confidence": 0.45154499349597177
+    },
+    "other_villain": {
+      "effect_type": "other",
+      "target": "villain",
+      "count": 22,
+      "avg_value": 1.0909090909090908,
+      "median_value": 1,
+      "value_range": [
+        1,
+        3
+      ],
+      "er_per_unit": 2.5208333333333335,
+      "confidence": 0.6808639180087964
+    },
+    "other_hero": {
+      "effect_type": "other",
+      "target": "hero",
+      "count": 15,
+      "avg_value": 0.9333333333333333,
+      "median_value": 1,
+      "value_range": [
+        0,
+        1
+      ],
+      "er_per_unit": 3.3214285714285716,
+      "confidence": 0.6020599913279624
+    },
+    "other_self": {
+      "effect_type": "other",
+      "target": "self",
+      "count": 177,
+      "avg_value": 1.0169491525423728,
+      "median_value": 1,
+      "value_range": [
+        0,
+        4
+      ],
+      "er_per_unit": 2.9991666666666665,
+      "confidence": 1.0
+    },
+    "heal_hero": {
+      "effect_type": "heal",
+      "target": "hero",
+      "count": 66,
+      "avg_value": 1.7727272727272727,
+      "median_value": 2,
+      "value_range": [
+        0,
+        5
+      ],
+      "er_per_unit": 1.5878442545109213,
+      "confidence": 0.9130374013504132
+    },
+    "damage_self": {
+      "effect_type": "damage",
+      "target": "self",
+      "count": 12,
+      "avg_value": 0.4166666666666667,
+      "median_value": 0,
+      "value_range": [
+        -3,
+        3
+      ],
+      "er_per_unit": 9.299999999999999,
+      "confidence": 0.5569716761534184
+    },
+    "stat_boost_ally": {
+      "effect_type": "stat_boost",
+      "target": "ally",
+      "count": 28,
+      "avg_value": 1.2857142857142858,
+      "median_value": 1,
+      "value_range": [
+        0,
+        3
+      ],
+      "er_per_unit": 2.022222222222222,
+      "confidence": 0.731198998949478
+    },
+    "damage_each_enemy": {
+      "effect_type": "damage",
+      "target": "each_enemy",
+      "count": 43,
+      "avg_value": 1.5116279069767442,
+      "median_value": 1,
+      "value_range": [
+        0,
+        7
+      ],
+      "er_per_unit": 2.2988461538461538,
+      "confidence": 0.8217263382430937
+    },
+    "cancel_encounter_card": {
+      "effect_type": "cancel",
+      "target": "encounter_card",
+      "count": 31,
+      "avg_value": 0.6129032258064516,
+      "median_value": 1,
+      "value_range": [
+        0,
+        1
+      ],
+      "er_per_unit": 4.437894736842105,
+      "confidence": 0.752574989159953
+    },
+    "discard_encounter_card": {
+      "effect_type": "discard",
+      "target": "encounter_card",
+      "count": 11,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.1666666666666665,
+      "confidence": 0.5395906230238124
+    },
+    "scout_encounter_deck": {
+      "effect_type": "scout",
+      "target": "encounter_deck",
+      "count": 26,
+      "avg_value": 1.5,
+      "median_value": 1,
+      "value_range": [
+        0,
+        5
+      ],
+      "er_per_unit": 2.456140350877193,
+      "confidence": 0.7156818820794937
+    },
+    "ready_ally": {
+      "effect_type": "ready",
+      "target": "ally",
+      "count": 54,
+      "avg_value": 0.9259259259259259,
+      "median_value": 1,
+      "value_range": [
+        0,
+        3
+      ],
+      "er_per_unit": 3.290232558139535,
+      "confidence": 0.8701813447471219
+    },
+    "hp_boost_self": {
+      "effect_type": "hp_boost",
+      "target": "self",
+      "count": 44,
+      "avg_value": 2.772727272727273,
+      "median_value": 3,
+      "value_range": [
+        0,
+        10
+      ],
+      "er_per_unit": 1.2556162720097146,
+      "confidence": 0.8266062568876719
+    },
+    "stat_boost_self": {
+      "effect_type": "stat_boost",
+      "target": "self",
+      "count": 179,
+      "avg_value": 1.2458100558659218,
+      "median_value": 1,
+      "value_range": [
+        -1,
+        10
+      ],
+      "er_per_unit": 2.6028422579794253,
+      "confidence": 1.0
+    },
+    "ally_limit_boost_self": {
+      "effect_type": "ally_limit_boost",
+      "target": "self",
+      "count": 15,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 2.7,
+      "confidence": 0.6020599913279624
+    },
+    "stat_boost_hero": {
+      "effect_type": "stat_boost",
+      "target": "hero",
+      "count": 54,
+      "avg_value": 1.037037037037037,
+      "median_value": 1,
+      "value_range": [
+        -1,
+        3
+      ],
+      "er_per_unit": 2.7,
+      "confidence": 0.8701813447471219
+    },
+    "attach_self": {
+      "effect_type": "attach",
+      "target": "self",
+      "count": 25,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 2.95,
+      "confidence": 0.707486673985409
+    },
+    "attach_ally": {
+      "effect_type": "attach",
+      "target": "ally",
+      "count": 6,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 2.166666666666667,
+      "confidence": 0.4225490200071284
+    },
+    "hp_boost_ally": {
+      "effect_type": "hp_boost",
+      "target": "ally",
+      "count": 10,
+      "avg_value": 1.5,
+      "median_value": 1,
+      "value_range": [
+        1,
+        3
+      ],
+      "er_per_unit": 1.5833333333333333,
+      "confidence": 0.5206963425791126
+    },
+    "play_from_outside_hand": {
+      "effect_type": "play_from_outside",
+      "target": "hand",
+      "count": 4,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 2.666666666666667,
+      "confidence": 0.34948500216800943
+    },
+    "cost_reduction_self": {
+      "effect_type": "cost_reduction",
+      "target": "self",
+      "count": 25,
+      "avg_value": 1.16,
+      "median_value": 1,
+      "value_range": [
+        0,
+        3
+      ],
+      "er_per_unit": 3.724137931034483,
+      "confidence": 0.707486673985409
+    },
+    "tough_hero": {
+      "effect_type": "tough",
+      "target": "hero",
+      "count": 10,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.2222222222222223,
+      "confidence": 0.5206963425791126
+    },
+    "hand_size_boost_player": {
+      "effect_type": "hand_size_boost",
+      "target": "player",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 1.0,
+      "confidence": 0.1505149978319906
+    },
+    "other_discard_pile": {
+      "effect_type": "other",
+      "target": "discard_pile",
+      "count": 3,
+      "avg_value": 0.6666666666666666,
+      "median_value": 1,
+      "value_range": [
+        0,
+        1
+      ],
+      "er_per_unit": 3.75,
+      "confidence": 0.3010299956639812
+    },
+    "play_from_outside_self": {
+      "effect_type": "play_from_outside",
+      "target": "self",
+      "count": 14,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        0,
+        2
+      ],
+      "er_per_unit": 3.5384615384615383,
+      "confidence": 0.5880456295278407
+    },
+    "retaliate_self": {
+      "effect_type": "retaliate",
+      "target": "self",
+      "count": 23,
+      "avg_value": 0.9565217391304348,
+      "median_value": 1,
+      "value_range": [
+        0,
+        1
+      ],
+      "er_per_unit": 2.940340909090909,
+      "confidence": 0.690105620855803
+    },
+    "scout_player": {
+      "effect_type": "scout",
+      "target": "player",
+      "count": 4,
+      "avg_value": 3.0,
+      "median_value": 4,
+      "value_range": [
+        1,
+        4
+      ],
+      "er_per_unit": 1.0,
+      "confidence": 0.34948500216800943
+    },
+    "discard_player": {
+      "effect_type": "discard",
+      "target": "player",
+      "count": 13,
+      "avg_value": 1.6923076923076923,
+      "median_value": 1,
+      "value_range": [
+        1,
+        5
+      ],
+      "er_per_unit": 1.9338842975206614,
+      "confidence": 0.573064017839119
+    },
+    "search_discard_pile": {
+      "effect_type": "search",
+      "target": "discard_pile",
+      "count": 15,
+      "avg_value": 1.0666666666666667,
+      "median_value": 1,
+      "value_range": [
+        0,
+        2
+      ],
+      "er_per_unit": 2.235576923076923,
+      "confidence": 0.6020599913279624
+    },
+    "cancel_self": {
+      "effect_type": "cancel",
+      "target": "self",
+      "count": 16,
+      "avg_value": 0.75,
+      "median_value": 1,
+      "value_range": [
+        0,
+        3
+      ],
+      "er_per_unit": 4.111111111111112,
+      "confidence": 0.6152244606891369
+    },
+    "self_damage_self": {
+      "effect_type": "self_damage",
+      "target": "self",
+      "count": 41,
+      "avg_value": 0.7804878048780488,
+      "median_value": 1,
+      "value_range": [
+        -1,
+        2
+      ],
+      "er_per_unit": 4.387310606060606,
+      "confidence": 0.8116246451989503
+    },
+    "resource_self": {
+      "effect_type": "resource",
+      "target": "self",
+      "count": 59,
+      "avg_value": 1.0677966101694916,
+      "median_value": 1,
+      "value_range": [
+        0,
+        2
+      ],
+      "er_per_unit": 2.753333333333333,
+      "confidence": 0.8890756251918218
+    },
+    "cost_reduction_ally": {
+      "effect_type": "cost_reduction",
+      "target": "ally",
+      "count": 4,
+      "avg_value": 2.0,
+      "median_value": 2,
+      "value_range": [
+        1,
+        3
+      ],
+      "er_per_unit": 2.0,
+      "confidence": 0.34948500216800943
+    },
+    "other_player": {
+      "effect_type": "other",
+      "target": "player",
+      "count": 22,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 2.8125,
+      "confidence": 0.6808639180087964
+    },
+    "thwart_main_scheme": {
+      "effect_type": "thwart",
+      "target": "main_scheme",
+      "count": 14,
+      "avg_value": 2.357142857142857,
+      "median_value": 2,
+      "value_range": [
+        0,
+        5
+      ],
+      "er_per_unit": 1.4,
+      "confidence": 0.5880456295278407
+    },
+    "resource_ally": {
+      "effect_type": "resource",
+      "target": "ally",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 2.0,
+      "confidence": 0.1505149978319906
+    },
+    "other_encounter_card": {
+      "effect_type": "other",
+      "target": "encounter_card",
+      "count": 4,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 2.333333333333333,
+      "confidence": 0.34948500216800943
+    },
+    "resource_player": {
+      "effect_type": "resource",
+      "target": "player",
+      "count": 7,
+      "avg_value": 1.1428571428571428,
+      "median_value": 1,
+      "value_range": [
+        1,
+        2
+      ],
+      "er_per_unit": 2.0416666666666665,
+      "confidence": 0.45154499349597177
+    },
+    "cancel_hero": {
+      "effect_type": "cancel",
+      "target": "hero",
+      "count": 5,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        0,
+        3
+      ],
+      "er_per_unit": 2.75,
+      "confidence": 0.3890756251918218
+    },
+    "ready_villain": {
+      "effect_type": "ready",
+      "target": "villain",
+      "count": 6,
+      "avg_value": 0.6666666666666666,
+      "median_value": 1,
+      "value_range": [
+        0,
+        1
+      ],
+      "er_per_unit": 5.750000000000001,
+      "confidence": 0.4225490200071284
+    },
+    "play_from_outside_player": {
+      "effect_type": "play_from_outside",
+      "target": "player",
+      "count": 10,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.75,
+      "confidence": 0.5206963425791126
+    },
+    "other_ally": {
+      "effect_type": "other",
+      "target": "ally",
+      "count": 23,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        0,
+        2
+      ],
+      "er_per_unit": 3.3333333333333335,
+      "confidence": 0.690105620855803
+    },
+    "remove_from_game_self": {
+      "effect_type": "remove_from_game",
+      "target": "self",
+      "count": 49,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.3333333333333335,
+      "confidence": 0.8494850021680094
+    },
+    "discard_encounter_deck": {
+      "effect_type": "discard",
+      "target": "encounter_deck",
+      "count": 25,
+      "avg_value": 1.08,
+      "median_value": 1,
+      "value_range": [
+        0,
+        3
+      ],
+      "er_per_unit": 3.6111111111111107,
+      "confidence": 0.707486673985409
+    },
+    "move_threat_self": {
+      "effect_type": "move_threat",
+      "target": "self",
+      "count": 4,
+      "avg_value": 0.5,
+      "median_value": 1,
+      "value_range": [
+        0,
+        1
+      ],
+      "er_per_unit": 6.0,
+      "confidence": 0.34948500216800943
+    },
+    "thwart_self": {
+      "effect_type": "thwart",
+      "target": "self",
+      "count": 7,
+      "avg_value": 2.2857142857142856,
+      "median_value": 2,
+      "value_range": [
+        0,
+        5
+      ],
+      "er_per_unit": 1.0625000000000002,
+      "confidence": 0.45154499349597177
+    },
+    "discard_self": {
+      "effect_type": "discard",
+      "target": "self",
+      "count": 58,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 2.7555555555555555,
+      "confidence": 0.8854260058210721
+    },
+    "confuse_minion": {
+      "effect_type": "confuse",
+      "target": "minion",
+      "count": 6,
+      "avg_value": 0.8333333333333334,
+      "median_value": 1,
+      "value_range": [
+        0,
+        1
+      ],
+      "er_per_unit": 3.3999999999999995,
+      "confidence": 0.4225490200071284
+    },
+    "damage_minion": {
+      "effect_type": "damage",
+      "target": "minion",
+      "count": 18,
+      "avg_value": 2.7777777777777777,
+      "median_value": 2,
+      "value_range": [
+        0,
+        6
+      ],
+      "er_per_unit": 1.08,
+      "confidence": 0.6393768004764144
+    },
+    "tough_ally": {
+      "effect_type": "tough",
+      "target": "ally",
+      "count": 4,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.3333333333333335,
+      "confidence": 0.34948500216800943
+    },
+    "recursion_player": {
+      "effect_type": "recursion",
+      "target": "player",
+      "count": 2,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 1.0,
+      "confidence": 0.23856062735983122
+    },
+    "search_encounter_deck": {
+      "effect_type": "search",
+      "target": "encounter_deck",
+      "count": 12,
+      "avg_value": 2.25,
+      "median_value": 1,
+      "value_range": [
+        0,
+        10
+      ],
+      "er_per_unit": 1.5,
+      "confidence": 0.5569716761534184
+    },
+    "play_from_outside_ally": {
+      "effect_type": "play_from_outside",
+      "target": "ally",
+      "count": 8,
+      "avg_value": 0.875,
+      "median_value": 1,
+      "value_range": [
+        0,
+        1
+      ],
+      "er_per_unit": 2.9387755102040813,
+      "confidence": 0.47712125471966244
+    },
+    "damage_ally": {
+      "effect_type": "damage",
+      "target": "ally",
+      "count": 7,
+      "avg_value": 0.5714285714285714,
+      "median_value": 1,
+      "value_range": [
+        -1,
+        1
+      ],
+      "er_per_unit": 5.6000000000000005,
+      "confidence": 0.45154499349597177
+    },
+    "stun_each_enemy": {
+      "effect_type": "stun",
+      "target": "each_enemy",
+      "count": 5,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        0,
+        2
+      ],
+      "er_per_unit": 3.5,
+      "confidence": 0.3890756251918218
+    },
+    "minion_spawn_self": {
+      "effect_type": "minion_spawn",
+      "target": "self",
+      "count": 3,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.0,
+      "confidence": 0.3010299956639812
+    },
+    "discard_minion": {
+      "effect_type": "discard",
+      "target": "minion",
+      "count": 4,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.0,
+      "confidence": 0.34948500216800943
+    },
+    "search_villain": {
+      "effect_type": "search",
+      "target": "villain",
+      "count": 9,
+      "avg_value": 1.4444444444444444,
+      "median_value": 1,
+      "value_range": [
+        1,
+        5
+      ],
+      "er_per_unit": 2.1634615384615383,
+      "confidence": 0.5
+    },
+    "other_minion": {
+      "effect_type": "other",
+      "target": "minion",
+      "count": 18,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.7857142857142856,
+      "confidence": 0.6393768004764144
+    },
+    "hp_boost_hero": {
+      "effect_type": "hp_boost",
+      "target": "hero",
+      "count": 4,
+      "avg_value": 2.25,
+      "median_value": 3,
+      "value_range": [
+        1,
+        3
+      ],
+      "er_per_unit": 1.1111111111111112,
+      "confidence": 0.34948500216800943
+    },
+    "discard_hand": {
+      "effect_type": "discard",
+      "target": "hand",
+      "count": 11,
+      "avg_value": 1.1818181818181819,
+      "median_value": 1,
+      "value_range": [
+        1,
+        2
+      ],
+      "er_per_unit": 2.659340659340659,
+      "confidence": 0.5395906230238124
+    },
+    "attach_villain": {
+      "effect_type": "attach",
+      "target": "villain",
+      "count": 6,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 4.0,
+      "confidence": 0.4225490200071284
+    },
+    "recursion_self": {
+      "effect_type": "recursion",
+      "target": "self",
+      "count": 4,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.75,
+      "confidence": 0.34948500216800943
+    },
+    "draw_hand": {
+      "effect_type": "draw",
+      "target": "hand",
+      "count": 4,
+      "avg_value": 0.75,
+      "median_value": 1,
+      "value_range": [
+        0,
+        1
+      ],
+      "er_per_unit": 4.0,
+      "confidence": 0.34948500216800943
+    },
+    "draw_all_players": {
+      "effect_type": "draw",
+      "target": "all_players",
+      "count": 2,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.0,
+      "confidence": 0.23856062735983122
+    },
+    "stat_boost_player": {
+      "effect_type": "stat_boost",
+      "target": "player",
+      "count": 3,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.6666666666666665,
+      "confidence": 0.3010299956639812
+    },
+    "play_from_outside_discard_pile": {
+      "effect_type": "play_from_outside",
+      "target": "discard_pile",
+      "count": 3,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 2.0,
+      "confidence": 0.3010299956639812
+    },
+    "minion_spawn_minion": {
+      "effect_type": "minion_spawn",
+      "target": "minion",
+      "count": 3,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 2.0,
+      "confidence": 0.3010299956639812
+    },
+    "thwart_hero": {
+      "effect_type": "thwart",
+      "target": "hero",
+      "count": 4,
+      "avg_value": 2.25,
+      "median_value": 3,
+      "value_range": [
+        1,
+        3
+      ],
+      "er_per_unit": 0.8888888888888888,
+      "confidence": 0.34948500216800943
+    },
+    "attach_encounter_card": {
+      "effect_type": "attach",
+      "target": "encounter_card",
+      "count": 2,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 1.0,
+      "confidence": 0.23856062735983122
+    },
+    "stun_encounter_card": {
+      "effect_type": "stun",
+      "target": "encounter_card",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 1.0,
+      "confidence": 0.1505149978319906
+    },
+    "cancel_minion": {
+      "effect_type": "cancel",
+      "target": "minion",
+      "count": 1,
+      "avg_value": 0.0,
+      "median_value": 0,
+      "value_range": [
+        0,
+        0
+      ],
+      "er_per_unit": 0,
+      "confidence": 0.1505149978319906
+    },
+    "search_hand": {
+      "effect_type": "search",
+      "target": "hand",
+      "count": 4,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.3333333333333335,
+      "confidence": 0.34948500216800943
+    },
+    "block_hero": {
+      "effect_type": "block",
+      "target": "hero",
+      "count": 3,
+      "avg_value": 0.6666666666666666,
+      "median_value": 1,
+      "value_range": [
+        0,
+        1
+      ],
+      "er_per_unit": 3.0,
+      "confidence": 0.3010299956639812
+    },
+    "attach_hero": {
+      "effect_type": "attach",
+      "target": "hero",
+      "count": 2,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 2.0,
+      "confidence": 0.23856062735983122
+    },
+    "move_threat_scheme": {
+      "effect_type": "move_threat",
+      "target": "scheme",
+      "count": 3,
+      "avg_value": 1.6666666666666667,
+      "median_value": 2,
+      "value_range": [
+        1,
+        2
+      ],
+      "er_per_unit": 2.6,
+      "confidence": 0.3010299956639812
+    },
+    "retaliate_hero": {
+      "effect_type": "retaliate",
+      "target": "hero",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 5.0,
+      "confidence": 0.1505149978319906
+    },
+    "overkill_minion": {
+      "effect_type": "overkill",
+      "target": "minion",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 1.0,
+      "confidence": 0.1505149978319906
+    },
+    "stat_boost_villain": {
+      "effect_type": "stat_boost",
+      "target": "villain",
+      "count": 6,
+      "avg_value": -1.0,
+      "median_value": 0,
+      "value_range": [
+        -3,
+        1
+      ],
+      "er_per_unit": 0,
+      "confidence": 0.4225490200071284
+    },
+    "stat_boost_minion": {
+      "effect_type": "stat_boost",
+      "target": "minion",
+      "count": 2,
+      "avg_value": -1.5,
+      "median_value": -1,
+      "value_range": [
+        -2,
+        -1
+      ],
+      "er_per_unit": 1.0,
+      "confidence": 0.23856062735983122
+    },
+    "other_main_scheme": {
+      "effect_type": "other",
+      "target": "main_scheme",
+      "count": 4,
+      "avg_value": 2.25,
+      "median_value": 1,
+      "value_range": [
+        1,
+        6
+      ],
+      "er_per_unit": 1.4814814814814816,
+      "confidence": 0.34948500216800943
+    },
+    "attach_scheme": {
+      "effect_type": "attach",
+      "target": "scheme",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 2.0,
+      "confidence": 0.1505149978319906
+    },
+    "stat_boost_scheme": {
+      "effect_type": "stat_boost",
+      "target": "scheme",
+      "count": 2,
+      "avg_value": 3.0,
+      "median_value": 4,
+      "value_range": [
+        2,
+        4
+      ],
+      "er_per_unit": 0.8333333333333334,
+      "confidence": 0.23856062735983122
+    },
+    "damage_all_players": {
+      "effect_type": "damage",
+      "target": "all_players",
+      "count": 1,
+      "avg_value": 0.0,
+      "median_value": 0,
+      "value_range": [
+        0,
+        0
+      ],
+      "er_per_unit": 0,
+      "confidence": 0.1505149978319906
+    },
+    "self_damage_hero": {
+      "effect_type": "self_damage",
+      "target": "hero",
+      "count": 2,
+      "avg_value": 0.0,
+      "median_value": 0,
+      "value_range": [
+        0,
+        0
+      ],
+      "er_per_unit": 0,
+      "confidence": 0.23856062735983122
+    },
+    "heal_all_players": {
+      "effect_type": "heal",
+      "target": "all_players",
+      "count": 1,
+      "avg_value": 0.0,
+      "median_value": 0,
+      "value_range": [
+        0,
+        0
+      ],
+      "er_per_unit": 0,
+      "confidence": 0.1505149978319906
+    },
+    "attach_minion": {
+      "effect_type": "attach",
+      "target": "minion",
+      "count": 5,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.3333333333333335,
+      "confidence": 0.3890756251918218
+    },
+    "play_from_outside_encounter_card": {
+      "effect_type": "play_from_outside",
+      "target": "encounter_card",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 2.0,
+      "confidence": 0.1505149978319906
+    },
+    "discard_discard_pile": {
+      "effect_type": "discard",
+      "target": "discard_pile",
+      "count": 7,
+      "avg_value": 1.1428571428571428,
+      "median_value": 1,
+      "value_range": [
+        0,
+        4
+      ],
+      "er_per_unit": 2.7708333333333335,
+      "confidence": 0.45154499349597177
+    },
+    "recursion_ally": {
+      "effect_type": "recursion",
+      "target": "ally",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 2.0,
+      "confidence": 0.1505149978319906
+    },
+    "other_encounter_deck": {
+      "effect_type": "other",
+      "target": "encounter_deck",
+      "count": 7,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.0,
+      "confidence": 0.45154499349597177
+    },
+    "status_remove_hero": {
+      "effect_type": "status_remove",
+      "target": "hero",
+      "count": 4,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 2.25,
+      "confidence": 0.34948500216800943
+    },
+    "damage_hero": {
+      "effect_type": "damage",
+      "target": "hero",
+      "count": 6,
+      "avg_value": 0.6666666666666666,
+      "median_value": 1,
+      "value_range": [
+        0,
+        1
+      ],
+      "er_per_unit": 3.75,
+      "confidence": 0.4225490200071284
+    },
+    "hand_size_boost_self": {
+      "effect_type": "hand_size_boost",
+      "target": "self",
+      "count": 3,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 4.0,
+      "confidence": 0.3010299956639812
+    },
+    "cancel_ally": {
+      "effect_type": "cancel",
+      "target": "ally",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 1.0,
+      "confidence": 0.1505149978319906
+    },
+    "minion_spawn_player": {
+      "effect_type": "minion_spawn",
+      "target": "player",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 1.0,
+      "confidence": 0.1505149978319906
+    },
+    "status_remove_self": {
+      "effect_type": "status_remove",
+      "target": "self",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 1.0,
+      "confidence": 0.1505149978319906
+    },
+    "stun_hero": {
+      "effect_type": "stun",
+      "target": "hero",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 1.0,
+      "confidence": 0.1505149978319906
+    },
+    "confuse_hero": {
+      "effect_type": "confuse",
+      "target": "hero",
+      "count": 2,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 4.0,
+      "confidence": 0.23856062735983122
+    },
+    "tough_each_enemy": {
+      "effect_type": "tough",
+      "target": "each_enemy",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 1.0,
+      "confidence": 0.1505149978319906
+    },
+    "ready_all_players": {
+      "effect_type": "ready",
+      "target": "all_players",
+      "count": 1,
+      "avg_value": 3.0,
+      "median_value": 3,
+      "value_range": [
+        3,
+        3
+      ],
+      "er_per_unit": 1.0,
+      "confidence": 0.1505149978319906
+    },
+    "piercing_ally": {
+      "effect_type": "piercing",
+      "target": "ally",
+      "count": 2,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 2.0,
+      "confidence": 0.23856062735983122
+    },
+    "thwart_villain": {
+      "effect_type": "thwart",
+      "target": "villain",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 1.0,
+      "confidence": 0.1505149978319906
+    },
+    "other_side_scheme": {
+      "effect_type": "other",
+      "target": "side_scheme",
+      "count": 3,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.0,
+      "confidence": 0.3010299956639812
+    },
+    "cancel_each_enemy": {
+      "effect_type": "cancel",
+      "target": "each_enemy",
+      "count": 1,
+      "avg_value": 0.0,
+      "median_value": 0,
+      "value_range": [
+        0,
+        0
+      ],
+      "er_per_unit": 0,
+      "confidence": 0.1505149978319906
+    },
+    "other_each_enemy": {
+      "effect_type": "other",
+      "target": "each_enemy",
+      "count": 2,
+      "avg_value": 0.5,
+      "median_value": 1,
+      "value_range": [
+        0,
+        1
+      ],
+      "er_per_unit": 8.0,
+      "confidence": 0.23856062735983122
+    },
+    "confuse_each_enemy": {
+      "effect_type": "confuse",
+      "target": "each_enemy",
+      "count": 6,
+      "avg_value": 1.1666666666666667,
+      "median_value": 1,
+      "value_range": [
+        1,
+        2
+      ],
+      "er_per_unit": 2.914285714285714,
+      "confidence": 0.4225490200071284
+    },
+    "discard_ally": {
+      "effect_type": "discard",
+      "target": "ally",
+      "count": 4,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 2.0,
+      "confidence": 0.34948500216800943
+    },
+    "status_remove_each_enemy": {
+      "effect_type": "status_remove",
+      "target": "each_enemy",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 4.0,
+      "confidence": 0.1505149978319906
+    },
+    "ally_limit_boost_player": {
+      "effect_type": "ally_limit_boost",
+      "target": "player",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.0,
+      "confidence": 0.1505149978319906
+    },
+    "hp_boost_minion": {
+      "effect_type": "hp_boost",
+      "target": "minion",
+      "count": 1,
+      "avg_value": 2.0,
+      "median_value": 2,
+      "value_range": [
+        2,
+        2
+      ],
+      "er_per_unit": 1.0,
+      "confidence": 0.1505149978319906
+    },
+    "block_ally": {
+      "effect_type": "block",
+      "target": "ally",
+      "count": 2,
+      "avg_value": 0.5,
+      "median_value": 1,
+      "value_range": [
+        0,
+        1
+      ],
+      "er_per_unit": 4.0,
+      "confidence": 0.23856062735983122
+    },
+    "remove_from_game_minion": {
+      "effect_type": "remove_from_game",
+      "target": "minion",
+      "count": 2,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 4.0,
+      "confidence": 0.23856062735983122
+    },
+    "recursion_discard_pile": {
+      "effect_type": "recursion",
+      "target": "discard_pile",
+      "count": 2,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.0,
+      "confidence": 0.23856062735983122
+    },
+    "other_all_players": {
+      "effect_type": "other",
+      "target": "all_players",
+      "count": 3,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 1.0,
+      "confidence": 0.3010299956639812
+    },
+    "move_threat_side_scheme": {
+      "effect_type": "move_threat",
+      "target": "side_scheme",
+      "count": 1,
+      "avg_value": 4.0,
+      "median_value": 4,
+      "value_range": [
+        4,
+        4
+      ],
+      "er_per_unit": 0.75,
+      "confidence": 0.1505149978319906
+    },
+    "self_damage_ally": {
+      "effect_type": "self_damage",
+      "target": "ally",
+      "count": 1,
+      "avg_value": -1.0,
+      "median_value": -1,
+      "value_range": [
+        -1,
+        -1
+      ],
+      "er_per_unit": 0,
+      "confidence": 0.1505149978319906
+    },
+    "discard_villain": {
+      "effect_type": "discard",
+      "target": "villain",
+      "count": 5,
+      "avg_value": 1.2,
+      "median_value": 1,
+      "value_range": [
+        1,
+        2
+      ],
+      "er_per_unit": 2.291666666666667,
+      "confidence": 0.3890756251918218
+    },
+    "thwart_side_scheme": {
+      "effect_type": "thwart",
+      "target": "side_scheme",
+      "count": 5,
+      "avg_value": 2.2,
+      "median_value": 2,
+      "value_range": [
+        0,
+        5
+      ],
+      "er_per_unit": 1.6363636363636362,
+      "confidence": 0.3890756251918218
+    },
+    "recursion_hand": {
+      "effect_type": "recursion",
+      "target": "hand",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 4.0,
+      "confidence": 0.1505149978319906
+    },
+    "stat_boost_each_enemy": {
+      "effect_type": "stat_boost",
+      "target": "each_enemy",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 4.0,
+      "confidence": 0.1505149978319906
+    },
+    "hand_size_boost_hero": {
+      "effect_type": "hand_size_boost",
+      "target": "hero",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 2.0,
+      "confidence": 0.1505149978319906
+    },
+    "retaliate_each_enemy": {
+      "effect_type": "retaliate",
+      "target": "each_enemy",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 1.0,
+      "confidence": 0.1505149978319906
+    },
+    "stat_boost_all_players": {
+      "effect_type": "stat_boost",
+      "target": "all_players",
+      "count": 2,
+      "avg_value": 0.0,
+      "median_value": 1,
+      "value_range": [
+        -1,
+        1
+      ],
+      "er_per_unit": 1.0,
+      "confidence": 0.23856062735983122
+    },
+    "minion_spawn_encounter_deck": {
+      "effect_type": "minion_spawn",
+      "target": "encounter_deck",
+      "count": 2,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 1.0,
+      "confidence": 0.23856062735983122
+    },
+    "discard_hero": {
+      "effect_type": "discard",
+      "target": "hero",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 1.0,
+      "confidence": 0.1505149978319906
+    },
+    "block_villain": {
+      "effect_type": "block",
+      "target": "villain",
+      "count": 1,
+      "avg_value": 0.0,
+      "median_value": 0,
+      "value_range": [
+        0,
+        0
+      ],
+      "er_per_unit": 0,
+      "confidence": 0.1505149978319906
+    },
+    "tough_villain": {
+      "effect_type": "tough",
+      "target": "villain",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 2.0,
+      "confidence": 0.1505149978319906
+    },
+    "draw_self": {
+      "effect_type": "draw",
+      "target": "self",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 3.0,
+      "confidence": 0.1505149978319906
+    },
+    "heal_villain": {
+      "effect_type": "heal",
+      "target": "villain",
+      "count": 1,
+      "avg_value": 2.0,
+      "median_value": 2,
+      "value_range": [
+        2,
+        2
+      ],
+      "er_per_unit": 1.0,
+      "confidence": 0.1505149978319906
+    },
+    "overkill_ally": {
+      "effect_type": "overkill",
+      "target": "ally",
+      "count": 1,
+      "avg_value": 1.0,
+      "median_value": 1,
+      "value_range": [
+        1,
+        1
+      ],
+      "er_per_unit": 2.0,
+      "confidence": 0.1505149978319906
+    }
+  },
+  "interactions": [
+    {
+      "mechanic": "OVERKILL",
+      "description": "Overkill damage spills to villain",
+      "impact_on_value": 1.2,
+      "source": "OVERKILL"
+    },
+    {
+      "mechanic": "PIERCING",
+      "description": "Piercing ignores tough status",
+      "impact_on_value": 1.1,
+      "source": "PIERCING"
+    },
+    {
+      "mechanic": "RETALIATE",
+      "description": "Retaliate deals damage back",
+      "impact_on_value": 1.15,
+      "source": "RETALIATE_X"
+    },
+    {
+      "mechanic": "GUARD",
+      "description": "Guard prevents villain attacks",
+      "impact_on_value": 1.0,
+      "source": "GUARD"
+    },
+    {
+      "mechanic": "PATROL",
+      "description": "Patrol prevents thwarting",
+      "impact_on_value": 1.0,
+      "source": "PATROL"
+    },
+    {
+      "mechanic": "STALWART",
+      "description": "Stalwart prevents stun/confuse",
+      "impact_on_value": 0.9,
+      "source": "STALWART"
+    },
+    {
+      "mechanic": "STEADY",
+      "description": "Steady requires 2 status cards",
+      "impact_on_value": 0.85,
+      "source": "STEADY"
+    },
+    {
+      "mechanic": "SURGE",
+      "description": "Surge reveals additional encounter cards",
+      "impact_on_value": 1.0,
+      "source": "SURGE"
+    }
+  ],
+  "comparison": {
+    "damage_er": {
+      "current": 0.732,
+      "new": 1.08,
+      "diff_pct": 47.54098360655739,
+      "improved": true
+    },
+    "threat_er": {
+      "current": 0.867,
+      "new": 0.867,
+      "diff_pct": 0.0,
+      "improved": false
+    },
+    "block_er": {
+      "current": 0.732,
+      "new": 0.732,
+      "diff_pct": 0.0,
+      "improved": false
+    },
+    "draw_er": {
+      "current": 1.0,
+      "new": 2.3829473684210525,
+      "diff_pct": 138.29473684210524,
+      "improved": true
+    },
+    "heal_er": {
+      "current": 1.1,
+      "new": 1.5878442545109213,
+      "diff_pct": 44.34947768281101,
+      "improved": true
+    },
+    "prevent_er": {
+      "current": 0.593,
+      "new": 0.593,
+      "diff_pct": 0.0,
+      "improved": false
+    }
+  }
+}

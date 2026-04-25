@@ -1,0 +1,438 @@
+[
+  {
+    "name": "Tooth and Claw",
+    "code": "56008",
+    "type": "event",
+    "cost": 4,
+    "score": 0.732,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "damage",
+        "value": 4,
+        "target": "villain",
+        "trigger": "hero_action",
+        "condition": null
+      }
+    ]
+  },
+  {
+    "name": "Waylay",
+    "code": "47014",
+    "type": "event",
+    "cost": 3,
+    "score": 0.586,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "damage",
+        "value": 4,
+        "target": "villain",
+        "trigger": "response",
+        "condition": "after hero thwarts; 7 instead if last threat removed from scheme"
+      }
+    ]
+  },
+  {
+    "name": "Herc's Helm",
+    "code": "59015",
+    "type": "upgrade",
+    "cost": 0,
+    "score": 0.439,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "block",
+        "value": 1,
+        "target": "self",
+        "trigger": "interrupt",
+        "condition": "When the villain attacks"
+      }
+    ]
+  },
+  {
+    "name": "The Golden City",
+    "code": "01045",
+    "type": "support",
+    "cost": 2,
+    "score": 1.0,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "draw",
+        "value": 2,
+        "target": "player",
+        "trigger": "alter_ego_action",
+        "condition": null
+      }
+    ]
+  },
+  {
+    "name": "Mentorship",
+    "code": "32194",
+    "type": "upgrade",
+    "cost": 0,
+    "score": 4.101,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "thwart",
+        "value": 5,
+        "target": "scheme",
+        "trigger": "hero_action",
+        "condition": "spend 3 resources of any type"
+      },
+      {
+        "type": "ready",
+        "value": 1,
+        "target": "ally",
+        "trigger": "hero_action",
+        "condition": null
+      },
+      {
+        "type": "remove_from_game",
+        "value": 1,
+        "target": "self",
+        "trigger": "hero_action",
+        "condition": null
+      }
+    ]
+  },
+  {
+    "name": "Operative Skill",
+    "code": "37013",
+    "type": "upgrade",
+    "cost": 2,
+    "score": 0.26,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "thwart",
+        "value": 1,
+        "target": "scheme",
+        "trigger": "interrupt",
+        "condition": "when you thwart"
+      }
+    ]
+  },
+  {
+    "name": "Solar Beam",
+    "code": "26008",
+    "type": "event",
+    "cost": 3,
+    "score": 1.892,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "damage",
+        "value": 7,
+        "target": "villain",
+        "trigger": "hero_action",
+        "condition": "If Vision is in Dense mass form"
+      },
+      {
+        "type": "thwart",
+        "value": 5,
+        "target": "scheme",
+        "trigger": "hero_action",
+        "condition": "If Vision is in Intangible mass form"
+      }
+    ]
+  },
+  {
+    "name": "Mark V Armor",
+    "code": "01036",
+    "type": "upgrade",
+    "cost": 3,
+    "score": 1.0,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "hp_boost",
+        "value": 6,
+        "target": "self",
+        "trigger": "constant",
+        "condition": null
+      }
+    ]
+  },
+  {
+    "name": "For Justice!",
+    "code": "01060",
+    "type": "event",
+    "cost": 2,
+    "score": 0.78,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "thwart",
+        "value": 3,
+        "target": "scheme",
+        "trigger": "hero_action",
+        "condition": "4 threat instead if you paid for this card using a [mental] resource"
+      }
+    ]
+  },
+  {
+    "name": "Pip the Pug",
+    "code": "40044",
+    "type": "support",
+    "cost": 1,
+    "score": 1.2,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "search",
+        "value": 1,
+        "target": "player",
+        "trigger": "alter_ego_action",
+        "condition": "Domino or POSSE"
+      }
+    ]
+  },
+  {
+    "name": "Cosmo",
+    "code": "21180b",
+    "type": "ally",
+    "cost": 0,
+    "score": 0.0,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "remove_from_game",
+        "value": 1,
+        "target": "self",
+        "trigger": "forced_response",
+        "condition": "when Cosmo leaves play"
+      }
+    ]
+  },
+  {
+    "name": "U.S. Agent",
+    "code": "04014",
+    "type": "ally",
+    "cost": 3,
+    "score": 0.167,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "retaliate",
+        "value": 1,
+        "target": "hero",
+        "trigger": "response",
+        "condition": null
+      }
+    ]
+  },
+  {
+    "name": "Milano",
+    "code": "16142",
+    "type": "support",
+    "cost": 0,
+    "score": 1.0,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "resource",
+        "value": 1,
+        "target": "self",
+        "trigger": "action",
+        "condition": null
+      }
+    ]
+  },
+  {
+    "name": "X-Man",
+    "code": "45175",
+    "type": "ally",
+    "cost": 4,
+    "score": 0.315,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "tough",
+        "value": 1,
+        "target": "self",
+        "trigger": "response",
+        "condition": "after X-Man enters your hand"
+      }
+    ]
+  },
+  {
+    "name": "Goliath",
+    "code": "04013",
+    "type": "ally",
+    "cost": 4,
+    "score": 0.345,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "stat_boost",
+        "value": 4,
+        "target": "self",
+        "trigger": "action",
+        "condition": "Max once per phase"
+      },
+      {
+        "type": "discard",
+        "value": 1,
+        "target": "self",
+        "trigger": "response",
+        "condition": "At the end of the phase"
+      }
+    ]
+  },
+  {
+    "name": "Savage Strike",
+    "code": "56017",
+    "type": "event",
+    "cost": 3,
+    "score": 0.94,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "stat_boost",
+        "value": 6,
+        "target": "self",
+        "trigger": "interrupt",
+        "condition": "When you make a basic attack"
+      },
+      {
+        "type": "piercing",
+        "value": 1,
+        "target": "self",
+        "trigger": "interrupt",
+        "condition": null
+      }
+    ]
+  },
+  {
+    "name": "Jubilee",
+    "code": "35003",
+    "type": "ally",
+    "cost": 2,
+    "score": 0.42,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "stat_boost",
+        "value": 2,
+        "target": "villain",
+        "trigger": "response",
+        "condition": "After Jubilee enters play; while Wolverine or Jubilee is making a basic attack against that enemy"
+      }
+    ]
+  },
+  {
+    "name": "Speed Cyclone",
+    "code": "14006",
+    "type": "event",
+    "cost": -1,
+    "score": 1.085,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "stun",
+        "value": 0,
+        "target": "each_enemy",
+        "trigger": "hero_action",
+        "condition": "X is the variable"
+      }
+    ]
+  },
+  {
+    "name": "Bad Boy",
+    "code": "17006",
+    "type": "support",
+    "cost": 3,
+    "score": 0.967,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "cancel",
+        "value": 0,
+        "target": "self",
+        "trigger": "interrupt",
+        "condition": "when you would take damage from villain's attack"
+      },
+      {
+        "type": "draw",
+        "value": 2,
+        "target": "player",
+        "trigger": "interrupt",
+        "condition": null
+      }
+    ]
+  },
+  {
+    "name": "Laser Goggles",
+    "code": "27184a",
+    "type": "upgrade",
+    "cost": 0,
+    "score": 0.12,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "stat_boost",
+        "value": -1,
+        "target": "self",
+        "trigger": "constant",
+        "condition": "THW"
+      },
+      {
+        "type": "stat_boost",
+        "value": 1,
+        "target": "self",
+        "trigger": "constant",
+        "condition": "ATK"
+      },
+      {
+        "type": "overkill",
+        "value": 1,
+        "target": "self",
+        "trigger": "constant",
+        "condition": "applies to basic attacks"
+      }
+    ]
+  }
+]

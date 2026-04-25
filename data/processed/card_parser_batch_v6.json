@@ -1,0 +1,458 @@
+[
+  {
+    "name": "Knife Leap",
+    "code": "19005",
+    "type": "event",
+    "cost": 3,
+    "score": 1.067,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "cost_reduction",
+        "value": 1,
+        "target": "self",
+        "trigger": "play",
+        "condition": "per vengeance counter on Drax"
+      },
+      {
+        "type": "stat_boost",
+        "value": 5,
+        "target": "self",
+        "trigger": "interrupt",
+        "condition": "when making a basic attack"
+      },
+      {
+        "type": "overkill",
+        "value": 1,
+        "target": "self",
+        "trigger": "interrupt",
+        "condition": null
+      },
+      {
+        "type": "piercing",
+        "value": 1,
+        "target": "self",
+        "trigger": "interrupt",
+        "condition": null
+      }
+    ]
+  },
+  {
+    "name": "Joining Forces",
+    "code": "26035",
+    "type": "event",
+    "cost": 4,
+    "score": 0.15,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "play_from_outside",
+        "value": 2,
+        "target": "player",
+        "trigger": "action",
+        "condition": "1 Avenger ally and 1 Guardian ally"
+      }
+    ]
+  },
+  {
+    "name": "Pheromones",
+    "code": "04036",
+    "type": "event",
+    "cost": 2,
+    "score": 1.847,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "stun",
+        "value": 1,
+        "target": "villain",
+        "trigger": "hero_action",
+        "condition": null
+      },
+      {
+        "type": "confuse",
+        "value": 1,
+        "target": "villain",
+        "trigger": "hero_action",
+        "condition": null
+      }
+    ]
+  },
+  {
+    "name": "Gamma Blast",
+    "code": "21007",
+    "type": "event",
+    "cost": 3,
+    "score": 1.748,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "damage",
+        "value": 7,
+        "target": "villain",
+        "trigger": "hero_action",
+        "condition": null
+      },
+      {
+        "type": "overkill",
+        "value": 1,
+        "target": "self",
+        "trigger": "hero_action",
+        "condition": "if already in Gamma energy form"
+      }
+    ]
+  },
+  {
+    "name": "Supernova Helmet",
+    "code": "28009",
+    "type": "upgrade",
+    "cost": 1,
+    "score": 1.0,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "other",
+        "value": 0,
+        "target": "hero",
+        "trigger": "constant",
+        "condition": "if target is Nova"
+      },
+      {
+        "type": "resource",
+        "value": 1,
+        "target": "self",
+        "trigger": "hero_action",
+        "condition": null
+      }
+    ]
+  },
+  {
+    "name": "Psi-Bow Attack",
+    "code": "41030",
+    "type": "event",
+    "cost": 2,
+    "score": 1.464,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "damage",
+        "value": 4,
+        "target": "villain",
+        "trigger": "hero_action",
+        "condition": null
+      },
+      {
+        "type": "other",
+        "value": 0,
+        "target": "self",
+        "trigger": "hero_action",
+        "condition": null
+      }
+    ]
+  },
+  {
+    "name": "Probability Field",
+    "code": "40049",
+    "type": "upgrade",
+    "cost": 2,
+    "score": 0.06,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "discard",
+        "value": 1,
+        "target": "player",
+        "trigger": "interrupt",
+        "condition": "when you use a basic power"
+      },
+      {
+        "type": "stat_boost",
+        "value": 1,
+        "target": "self",
+        "trigger": "interrupt",
+        "condition": "for each resource icon discarded"
+      }
+    ]
+  },
+  {
+    "name": "Gatekeeper",
+    "code": "32044",
+    "type": "upgrade",
+    "cost": 0,
+    "score": 3.081,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "hp_boost",
+        "value": 2,
+        "target": "ally",
+        "trigger": "constant",
+        "condition": null
+      },
+      {
+        "type": "thwart",
+        "value": 4,
+        "target": "main_scheme",
+        "trigger": "interrupt",
+        "condition": "When attached minion is defeated"
+      }
+    ]
+  },
+  {
+    "name": "Forge",
+    "code": "36022",
+    "type": "ally",
+    "cost": 2,
+    "score": 0.6,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "search",
+        "value": 1,
+        "target": "player",
+        "trigger": "response",
+        "condition": "after Forge enters play"
+      }
+    ]
+  },
+  {
+    "name": "Domino",
+    "code": "41031",
+    "type": "ally",
+    "cost": 3,
+    "score": 0.0,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "other",
+        "value": 0,
+        "target": "player",
+        "trigger": "response",
+        "condition": "after using basic powers"
+      }
+    ]
+  },
+  {
+    "name": "Hogun",
+    "code": "21192",
+    "type": "ally",
+    "cost": 0,
+    "score": 0.3,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "piercing",
+        "value": 1,
+        "target": "self",
+        "trigger": "constant",
+        "condition": null
+      }
+    ]
+  },
+  {
+    "name": "Patriot",
+    "code": "29016",
+    "type": "ally",
+    "cost": 3,
+    "score": 0.14,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "stat_boost",
+        "value": 1,
+        "target": "ally",
+        "trigger": "response",
+        "condition": "after Patriot enters play, choose a champion character"
+      }
+    ]
+  },
+  {
+    "name": "Frostbite",
+    "code": "46002",
+    "type": "upgrade",
+    "cost": 0,
+    "score": -0.7,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "stat_boost",
+        "value": -1,
+        "target": "ally",
+        "trigger": "constant",
+        "condition": null
+      },
+      {
+        "type": "remove_from_game",
+        "value": 1,
+        "target": "self",
+        "trigger": "forced_response",
+        "condition": "after attached enemy activates or leaves play"
+      }
+    ]
+  },
+  {
+    "name": "Reinforced Sinew",
+    "code": "14011",
+    "type": "upgrade",
+    "cost": 2,
+    "score": 0.35,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "stat_boost",
+        "value": 1,
+        "target": "ally",
+        "trigger": "constant",
+        "condition": null
+      }
+    ]
+  },
+  {
+    "name": "Swarm Tactics",
+    "code": "12020",
+    "type": "event",
+    "cost": 1,
+    "score": 1.5,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "other",
+        "value": 1,
+        "target": "self",
+        "trigger": "hero_action",
+        "condition": null
+      },
+      {
+        "type": "ready",
+        "value": 1,
+        "target": "self",
+        "trigger": "hero_action",
+        "condition": null
+      }
+    ]
+  },
+  {
+    "name": "Sonic Rifle",
+    "code": "20015",
+    "type": "upgrade",
+    "cost": 3,
+    "score": 0.377,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "confuse",
+        "value": 1,
+        "target": "villain",
+        "trigger": "hero_action",
+        "condition": "3 damage instead if already confused"
+      }
+    ]
+  },
+  {
+    "name": "Nightcrawler",
+    "code": "32011",
+    "type": "event",
+    "cost": 0,
+    "score": 0.0,
+    "tier": 3,
+    "complex": true,
+    "confidence": 0.0,
+    "effects": []
+  },
+  {
+    "name": "\"I am Groot\"",
+    "code": "16003",
+    "type": "event",
+    "cost": 3,
+    "score": 0.0,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "thwart",
+        "value": 0,
+        "target": "scheme",
+        "trigger": "hero_action",
+        "condition": "equal to the number of growth counters on Groot"
+      }
+    ]
+  },
+  {
+    "name": "Cypher",
+    "code": "41013",
+    "type": "ally",
+    "cost": 2,
+    "score": 0.3,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "draw",
+        "value": 1,
+        "target": "player",
+        "trigger": "response",
+        "condition": "After Cypher attacks and damages a confused enemy"
+      }
+    ]
+  },
+  {
+    "name": "Project Rebirth 2.0",
+    "code": "20007",
+    "type": "support",
+    "cost": 1,
+    "score": 2.58,
+    "tier": 1,
+    "complex": false,
+    "confidence": 1.0,
+    "effects": [
+      {
+        "type": "draw",
+        "value": 1,
+        "target": "player",
+        "trigger": "alter_ego_action",
+        "condition": "modal: choose one — draw or heal"
+      },
+      {
+        "type": "heal",
+        "value": 3,
+        "target": "hero",
+        "trigger": "alter_ego_action",
+        "condition": "modal: choose one — draw or heal"
+      }
+    ]
+  }
+]
