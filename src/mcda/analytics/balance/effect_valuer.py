@@ -681,7 +681,8 @@ class EffectValuer:
             )
 
         # Free ally from discard/hand: putting ally(ies) into play without paying cost
-        # Value = average ally cost saved (~3.0 ER per ally) × count.
+        # Value = search value + average ally cost saved (~3.0 ER per ally) × count.
+        # Search + free play are additive: you get to find the right card AND play it for free.
         if parsed.free_ally_from_discard:
             count = parsed.free_ally_count if parsed.free_ally_count > 0 else 1
             if getattr(parsed, "sneak_attack", False):
@@ -693,8 +694,8 @@ class EffectValuer:
                     * INLINE_EFFECT_PARAMS["free_ally_controlled_discount"]
                 )
             if "search" in counted:
-                # Replace search value with the more specific ally savings
-                breakdown["search"] = round(ally_cost_savings, 3)
+                # Add ally cost savings ON TOP of the search value
+                breakdown["search"] = round(breakdown["search"] + ally_cost_savings, 3)
             else:
                 breakdown["free_ally"] = round(ally_cost_savings, 3)
 
@@ -813,9 +814,15 @@ class EffectValuer:
         # Ready
         if parsed.ready_target:
             counted.add("ready")
+            # For events, the "exhaust" in text is a play requirement (exhaust something
+            # to get the effect), not an activation cost like on supports/upgrades.
+            # Don't penalize ready value for events' requires_exhaust.
+            is_event_exhaust = (card_type == "event" and parsed.requires_exhaust
+                                and not parsed.requires_spend)
+            ready_has_cost = (parsed.requires_exhaust or parsed.requires_spend) and not is_event_exhaust
             ready_val = self.value_ready(
                 parsed.ready_target,
-                has_cost=parsed.requires_exhaust or parsed.requires_spend,
+                has_cost=ready_has_cost,
                 is_response=parsed.is_response,
                 card_type=card_type
             )

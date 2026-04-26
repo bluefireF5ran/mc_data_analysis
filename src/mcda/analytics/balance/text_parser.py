@@ -358,6 +358,10 @@ class CardTextParser:
         # Hard: specific villain game state
         if re.search(r"if .*? stage", text) or re.search(r"if there (?:are|is) \d+ acceleration", text):
             return "hard"
+        # Moderate: keyword-restricted attacks (overkill/piercing/ranged requirement)
+        # "when your hero makes an attack that has a keyword" — not all heroes have keyword attacks
+        if re.search(r"attack that has a keyword", text):
+            return "moderate"
         # Moderate: game-state dependent (~50-60% of rounds)
         if (re.search(r"if .*? defeate?s?d", text)
                 or re.search(r"if .*? dealt? damage", text)
@@ -647,17 +651,21 @@ class CardTextParser:
         )
 
         # ── Static keyword detection (printed on the card itself) ──
-        retaliate_match = re.search(r'\bretaliate (\d+)\b', text_lower)
+        # Strip parenthetical expressions to avoid false positives from keyword
+        # lists like "(overkill, piercing, or ranged)" in Directed Force.
+        text_no_parens = re.sub(r'\([^)]*\)', '', text_lower)
+
+        retaliate_match = re.search(r'\bretaliate (\d+)\b', text_no_parens)
         if retaliate_match:
             parsed.has_retaliate = int(retaliate_match.group(1))
             parsed.has_effects = True
 
-        if re.search(r'\btoughness\b', text_lower):
+        if re.search(r'\btoughness\b', text_no_parens):
             parsed.has_toughness = True
             parsed.has_effects = True
 
         # Ranged as static keyword (not "gains ranged" which is a keyword_grant)
-        if re.search(r'\branged\b', text_lower) and not re.search(r'gains? ranged', text_lower):
+        if re.search(r'\branged\b', text_no_parens) and not re.search(r'gains? ranged', text_no_parens):
             parsed.has_ranged = True
             parsed.has_effects = True
 
@@ -916,6 +924,11 @@ class CardTextParser:
                 matches = self._RE_DAMAGE.findall(text)
                 if matches:
                     parsed.damage_amounts.extend([int(m) for m in matches])
+                # "deals N additional damage" — not caught by "deal N damage" regex
+                # because of the word "additional" (e.g., Directed Force)
+                addl_match = re.search(r"deals? (\d+) additional damage", text)
+                if addl_match and not matches:
+                    parsed.damage_amounts.append(int(addl_match.group(1)))
 
             if not parsed.damage_amounts:
                 return
@@ -936,8 +949,10 @@ class CardTextParser:
             parsed.damage_is_conditional = False  # This is not conditional, it's variable
             parsed.damage_conditional_type = "variable_damage"  # Mark as handled to prevent conditional detection from overwriting
 
-        # Check for ranged keyword
-        if "ranged" in text.lower():
+        # Check for ranged keyword on the attack itself (not in a keyword list)
+        # Exclude parenthetical lists like "(overkill, piercing, or ranged)"
+        text_no_parens_dmg = re.sub(r'\([^)]*\)', '', text.lower())
+        if "ranged" in text_no_parens_dmg:
             parsed.damage_has_ranged = True
 
         # Check for modal abilities (Wasp Sting type - different actions)
@@ -1529,7 +1544,8 @@ class CardTextParser:
                 parsed.ready_count = 2
         elif "ready an ally" in text:
             parsed.ready_target = "ally"
-        elif re.search(r"ready (?:a |that |another )?(?:[a-z-]+ )?character", text):
+        elif re.search(r"ready (?:a |that |another )?(?:\[\[.*?\]\]\s+)?(?:[a-z-]+\s+)?character", text):
+            # Handles "ready another [[avenger]] character" and "ready a character"
             parsed.ready_target = "character"
         elif "ready allies" in text or "ready [[AERIAL]]" in text or "ready AERIAL" in text:
             parsed.ready_target = "ally"  # Flying Formation
@@ -1675,8 +1691,10 @@ class CardTextParser:
         - Upgrade: "increase the amount of damage that event deals by its printed cost"
           (Honed Technique)
         """
-        # Fixed boost: "deals N additional damage" / "deals by N"
-        dmg_boost = re.search(r"deals? (\d+) additional damage", text)
+        # Fixed boost: "that event deals N additional damage" — must reference
+        # boosting ANOTHER event (resource/upgrade pattern), not the card's own effect.
+        # Directed Force: "that attack deals 2 additional damage" is the card's own effect.
+        dmg_boost = re.search(r"that event deals? (\d+) additional damage", text)
         if dmg_boost:
             parsed.event_damage_boost = int(dmg_boost.group(1))
 

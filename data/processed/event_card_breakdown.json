@@ -1,8 +1,8 @@
 {
   "total_events": 521,
-  "green": 431,
-  "yellow": 52,
-  "red": 38,
+  "green": 433,
+  "yellow": 51,
+  "red": 37,
   "green_cards": [
     {
       "name": "Adaptive Plumage",
@@ -630,14 +630,13 @@
     {
       "name": "Repulsor Blast",
       "cost": 1.0,
-      "score": 5.532,
+      "score": 1.932,
       "effects": {
         "damage": 0.85,
-        "event_damage_boost": 3.4,
         "resource_physical_baseline": 1.0,
         "resource_physical_bonus": 0.159
       },
-      "ratio": 2.766
+      "ratio": 0.966
     },
     {
       "name": "Supersonic Punch",
@@ -927,13 +926,13 @@
     {
       "name": "\"I Can Do This All Day\"",
       "cost": 1.0,
-      "score": 1.9289999999999998,
+      "score": 2.766,
       "effects": {
-        "ready": 0.837,
+        "ready": 1.674,
         "resource_mental_baseline": 1.0,
         "resource_mental_bonus": 0.169
       },
-      "ratio": 0.9644999999999999
+      "ratio": 1.383
     },
     {
       "name": "Cuts Both Ways",
@@ -1468,15 +1467,14 @@
     {
       "name": "Bird of Prey",
       "cost": 2.0,
-      "score": 5.284999999999999,
+      "score": 3.385,
       "effects": {
         "damage": 3.4,
-        "event_damage_boost": 1.7,
         "self_discard_cost": -1.0,
         "resource_physical_baseline": 1.0,
         "resource_physical_bonus": 0.159
       },
-      "ratio": 1.7616666666666665
+      "ratio": 1.1283333333333332
     },
     {
       "name": "Up, Up, and Away",
@@ -2420,16 +2418,16 @@
     {
       "name": "\"You Got This!\"",
       "cost": 1.0,
-      "score": 3.6519999999999997,
+      "score": 4.364000000000001,
       "effects": {
-        "ready": 0.711,
+        "ready": 1.423,
         "exhaust_hero_cost": -1.382,
         "power_boost": 1.7,
         "extra_activation": 1.128,
         "resource_energy_baseline": 1.0,
         "resource_energy_bonus": 0.172
       },
-      "ratio": 1.8259999999999998
+      "ratio": 2.1820000000000004
     },
     {
       "name": "Big Hands",
@@ -2854,14 +2852,13 @@
     {
       "name": "Telekinetic Blast",
       "cost": 3.0,
-      "score": 7.428,
+      "score": 5.527999999999999,
       "effects": {
         "damage": 5.1,
-        "event_damage_boost": 1.7,
         "resource_energy_baseline": 1.0,
         "resource_energy_bonus": 0.172
       },
-      "ratio": 1.857
+      "ratio": 1.3819999999999997
     },
     {
       "name": "Frenemies",
@@ -2878,15 +2875,14 @@
     {
       "name": "A Good Workout",
       "cost": 2.0,
-      "score": 5.6259999999999994,
+      "score": 3.726,
       "effects": {
         "damage": 3.4,
-        "event_damage_boost": 1.7,
         "self_discard_cost": -1.0,
         "resource_wild_baseline": 1.0,
         "resource_wild_bonus": 0.5
       },
-      "ratio": 1.875333333333333
+      "ratio": 1.242
     },
     {
       "name": "Luck Be a Lady",
@@ -3013,15 +3009,14 @@
     {
       "name": "Telekinetic Attack",
       "cost": 3.0,
-      "score": 9.948,
+      "score": 7.960000000000002,
       "effects": {
-        "damage": 5.563,
-        "event_damage_boost": 2.89,
-        "keyword_grants": 0.68,
+        "damage": 6.545000000000001,
+        "keyword_grants": 0.8,
         "resource_physical_baseline": 1.0,
         "resource_physical_bonus": 0.159
       },
-      "ratio": 2.487
+      "ratio": 1.9900000000000004
     },
     {
       "name": "Psychic Blast",
@@ -3167,6 +3162,18 @@
       "ratio": 2.498161535714286
     },
     {
+      "name": "Directed Force",
+      "cost": 0.0,
+      "score": 2.329625,
+      "effects": {
+        "damage": 1.9635000000000002,
+        "resource_physical_baseline": 1.0,
+        "resource_physical_bonus": 0.159,
+        "condition_tier_penalty": 0.65
+      },
+      "ratio": 2.329625
+    },
+    {
       "name": "Soaring Hearts",
       "cost": 2.0,
       "score": 4.585999999999999,
@@ -3304,16 +3311,15 @@
     {
       "name": "Southern Cross",
       "cost": 3.0,
-      "score": 10.371,
+      "score": 8.078000000000001,
       "effects": {
-        "damage": 4.08,
-        "stun": 1.476,
-        "draw": 1.28,
-        "event_damage_boost": 2.72,
+        "damage": 4.335,
+        "stun": 1.568,
+        "draw": 1.36,
         "resource_physical_baseline": 1.0,
         "resource_physical_bonus": 0.159
       },
-      "ratio": 2.59275
+      "ratio": 2.0195000000000003
     },
     {
       "name": "Energy Transfer",
@@ -3367,15 +3373,14 @@
     {
       "name": "Molecular Decay",
       "cost": 3.0,
-      "score": 6.817,
+      "score": 5.975,
       "effects": {
-        "damage": 3.612,
-        "damage_equals_boost": 0.932,
-        "event_damage_boost": 1.445,
+        "damage": 4.25,
+        "damage_equals_boost": 1.097,
         "resource_energy_baseline": 1.0,
         "resource_energy_bonus": 0.172
       },
-      "ratio": 1.70425
+      "ratio": 1.49375
     },
     {
       "name": "Warp Reality",
@@ -3481,16 +3486,15 @@
     {
       "name": "Swinging Silk Kick",
       "cost": 3.0,
-      "score": 10.611,
+      "score": 8.333,
       "effects": {
-        "damage": 5.236,
-        "event_damage_boost": 2.72,
-        "encounter_tuck": 1.2,
-        "keyword_grants": 0.64,
+        "damage": 5.563,
+        "encounter_tuck": 1.275,
+        "keyword_grants": 0.68,
         "resource_physical_baseline": 1.0,
         "resource_physical_bonus": 0.159
       },
-      "ratio": 2.65275
+      "ratio": 2.08325
     },
     {
       "name": "Wallcrawl",
@@ -3638,13 +3642,13 @@
     {
       "name": "Across the Spider-Verse",
       "cost": 2.0,
-      "score": 3.526,
+      "score": 5.6259999999999994,
       "effects": {
-        "search": 2.4,
+        "search": 4.5,
         "resource_wild_baseline": 1.0,
         "resource_wild_bonus": 0.5
       },
-      "ratio": 1.1753333333333333
+      "ratio": 1.875333333333333
     },
     {
       "name": "Young Love",
@@ -3656,6 +3660,19 @@
         "resource_wild_bonus": 0.5
       },
       "ratio": 1.0309700000000002
+    },
+    {
+      "name": "Arachnobatics",
+      "cost": 1.0,
+      "score": 6.085000000000001,
+      "effects": {
+        "damage": 1.445,
+        "stun": 1.568,
+        "confuse": 1.58,
+        "resource_mental_baseline": 1.0,
+        "resource_mental_bonus": 0.169
+      },
+      "ratio": 3.0425000000000004
     },
     {
       "name": "Double Life",
@@ -3833,15 +3850,14 @@
     {
       "name": "Sliding Shot",
       "cost": 3.0,
-      "score": 7.143649999999999,
+      "score": 4.053649999999999,
       "effects": {
         "damage": 4.25,
-        "event_damage_boost": 3.4,
         "resource_physical_baseline": 1.0,
         "resource_physical_bonus": 0.159,
         "condition_tier_penalty": 0.85
       },
-      "ratio": 1.7859124999999998
+      "ratio": 1.0134124999999998
     },
     {
       "name": "Air Supremacy",
@@ -4195,13 +4211,13 @@
     {
       "name": "Earth's Mightiest Heroes",
       "cost": 0.0,
-      "score": 1.772,
+      "score": 2.946,
       "effects": {
-        "ready": 0.5,
+        "ready": 1.674,
         "resource_energy_baseline": 1.0,
         "resource_energy_bonus": 0.172
       },
-      "ratio": 1.772
+      "ratio": 2.946
     },
     {
       "name": "Venom Blast",
@@ -4843,14 +4859,13 @@
     {
       "name": "Ionic Blast",
       "cost": 1.0,
-      "score": 7.245,
+      "score": 3.645,
       "effects": {
         "damage": 2.55,
-        "event_damage_boost": 3.4,
         "resource_energy_baseline": 1.0,
         "resource_energy_bonus": 0.172
       },
-      "ratio": 3.6225
+      "ratio": 1.8225
     },
     {
       "name": "Starstruck",
@@ -4928,15 +4943,14 @@
     {
       "name": "Pinpoint Strike",
       "cost": 3.0,
-      "score": 6.431604999999999,
+      "score": 5.96921,
       "effects": {
-        "damage": 5.563,
-        "event_damage_boost": 1.445,
-        "keyword_grants": 0.68,
+        "damage": 6.545000000000001,
+        "keyword_grants": 0.8,
         "resource_mental_baseline": 1.0,
         "resource_mental_bonus": 0.169
       },
-      "ratio": 1.6079012499999998
+      "ratio": 1.4923025
     },
     {
       "name": "Rapid Growth",
@@ -4988,14 +5002,13 @@
     {
       "name": "All for One",
       "cost": 2.0,
-      "score": 5.247999999999999,
+      "score": 3.348,
       "effects": {
         "damage": 2.55,
-        "event_damage_boost": 1.7,
         "resource_energy_baseline": 1.0,
         "resource_energy_bonus": 0.172
       },
-      "ratio": 1.7493333333333332
+      "ratio": 1.1159999999999999
     },
     {
       "name": "Perseverance",
@@ -5176,6 +5189,18 @@
         "resource_wild_bonus": 0.5
       },
       "ratio": 4.295
+    },
+    {
+      "name": "Full Blast",
+      "cost": 1.0,
+      "score": 9.662,
+      "effects": {
+        "damage": 7.48,
+        "keyword_grants": 0.9,
+        "resource_physical_baseline": 1.0,
+        "resource_physical_bonus": 0.159
+      },
+      "ratio": 4.831
     },
     {
       "name": "Exhausting Personality",
@@ -5439,14 +5464,13 @@
     {
       "name": "Karmic Blast",
       "cost": 2.0,
-      "score": 16.285,
+      "score": 14.385,
       "effects": {
         "damage": 13.6,
-        "event_damage_boost": 1.7,
         "resource_physical_baseline": 1.0,
         "resource_physical_bonus": 0.159
       },
-      "ratio": 5.428333333333334
+      "ratio": 4.795
     },
     {
       "name": "Bulletproof Protector",
@@ -5539,18 +5563,6 @@
       "ratio": 5.75
     },
     {
-      "name": "Directed Force",
-      "cost": 0.0,
-      "score": 5.159,
-      "effects": {
-        "event_damage_boost": 3.4,
-        "ranged_passive": 0.3,
-        "resource_physical_baseline": 1.0,
-        "resource_physical_bonus": 0.159
-      },
-      "ratio": 5.159
-    },
-    {
       "name": "Bulletproof Belle",
       "cost": 1.0,
       "score": 10.063008928571428,
@@ -5584,20 +5596,6 @@
         "resource_mental_bonus": 0.169
       },
       "ratio": 4.468999999999999
-    },
-    {
-      "name": "Arachnobatics",
-      "cost": 1.0,
-      "score": 9.895000000000001,
-      "effects": {
-        "damage": 1.36,
-        "stun": 1.476,
-        "confuse": 1.487,
-        "event_damage_boost": 4.08,
-        "resource_mental_baseline": 1.0,
-        "resource_mental_bonus": 0.169
-      },
-      "ratio": 4.947500000000001
     },
     {
       "name": "Homeland Intervention",
@@ -5810,18 +5808,6 @@
         "resource_mental_bonus": 0.169
       },
       "ratio": 7.053999999999999
-    },
-    {
-      "name": "Full Blast",
-      "cost": 1.0,
-      "score": 15.382000000000001,
-      "effects": {
-        "event_damage_boost": 13.6,
-        "keyword_grants": 0.5,
-        "resource_physical_baseline": 1.0,
-        "resource_physical_bonus": 0.159
-      },
-      "ratio": 7.691000000000001
     },
     {
       "name": "'Pool Inspection",

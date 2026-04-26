@@ -1,5 +1,5 @@
 {
-  "total_suspicious": 147,
+  "total_suspicious": 151,
   "events": [
     {
       "name": "Razor Dive",
@@ -252,6 +252,19 @@
       "text": "<b>Action</b>: Change your form <i>(flip your identity card)</i>. Then, draw up to your printed hand size."
     },
     {
+      "name": "Repulsor Blast",
+      "cost": 1.0,
+      "score": 1.932,
+      "ratio": 0.966,
+      "num_effects": 3,
+      "effects": {
+        "damage": 0.85,
+        "resource_physical_baseline": 1.0,
+        "resource_physical_bonus": 0.159
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 1 damage to an enemy and discard the top 5 cards of your deck. For each printed [energy] resource discarded this way, deal 2 additional damage to that enemy."
+    },
+    {
       "name": "Ancestral Knowledge",
       "cost": 1.0,
       "score": 1.964785,
@@ -344,19 +357,6 @@
         "resource_physical_bonus": 0.159
       },
       "text": "<b>Hero Interrupt</b>: When you make a basic attack, you get +6 ATK for this attack. This attack gains piercing."
-    },
-    {
-      "name": "\"I Can Do This All Day\"",
-      "cost": 1.0,
-      "score": 1.9289999999999998,
-      "ratio": 0.9644999999999999,
-      "num_effects": 3,
-      "effects": {
-        "ready": 0.837,
-        "resource_mental_baseline": 1.0,
-        "resource_mental_bonus": 0.169
-      },
-      "text": "<b>Hero Interrupt</b> <i>(defense)</i>: When an enemy attacks, declare your hero as the defender without exhausting them."
     },
     {
       "name": "The Futurist",
@@ -512,6 +512,20 @@
         "resource_physical_bonus": 0.159
       },
       "text": "<b>Hero Action</b> <i>(attack)</i>: Heal 2 damage from your hero \u2192 deal 2 damage to an enemy."
+    },
+    {
+      "name": "Bird of Prey",
+      "cost": 2.0,
+      "score": 3.385,
+      "ratio": 1.1283333333333332,
+      "num_effects": 4,
+      "effects": {
+        "damage": 3.4,
+        "self_discard_cost": -1.0,
+        "resource_physical_baseline": 1.0,
+        "resource_physical_bonus": 0.159
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy. You may discard the top card of the encounter deck to deal 1 additional damage to that enemy for each icon ([star] and [boost]) in the discarded card's boost area."
     },
     {
       "name": "Bird's-Eye View",
@@ -1204,12 +1218,11 @@
     {
       "name": "Telekinetic Blast",
       "cost": 3.0,
-      "score": 7.428,
-      "ratio": 1.857,
-      "num_effects": 4,
+      "score": 5.527999999999999,
+      "ratio": 1.3819999999999997,
+      "num_effects": 3,
       "effects": {
         "damage": 5.1,
-        "event_damage_boost": 1.7,
         "resource_energy_baseline": 1.0,
         "resource_energy_bonus": 0.172
       },
@@ -1227,6 +1240,20 @@
         "resource_mental_bonus": 0.169
       },
       "text": "Play only if there is a side scheme in the victory display.\n<b>Hero Action</b>: Until the end of the phase, allies you control do not take consequential damage."
+    },
+    {
+      "name": "A Good Workout",
+      "cost": 2.0,
+      "score": 3.726,
+      "ratio": 1.242,
+      "num_effects": 4,
+      "effects": {
+        "damage": 3.4,
+        "self_discard_cost": -1.0,
+        "resource_wild_baseline": 1.0,
+        "resource_wild_bonus": 0.5
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy and discard the top card of your deck. For each resource icon discarded this way, deal 1 additional damage to an enemy."
     },
     {
       "name": "Right Place, Right Time",
@@ -1285,13 +1312,12 @@
     {
       "name": "Telekinetic Attack",
       "cost": 3.0,
-      "score": 9.948,
-      "ratio": 2.487,
-      "num_effects": 5,
+      "score": 7.960000000000002,
+      "ratio": 1.9900000000000004,
+      "num_effects": 4,
       "effects": {
-        "damage": 5.563,
-        "event_damage_boost": 2.89,
-        "keyword_grants": 0.68,
+        "damage": 6.545000000000001,
+        "keyword_grants": 0.8,
         "resource_physical_baseline": 1.0,
         "resource_physical_bonus": 0.159
       },
@@ -1365,6 +1391,21 @@
       "text": "<b>Hero Action</b>: Deal 1 damage to the villain and each minion engaged with you."
     },
     {
+      "name": "Southern Cross",
+      "cost": 3.0,
+      "score": 8.078000000000001,
+      "ratio": 2.0195000000000003,
+      "num_effects": 5,
+      "effects": {
+        "damage": 4.335,
+        "stun": 1.568,
+        "draw": 1.36,
+        "resource_physical_baseline": 1.0,
+        "resource_physical_bonus": 0.159
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 6 damage to an enemy. If Rogue has:\n\u2022 [[AERIAL]], this attack deals 2 additional damage.\n\u2022 Retaliate, stun that enemy.\n\u2022 Stalwart, draw 1 card."
+    },
+    {
       "name": "Energy Transfer",
       "cost": 2.0,
       "score": 4.013349999999999,
@@ -1382,13 +1423,12 @@
     {
       "name": "Molecular Decay",
       "cost": 3.0,
-      "score": 6.817,
-      "ratio": 1.70425,
-      "num_effects": 5,
+      "score": 5.975,
+      "ratio": 1.49375,
+      "num_effects": 4,
       "effects": {
-        "damage": 3.612,
-        "damage_equals_boost": 0.932,
-        "event_damage_boost": 1.445,
+        "damage": 4.25,
+        "damage_equals_boost": 1.097,
         "resource_energy_baseline": 1.0,
         "resource_energy_bonus": 0.172
       },
@@ -1433,6 +1473,21 @@
         "resource_physical_bonus": 0.159
       },
       "text": "<b>Alter-Ego Action</b>: Heal damage from your alter-ego equal to your REC."
+    },
+    {
+      "name": "Swinging Silk Kick",
+      "cost": 3.0,
+      "score": 8.333,
+      "ratio": 2.08325,
+      "num_effects": 5,
+      "effects": {
+        "damage": 5.563,
+        "encounter_tuck": 1.275,
+        "keyword_grants": 0.68,
+        "resource_physical_baseline": 1.0,
+        "resource_physical_bonus": 0.159
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 7 damage to an enemy. You may discard a card tucked under Silk from the same encounter set as that enemy. If you do, this attack deals 2 additional damage and gains overkill."
     },
     {
       "name": "\"Stop Hitting Yourself\"",
@@ -1488,19 +1543,6 @@
         "resource_physical_bonus": 0.159
       },
       "text": "Requirement ([physical]) <i>(While paying for this card, spend the listed resources.)</i>\n<b>Hero Action</b>: Heal 2 damage from your hero \u2192 ready your hero."
-    },
-    {
-      "name": "Across the Spider-Verse",
-      "cost": 2.0,
-      "score": 3.526,
-      "ratio": 1.1753333333333333,
-      "num_effects": 3,
-      "effects": {
-        "search": 2.4,
-        "resource_wild_baseline": 1.0,
-        "resource_wild_bonus": 0.5
-      },
-      "text": "Max 1 per deck.\n<b>Hero Action</b>: Exhaust a [[Web-Warrior]] card you control \u2192 search your discard pile for a [[Web-Warrior]] ally and put it into play, then choose a player. That player may spend 3 resources of any type to repeat this ability."
     },
     {
       "name": "Swing In",
@@ -1585,12 +1627,11 @@
     {
       "name": "Sliding Shot",
       "cost": 3.0,
-      "score": 7.143649999999999,
-      "ratio": 1.7859124999999998,
-      "num_effects": 5,
+      "score": 4.053649999999999,
+      "ratio": 1.0134124999999998,
+      "num_effects": 4,
       "effects": {
         "damage": 4.25,
-        "event_damage_boost": 3.4,
         "resource_physical_baseline": 1.0,
         "resource_physical_bonus": 0.159,
         "condition_tier_penalty": 0.85
@@ -1926,13 +1967,12 @@
     {
       "name": "Pinpoint Strike",
       "cost": 3.0,
-      "score": 6.431604999999999,
-      "ratio": 1.6079012499999998,
-      "num_effects": 5,
+      "score": 5.96921,
+      "ratio": 1.4923025,
+      "num_effects": 4,
       "effects": {
-        "damage": 5.563,
-        "event_damage_boost": 1.445,
-        "keyword_grants": 0.68,
+        "damage": 6.545000000000001,
+        "keyword_grants": 0.8,
         "resource_mental_baseline": 1.0,
         "resource_mental_bonus": 0.169
       },
@@ -1979,6 +2019,19 @@
         "condition_tier_penalty": 0.4
       },
       "text": "Play only if your identity has the [[Avenger]] trait.\n<b>Hero Action</b> <i>(thwart)</i>: Remove 2 threat from the main scheme. Remove X additional threat from the main scheme (to a maximum of 3), where X is equal to the villain's stage number."
+    },
+    {
+      "name": "All for One",
+      "cost": 2.0,
+      "score": 3.348,
+      "ratio": 1.1159999999999999,
+      "num_effects": 3,
+      "effects": {
+        "damage": 2.55,
+        "resource_energy_baseline": 1.0,
+        "resource_energy_bonus": 0.172
+      },
+      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 3 damage to an enemy and exhaust any number of [[Avenger]] characters you control. Deal 1 additional damage to that enemy for each character exhausted this way."
     },
     {
       "name": "Critical Hit",
