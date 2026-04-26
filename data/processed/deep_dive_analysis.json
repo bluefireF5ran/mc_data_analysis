@@ -12,7 +12,7 @@
   {
     "name": "The Hard Call",
     "cost": 2.0,
-    "raw_score": 5.343999999999999,
+    "raw_score": 5.504999999999999,
     "effects": {
       "damage": 4.71,
       "resource_mental_baseline": 1.0,
@@ -22,7 +22,7 @@
   {
     "name": "Concussive Blast",
     "cost": 3.0,
-    "raw_score": 6.891,
+    "raw_score": 7.389,
     "effects": {
       "damage": 5.1,
       "ready": 1.674,

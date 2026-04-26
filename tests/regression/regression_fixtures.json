@@ -3,7 +3,7 @@
     "code": "50002",
     "type_code": "ally",
     "cost": 4,
-    "er_score": 5.345
+    "er_score": 6.293
   },
   "Maria Hill": {
     "code": "50001a",
@@ -15,25 +15,25 @@
     "code": "01066",
     "type_code": "ally",
     "cost": 3,
-    "er_score": 4.807
+    "er_score": 5.294
   },
   "Black Cat": {
     "code": "01002",
     "type_code": "ally",
     "cost": 2,
-    "er_score": 7.004
+    "er_score": 7.171
   },
   "Jessica Jones": {
     "code": "01059",
     "type_code": "ally",
     "cost": 3,
-    "er_score": 5.504
+    "er_score": 5.991
   },
   "Heroic Strike": {
     "code": "03004",
     "type_code": "event",
     "cost": 3,
-    "er_score": 7.362
+    "er_score": 7.86
   },
   "Emergency": {
     "code": "01085",
@@ -45,25 +45,25 @@
     "code": "03015",
     "type_code": "event",
     "cost": 4,
-    "er_score": 5.657
+    "er_score": 6.667
   },
   "Uppercut": {
     "code": "01054",
     "type_code": "event",
     "cost": 3,
-    "er_score": 4.267
+    "er_score": 4.765
   },
   "Swinging Web Kick": {
     "code": "01005",
     "type_code": "event",
     "cost": 3,
-    "er_score": 6.827
+    "er_score": 7.325
   },
   "Combat Training": {
     "code": "01057",
     "type_code": "upgrade",
     "cost": 2,
-    "er_score": 6.705
+    "er_score": 6.787
   },
   "Indomitable": {
     "code": "01082",
@@ -87,7 +87,7 @@
     "code": "01091",
     "type_code": "support",
     "cost": 4,
-    "er_score": 2.08
+    "er_score": 2.548
   },
   "Energy": {
     "code": "01088",

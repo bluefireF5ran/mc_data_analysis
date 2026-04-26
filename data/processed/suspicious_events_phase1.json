@@ -1,11 +1,11 @@
 {
-  "total_suspicious": 151,
+  "total_suspicious": 147,
   "events": [
     {
       "name": "Razor Dive",
       "cost": 3.0,
-      "score": 8.0075,
-      "ratio": 2.001875,
+      "score": 8.505500000000001,
+      "ratio": 2.1263750000000003,
       "num_effects": 5,
       "effects": {
         "damage": 5.8905,
@@ -19,8 +19,8 @@
     {
       "name": "Giant Stomp",
       "cost": 3.0,
-      "score": 5.40738,
-      "ratio": 1.351845,
+      "score": 5.905379999999999,
+      "ratio": 1.4763449999999998,
       "num_effects": 3,
       "effects": {
         "damage": 7.52,
@@ -32,8 +32,8 @@
     {
       "name": "Hive Mind",
       "cost": 2.0,
-      "score": 0.25163500000000005,
-      "ratio": 0.08387833333333335,
+      "score": 0.4126350000000001,
+      "ratio": 0.13754500000000003,
       "num_effects": 2,
       "effects": {
         "resource_physical_baseline": 1.0,
@@ -44,22 +44,23 @@
     {
       "name": "Muster Courage",
       "cost": 3.0,
-      "score": 5.260358035714285,
-      "ratio": 1.3150895089285712,
-      "num_effects": 4,
+      "score": 2.9596432142857148,
+      "ratio": 0.7399108035714287,
+      "num_effects": 5,
       "effects": {
         "damage": 1.7,
         "tough": 2.1388580357142857,
         "resource_physical_baseline": 1.0,
-        "resource_physical_bonus": 0.159
+        "resource_physical_bonus": 0.159,
+        "condition_tier_penalty": 0.4
       },
       "text": "Play only if your identity has the [[Avenger]] trait.\n<b>Hero Action:</b> Give up to X friendly characters a tough status card (to a maximum of 3 characters), where X is equal to the villain's stage number."
     },
     {
       "name": "Concussive Blast",
       "cost": 3.0,
-      "score": 6.891,
-      "ratio": 1.72275,
+      "score": 7.389,
+      "ratio": 1.84725,
       "num_effects": 4,
       "effects": {
         "damage": 5.1,
@@ -72,8 +73,8 @@
     {
       "name": "Side-by-Side",
       "cost": 2.0,
-      "score": 4.3260000000000005,
-      "ratio": 1.4420000000000002,
+      "score": 4.487,
+      "ratio": 1.4956666666666667,
       "num_effects": 6,
       "effects": {
         "heal": 0.576,
@@ -88,8 +89,8 @@
     {
       "name": "Suit Up",
       "cost": 2.0,
-      "score": 2.9996349999999996,
-      "ratio": 0.9998783333333332,
+      "score": 3.160635,
+      "ratio": 1.053545,
       "num_effects": 4,
       "effects": {
         "search": 2.0,
@@ -102,8 +103,8 @@
     {
       "name": "All-Points Bulletin",
       "cost": 2.0,
-      "score": 3.2380000000000004,
-      "ratio": 1.0793333333333335,
+      "score": 3.399,
+      "ratio": 1.133,
       "num_effects": 3,
       "effects": {
         "threat": 2.601,
@@ -115,8 +116,8 @@
     {
       "name": "Spray Fire",
       "cost": 3.0,
-      "score": 5.126999999999999,
-      "ratio": 1.2817499999999997,
+      "score": 5.624999999999999,
+      "ratio": 1.4062499999999998,
       "num_effects": 4,
       "effects": {
         "damage": 4.71,
@@ -129,8 +130,8 @@
     {
       "name": "Covert Ops",
       "cost": 3.0,
-      "score": 5.872,
-      "ratio": 1.468,
+      "score": 6.369999999999999,
+      "ratio": 1.5924999999999998,
       "num_effects": 5,
       "effects": {
         "threat": 2.948,
@@ -144,8 +145,8 @@
     {
       "name": "Dance of Death",
       "cost": 3.0,
-      "score": 5.029999999999999,
-      "ratio": 1.2574999999999998,
+      "score": 5.527999999999999,
+      "ratio": 1.3819999999999997,
       "num_effects": 3,
       "effects": {
         "damage": 5.1,
@@ -157,22 +158,23 @@
     {
       "name": "Stealth Strike",
       "cost": 3.0,
-      "score": 5.260999999999999,
-      "ratio": 1.3152499999999998,
-      "num_effects": 4,
+      "score": 3.7529500000000007,
+      "ratio": 0.9382375000000002,
+      "num_effects": 5,
       "effects": {
         "damage": 3.4,
         "threat": 1.734,
         "resource_mental_baseline": 1.0,
-        "resource_mental_bonus": 0.169
+        "resource_mental_bonus": 0.169,
+        "condition_tier_penalty": 0.65
       },
       "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy. If that enemy is defeated by this attack, remove 2 threat from a scheme."
     },
     {
       "name": "Heroic Strike",
       "cost": 3.0,
-      "score": 7.062289285714286,
-      "ratio": 1.7655723214285715,
+      "score": 7.560289285714286,
+      "ratio": 1.8900723214285715,
       "num_effects": 4,
       "effects": {
         "damage": 5.1,
@@ -185,8 +187,8 @@
     {
       "name": "Swinging Web Kick",
       "cost": 3.0,
-      "score": 6.7269999999999985,
-      "ratio": 1.6817499999999996,
+      "score": 7.224999999999999,
+      "ratio": 1.8062499999999997,
       "num_effects": 3,
       "effects": {
         "damage": 6.8,
@@ -198,8 +200,8 @@
     {
       "name": "Crisis Interdiction",
       "cost": 2.0,
-      "score": 4.1049999999999995,
-      "ratio": 1.3683333333333332,
+      "score": 4.265999999999999,
+      "ratio": 1.4219999999999997,
       "num_effects": 3,
       "effects": {
         "threat": 3.468,
@@ -211,8 +213,8 @@
     {
       "name": "Photonic Blast",
       "cost": 3.0,
-      "score": 5.9670000000000005,
-      "ratio": 1.4917500000000001,
+      "score": 6.465,
+      "ratio": 1.61625,
       "num_effects": 4,
       "effects": {
         "damage": 4.25,
@@ -225,8 +227,8 @@
     {
       "name": "Ground Stomp",
       "cost": 2.0,
-      "score": 2.2039999999999997,
-      "ratio": 0.7346666666666666,
+      "score": 2.365,
+      "ratio": 0.7883333333333334,
       "num_effects": 3,
       "effects": {
         "damage": 1.57,
@@ -238,8 +240,8 @@
     {
       "name": "Split Personality",
       "cost": 3.0,
-      "score": 3.8299999999999996,
-      "ratio": 0.9574999999999999,
+      "score": 4.327999999999999,
+      "ratio": 1.0819999999999999,
       "num_effects": 4,
       "effects": {
         "hand_redraw": 3.2,
@@ -265,8 +267,8 @@
     {
       "name": "Uppercut",
       "cost": 3.0,
-      "score": 4.167,
-      "ratio": 1.04175,
+      "score": 4.664999999999999,
+      "ratio": 1.1662499999999998,
       "num_effects": 3,
       "effects": {
         "damage": 4.25,
@@ -278,8 +280,8 @@
     {
       "name": "For Justice!",
       "cost": 2.0,
-      "score": 3.2380000000000004,
-      "ratio": 1.0793333333333335,
+      "score": 3.399,
+      "ratio": 1.133,
       "num_effects": 3,
       "effects": {
         "threat": 2.601,
@@ -291,8 +293,8 @@
     {
       "name": "Lead from the Front",
       "cost": 2.0,
-      "score": 4.271,
-      "ratio": 1.4236666666666666,
+      "score": 4.4319999999999995,
+      "ratio": 1.4773333333333332,
       "num_effects": 4,
       "effects": {
         "hero_atk_boost": 1.7,
@@ -305,8 +307,8 @@
     {
       "name": "Haymaker",
       "cost": 2.0,
-      "score": 3.1870000000000003,
-      "ratio": 1.0623333333333334,
+      "score": 3.348,
+      "ratio": 1.1159999999999999,
       "num_effects": 3,
       "effects": {
         "damage": 2.55,
@@ -318,8 +320,8 @@
     {
       "name": "Coup de Gr\u00e2ce",
       "cost": 2.0,
-      "score": 3.7319999999999993,
-      "ratio": 1.2439999999999998,
+      "score": 3.892999999999999,
+      "ratio": 1.2976666666666663,
       "num_effects": 3,
       "effects": {
         "defeat_minion": 3.851,
@@ -331,8 +333,8 @@
     {
       "name": "Savage Strike",
       "cost": 3.0,
-      "score": 6.212999999999999,
-      "ratio": 1.5532499999999998,
+      "score": 6.710999999999999,
+      "ratio": 1.6777499999999999,
       "num_effects": 5,
       "effects": {
         "hero_atk_boost": 4.335,
@@ -359,8 +361,8 @@
     {
       "name": "The Futurist",
       "cost": 2.0,
-      "score": 3.9959999999999996,
-      "ratio": 1.3319999999999999,
+      "score": 4.156999999999999,
+      "ratio": 1.3856666666666664,
       "num_effects": 4,
       "effects": {
         "threat": 1.734,
@@ -373,8 +375,8 @@
     {
       "name": "Recruited by Cap",
       "cost": 3.0,
-      "score": 7.933,
-      "ratio": 1.98325,
+      "score": 8.431000000000001,
+      "ratio": 2.1077500000000002,
       "num_effects": 3,
       "effects": {
         "leader_minion_move": 7.675,
@@ -384,23 +386,10 @@
       "text": "<b>Action<b/>: Choose a minion engaged with you and choose a player on the enemy team. That minion engages that player."
     },
     {
-      "name": "Double Agent",
-      "cost": 2.0,
-      "score": 4.433,
-      "ratio": 1.4776666666666667,
-      "num_effects": 3,
-      "effects": {
-        "threat": 3.468,
-        "resource_wild_baseline": 1.0,
-        "resource_wild_bonus": 0.5
-      },
-      "text": "<b>Action</b>: Remove 2 threat from the main scheme. Place 2 threat on your leader's main scheme."
-    },
-    {
       "name": "Tactical Brilliance",
       "cost": 2.0,
-      "score": 3.8895,
-      "ratio": 1.2965,
+      "score": 4.0504999999999995,
+      "ratio": 1.3501666666666665,
       "num_effects": 4,
       "effects": {
         "threat": 2.601,
@@ -413,8 +402,8 @@
     {
       "name": "This Card is Fire",
       "cost": 3.0,
-      "score": 8.19,
-      "ratio": 2.0475,
+      "score": 8.688,
+      "ratio": 2.172,
       "num_effects": 4,
       "effects": {
         "damage_sustained": 8.5,
@@ -427,8 +416,8 @@
     {
       "name": "Cutupper",
       "cost": 3.0,
-      "score": 6.212289285714284,
-      "ratio": 1.553072321428571,
+      "score": 6.710289285714285,
+      "ratio": 1.6775723214285712,
       "num_effects": 4,
       "effects": {
         "damage": 4.25,
@@ -441,8 +430,8 @@
     {
       "name": "Mulligan",
       "cost": 3.0,
-      "score": 3.1269999999999993,
-      "ratio": 0.7817499999999998,
+      "score": 3.6249999999999996,
+      "ratio": 0.9062499999999999,
       "num_effects": 3,
       "effects": {
         "hand_redraw": 3.2,
@@ -454,8 +443,8 @@
     {
       "name": "Knife Leap",
       "cost": 3.0,
-      "score": 5.574999999999999,
-      "ratio": 1.3937499999999998,
+      "score": 6.0729999999999995,
+      "ratio": 1.5182499999999999,
       "num_effects": 5,
       "effects": {
         "hero_atk_boost": 3.612,
@@ -469,22 +458,23 @@
     {
       "name": "Hard Knocks",
       "cost": 3.0,
-      "score": 6.960358035714284,
-      "ratio": 1.740089508928571,
-      "num_effects": 4,
+      "score": 5.314107723214286,
+      "ratio": 1.3285269308035714,
+      "num_effects": 5,
       "effects": {
         "damage": 3.4,
         "tough": 2.1388580357142857,
         "resource_physical_baseline": 1.0,
-        "resource_physical_bonus": 0.159
+        "resource_physical_bonus": 0.159,
+        "condition_tier_penalty": 0.65
       },
       "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy. If that enemy is defeated by this attack, give your hero a tough status card."
     },
     {
       "name": "Astral Projection",
       "cost": 2.0,
-      "score": 1.3840000000000001,
-      "ratio": 0.4613333333333334,
+      "score": 1.5450000000000002,
+      "ratio": 0.515,
       "num_effects": 3,
       "effects": {
         "scout": 0.75,
@@ -496,8 +486,8 @@
     {
       "name": "Magic Blast",
       "cost": 3.0,
-      "score": 7.536,
-      "ratio": 1.884,
+      "score": 8.034,
+      "ratio": 2.0085,
       "num_effects": 6,
       "effects": {
         "damage": 5.058,
@@ -512,8 +502,8 @@
     {
       "name": "Momentum Shift",
       "cost": 2.0,
-      "score": 3.9639999999999995,
-      "ratio": 1.3213333333333332,
+      "score": 4.124999999999999,
+      "ratio": 1.3749999999999998,
       "num_effects": 4,
       "effects": {
         "damage": 1.7,
@@ -526,8 +516,8 @@
     {
       "name": "Bird's-Eye View",
       "cost": 2.0,
-      "score": -0.366,
-      "ratio": -0.122,
+      "score": -0.20499999999999996,
+      "ratio": -0.06833333333333332,
       "num_effects": 3,
       "effects": {
         "self_discard_cost": -1.0,
@@ -539,8 +529,8 @@
     {
       "name": "Strength in Diversity",
       "cost": 2.0,
-      "score": 3.2358499999999992,
-      "ratio": 1.0786166666666663,
+      "score": 3.3968499999999997,
+      "ratio": 1.1322833333333333,
       "num_effects": 4,
       "effects": {
         "threat": 2.601,
@@ -553,8 +543,8 @@
     {
       "name": "Royal Flush",
       "cost": 3.0,
-      "score": 6.08,
-      "ratio": 1.52,
+      "score": 6.577999999999999,
+      "ratio": 1.6444999999999999,
       "num_effects": 4,
       "effects": {
         "damage": 5.1,
@@ -565,25 +555,10 @@
       "text": "<b>Hero Action</b> <i>(attack)</i>: Place 1 charge counter on Gambit. Deal 0 damage to an enemy. Deal 0 damage to an enemy. Deal 0 damage to an enemy."
     },
     {
-      "name": "Creole Charmer",
-      "cost": 2.0,
-      "score": 4.4397,
-      "ratio": 1.4799,
-      "num_effects": 5,
-      "effects": {
-        "threat": 2.211,
-        "confuse": 1.422,
-        "remove_status": 1.175,
-        "resource_energy_baseline": 1.0,
-        "resource_energy_bonus": 0.172
-      },
-      "text": "<b>Alter-Ego Action</b> <i>(thwart)</i>: Remove 3 threat from a scheme. If this removes the last threat from that scheme, confuse the villain."
-    },
-    {
       "name": "Breaking and Entering",
       "cost": 2.0,
-      "score": 3.2380000000000004,
-      "ratio": 1.0793333333333335,
+      "score": 3.399,
+      "ratio": 1.133,
       "num_effects": 3,
       "effects": {
         "threat": 2.601,
@@ -595,8 +570,8 @@
     {
       "name": "Forward Momentum",
       "cost": 2.0,
-      "score": 3.2350000000000003,
-      "ratio": 1.0783333333333334,
+      "score": 3.396,
+      "ratio": 1.132,
       "num_effects": 3,
       "effects": {
         "threat": 2.601,
@@ -608,8 +583,8 @@
     {
       "name": "Hit and Run",
       "cost": 3.0,
-      "score": 3.5639999999999996,
-      "ratio": 0.8909999999999999,
+      "score": 4.061999999999999,
+      "ratio": 1.0154999999999998,
       "num_effects": 4,
       "effects": {
         "damage": 1.7,
@@ -622,8 +597,8 @@
     {
       "name": "Pivotal Moment",
       "cost": 2.0,
-      "score": 4.024,
-      "ratio": 1.3413333333333333,
+      "score": 4.185,
+      "ratio": 1.3949999999999998,
       "num_effects": 3,
       "effects": {
         "damage": 3.4,
@@ -635,8 +610,8 @@
     {
       "name": "\"I am Groot\"",
       "cost": 3.0,
-      "score": 5.129,
-      "ratio": 1.28225,
+      "score": 5.626999999999999,
+      "ratio": 1.4067499999999997,
       "num_effects": 3,
       "effects": {
         "threat": 5.202,
@@ -648,8 +623,8 @@
     {
       "name": "Fighting Fit",
       "cost": 2.0,
-      "score": 4.024,
-      "ratio": 1.3413333333333333,
+      "score": 4.185,
+      "ratio": 1.3949999999999998,
       "num_effects": 3,
       "effects": {
         "damage": 3.4,
@@ -661,8 +636,8 @@
     {
       "name": "Schadenfreude",
       "cost": 2.0,
-      "score": 2.784,
-      "ratio": 0.9279999999999999,
+      "score": 2.9450000000000003,
+      "ratio": 0.9816666666666668,
       "num_effects": 3,
       "effects": {
         "heal": 2.16,
@@ -688,8 +663,8 @@
     {
       "name": "The Gift of Battle",
       "cost": 3.0,
-      "score": 3.3556499999999994,
-      "ratio": 0.8389124999999998,
+      "score": 3.8536499999999996,
+      "ratio": 0.9634124999999999,
       "num_effects": 3,
       "effects": {
         "damage": 4.25,
@@ -701,8 +676,8 @@
     {
       "name": "Wisdom of Athena",
       "cost": 3.0,
-      "score": 2.6994499999999992,
-      "ratio": 0.6748624999999998,
+      "score": 3.1974499999999995,
+      "ratio": 0.7993624999999999,
       "num_effects": 3,
       "effects": {
         "threat": 3.468,
@@ -714,8 +689,8 @@
     {
       "name": "Hulk Smash",
       "cost": 3.0,
-      "score": 9.187999999999999,
-      "ratio": 2.2969999999999997,
+      "score": 9.686,
+      "ratio": 2.4215,
       "num_effects": 5,
       "effects": {
         "hero_atk_boost": 7.225,
@@ -729,8 +704,8 @@
     {
       "name": "Sub-Orbital Leap",
       "cost": 3.0,
-      "score": 2.518,
-      "ratio": 0.6295,
+      "score": 3.016,
+      "ratio": 0.754,
       "num_effects": 3,
       "effects": {
         "threat": 2.601,
@@ -742,8 +717,8 @@
     {
       "name": "Thunderclap",
       "cost": 3.0,
-      "score": 6.786999999999999,
-      "ratio": 1.6967499999999998,
+      "score": 7.284999999999999,
+      "ratio": 1.8212499999999998,
       "num_effects": 3,
       "effects": {
         "damage": 6.87,
@@ -755,8 +730,8 @@
     {
       "name": "Unstoppable Force",
       "cost": 2.0,
-      "score": 4.098,
-      "ratio": 1.3659999999999999,
+      "score": 4.2589999999999995,
+      "ratio": 1.4196666666666664,
       "num_effects": 4,
       "effects": {
         "draw": 1.6,
@@ -769,8 +744,8 @@
     {
       "name": "Drop Kick",
       "cost": 3.0,
-      "score": 6.135,
-      "ratio": 1.53375,
+      "score": 6.633,
+      "ratio": 1.65825,
       "num_effects": 5,
       "effects": {
         "damage": 2.89,
@@ -784,8 +759,8 @@
     {
       "name": "To the Rescue!",
       "cost": 2.0,
-      "score": 2.3579999999999997,
-      "ratio": 0.7859999999999999,
+      "score": 2.519,
+      "ratio": 0.8396666666666667,
       "num_effects": 3,
       "effects": {
         "threat": 1.734,
@@ -797,8 +772,8 @@
     {
       "name": "Ice Blast",
       "cost": 3.0,
-      "score": 4.626999999999999,
-      "ratio": 1.1567499999999997,
+      "score": 5.124999999999999,
+      "ratio": 1.2812499999999998,
       "num_effects": 3,
       "effects": {
         "damage": 4.71,
@@ -810,8 +785,8 @@
     {
       "name": "Chill Out!",
       "cost": 2.0,
-      "score": 3.2350000000000003,
-      "ratio": 1.0783333333333334,
+      "score": 3.396,
+      "ratio": 1.132,
       "num_effects": 3,
       "effects": {
         "threat": 2.601,
@@ -823,8 +798,8 @@
     {
       "name": "Take That!",
       "cost": 3.0,
-      "score": 5.879999999999999,
-      "ratio": 1.4699999999999998,
+      "score": 6.377999999999999,
+      "ratio": 1.5944999999999998,
       "num_effects": 3,
       "effects": {
         "damage": 5.95,
@@ -836,8 +811,8 @@
     {
       "name": "Fly Over",
       "cost": 2.0,
-      "score": 4.285,
-      "ratio": 1.4283333333333335,
+      "score": 4.446,
+      "ratio": 1.482,
       "num_effects": 4,
       "effects": {
         "threat": 2.601,
@@ -850,8 +825,8 @@
     {
       "name": "New and Improved",
       "cost": 3.0,
-      "score": 5.95265,
-      "ratio": 1.4881625,
+      "score": 6.4506499999999996,
+      "ratio": 1.6126624999999999,
       "num_effects": 6,
       "effects": {
         "tough": 1.711,
@@ -866,8 +841,8 @@
     {
       "name": "Sector Scan",
       "cost": 3.0,
-      "score": 3.1416999999999997,
-      "ratio": 0.7854249999999999,
+      "score": 3.6397,
+      "ratio": 0.909925,
       "num_effects": 4,
       "effects": {
         "scout": 0.75,
@@ -880,8 +855,8 @@
     {
       "name": "Push Ahead",
       "cost": 3.0,
-      "score": 5.132,
-      "ratio": 1.283,
+      "score": 5.629999999999999,
+      "ratio": 1.4074999999999998,
       "num_effects": 3,
       "effects": {
         "threat": 5.202,
@@ -893,8 +868,8 @@
     {
       "name": "\"Go for Champions!\"",
       "cost": 3.0,
-      "score": 7.387999999999998,
-      "ratio": 1.8469999999999995,
+      "score": 7.885999999999998,
+      "ratio": 1.9714999999999996,
       "num_effects": 3,
       "effects": {
         "team_immunity": 7.13,
@@ -906,8 +881,8 @@
     {
       "name": "Blinding Flash",
       "cost": 3.0,
-      "score": 4.16232307142857,
-      "ratio": 1.0405807678571426,
+      "score": 4.660323071428571,
+      "ratio": 1.1650807678571427,
       "num_effects": 4,
       "effects": {
         "stun": 1.8452892857142855,
@@ -920,8 +895,8 @@
     {
       "name": "Grande Finale",
       "cost": 3.0,
-      "score": 5.357999999999999,
-      "ratio": 1.3394999999999997,
+      "score": 5.855999999999999,
+      "ratio": 1.4639999999999997,
       "num_effects": 3,
       "effects": {
         "damage": 5.1,
@@ -933,8 +908,8 @@
     {
       "name": "Waylay",
       "cost": 3.0,
-      "score": 5.0169999999999995,
-      "ratio": 1.2542499999999999,
+      "score": 5.514999999999999,
+      "ratio": 1.3787499999999997,
       "num_effects": 3,
       "effects": {
         "damage": 5.1,
@@ -946,8 +921,8 @@
     {
       "name": "Three Steps Ahead",
       "cost": 3.0,
-      "score": 3.394999999999999,
-      "ratio": 0.8487499999999998,
+      "score": 3.8929999999999993,
+      "ratio": 0.9732499999999998,
       "num_effects": 3,
       "effects": {
         "threat": 3.468,
@@ -959,8 +934,8 @@
     {
       "name": "Multitalented",
       "cost": 3.0,
-      "score": 3.97,
-      "ratio": 0.9925,
+      "score": 4.468,
+      "ratio": 1.117,
       "num_effects": 5,
       "effects": {
         "damage": 1.445,
@@ -974,8 +949,8 @@
     {
       "name": "Mutant Mayhem",
       "cost": 3.0,
-      "score": 6.029999999999999,
-      "ratio": 1.5074999999999998,
+      "score": 6.528,
+      "ratio": 1.632,
       "num_effects": 4,
       "effects": {
         "ally_replay": 5.8,
@@ -988,8 +963,8 @@
     {
       "name": "Big Hands",
       "cost": 2.0,
-      "score": 4.024,
-      "ratio": 1.3413333333333333,
+      "score": 4.185,
+      "ratio": 1.3949999999999998,
       "num_effects": 3,
       "effects": {
         "damage": 3.4,
@@ -1001,8 +976,8 @@
     {
       "name": "Sneak By",
       "cost": 2.0,
-      "score": 3.2350000000000003,
-      "ratio": 1.0783333333333334,
+      "score": 3.396,
+      "ratio": 1.132,
       "num_effects": 3,
       "effects": {
         "threat": 2.601,
@@ -1014,8 +989,8 @@
     {
       "name": "Tackle",
       "cost": 3.0,
-      "score": 4.512289285714285,
-      "ratio": 1.1280723214285713,
+      "score": 5.0102892857142844,
+      "ratio": 1.2525723214285711,
       "num_effects": 4,
       "effects": {
         "damage": 2.55,
@@ -1028,8 +1003,8 @@
     {
       "name": "Melee",
       "cost": 3.0,
-      "score": 5.026999999999999,
-      "ratio": 1.2567499999999998,
+      "score": 5.524999999999999,
+      "ratio": 1.3812499999999996,
       "num_effects": 3,
       "effects": {
         "damage": 5.1,
@@ -1041,8 +1016,8 @@
     {
       "name": "Concussive Blow",
       "cost": 3.0,
-      "score": 4.526033785714285,
-      "ratio": 1.1315084464285712,
+      "score": 5.024033785714285,
+      "ratio": 1.2560084464285712,
       "num_effects": 4,
       "effects": {
         "damage": 2.55,
@@ -1055,8 +1030,8 @@
     {
       "name": "Gamma Blast",
       "cost": 3.0,
-      "score": 6.984999999999999,
-      "ratio": 1.7462499999999999,
+      "score": 7.483,
+      "ratio": 1.87075,
       "num_effects": 5,
       "effects": {
         "damage": 5.563,
@@ -1070,8 +1045,8 @@
     {
       "name": "Mass Attack",
       "cost": 3.0,
-      "score": 4.44815,
-      "ratio": 1.1120375,
+      "score": 4.946149999999999,
+      "ratio": 1.2365374999999998,
       "num_effects": 4,
       "effects": {
         "exhaust_ally": -1.5,
@@ -1084,8 +1059,8 @@
     {
       "name": "Cosmic Awareness",
       "cost": 2.0,
-      "score": 0.534,
-      "ratio": 0.17800000000000002,
+      "score": 0.6950000000000001,
+      "ratio": 0.2316666666666667,
       "num_effects": 2,
       "effects": {
         "resource_mental_baseline": 1.0,
@@ -1096,8 +1071,8 @@
     {
       "name": "In-Betweener",
       "cost": 2.0,
-      "score": 1.1039999999999999,
-      "ratio": 0.36799999999999994,
+      "score": 1.265,
+      "ratio": 0.42166666666666663,
       "num_effects": 7,
       "effects": {
         "damage": 0.783,
@@ -1113,8 +1088,8 @@
     {
       "name": "Living Tribunal",
       "cost": 2.0,
-      "score": 1.106,
-      "ratio": 0.3686666666666667,
+      "score": 1.2670000000000001,
+      "ratio": 0.4223333333333334,
       "num_effects": 7,
       "effects": {
         "threat": 0.799,
@@ -1130,8 +1105,8 @@
     {
       "name": "Eternity",
       "cost": 2.0,
-      "score": 1.105,
-      "ratio": 0.36833333333333335,
+      "score": 1.266,
+      "ratio": 0.422,
       "num_effects": 7,
       "effects": {
         "draw": 0.738,
@@ -1147,8 +1122,8 @@
     {
       "name": "Summoning Spell",
       "cost": 2.0,
-      "score": 2.1340000000000003,
-      "ratio": 0.7113333333333335,
+      "score": 2.295,
+      "ratio": 0.765,
       "num_effects": 3,
       "effects": {
         "search": 1.5,
@@ -1160,8 +1135,8 @@
     {
       "name": "The Gardener",
       "cost": 2.0,
-      "score": 1.064,
-      "ratio": 0.3546666666666667,
+      "score": 1.225,
+      "ratio": 0.4083333333333334,
       "num_effects": 7,
       "effects": {
         "heal": 0.398,
@@ -1177,8 +1152,8 @@
     {
       "name": "Powerful Punch",
       "cost": 2.0,
-      "score": 4.024,
-      "ratio": 1.3413333333333333,
+      "score": 4.185,
+      "ratio": 1.3949999999999998,
       "num_effects": 3,
       "effects": {
         "damage": 3.4,
@@ -1190,8 +1165,8 @@
     {
       "name": "Phase Strike",
       "cost": 3.0,
-      "score": 7.961,
-      "ratio": 1.99025,
+      "score": 8.459000000000001,
+      "ratio": 2.1147500000000004,
       "num_effects": 4,
       "effects": {
         "damage": 5.1,
@@ -1204,8 +1179,8 @@
     {
       "name": "Brains Over Brawn",
       "cost": 2.0,
-      "score": 2.324,
-      "ratio": 0.7746666666666666,
+      "score": 2.4850000000000003,
+      "ratio": 0.8283333333333335,
       "num_effects": 3,
       "effects": {
         "damage": 1.7,
@@ -1217,8 +1192,8 @@
     {
       "name": "Mind Scan",
       "cost": 2.0,
-      "score": 0.534,
-      "ratio": 0.17800000000000002,
+      "score": 0.6950000000000001,
+      "ratio": 0.2316666666666667,
       "num_effects": 2,
       "effects": {
         "resource_mental_baseline": 1.0,
@@ -1229,8 +1204,8 @@
     {
       "name": "Telekinetic Blast",
       "cost": 3.0,
-      "score": 6.93,
-      "ratio": 1.7325,
+      "score": 7.428,
+      "ratio": 1.857,
       "num_effects": 4,
       "effects": {
         "damage": 5.1,
@@ -1243,8 +1218,8 @@
     {
       "name": "Mission Planning",
       "cost": 2.0,
-      "score": 1.1340000000000001,
-      "ratio": 0.37800000000000006,
+      "score": 1.2950000000000002,
+      "ratio": 0.4316666666666667,
       "num_effects": 3,
       "effects": {
         "prevent_consequential": 0.5,
@@ -1256,8 +1231,8 @@
     {
       "name": "Right Place, Right Time",
       "cost": 2.0,
-      "score": -0.03500000000000003,
-      "ratio": -0.011666666666666678,
+      "score": 0.126,
+      "ratio": 0.042,
       "num_effects": 3,
       "effects": {
         "self_discard_cost": -1.0,
@@ -1269,22 +1244,23 @@
     {
       "name": "The Posse",
       "cost": 2.0,
-      "score": 3.5970000000000004,
-      "ratio": 1.199,
-      "num_effects": 4,
+      "score": 3.3682,
+      "ratio": 1.1227333333333334,
+      "num_effects": 5,
       "effects": {
         "heal": 0.432,
         "ready": 2.0,
         "resource_wild_baseline": 1.0,
-        "resource_wild_bonus": 0.5
+        "resource_wild_bonus": 0.5,
+        "condition_tier_penalty": 0.85
       },
       "text": "Max 1 per deck.\nPlay only if you control at least 3 characters with the [[POSSE]] trait.\n<b>Hero Action</b>: Heal 1 damage from each [[POSSE]] character and ready them."
     },
     {
       "name": "Lightspeed Flight",
       "cost": 2.0,
-      "score": 3.2350000000000003,
-      "ratio": 1.0783333333333334,
+      "score": 3.396,
+      "ratio": 1.132,
       "num_effects": 3,
       "effects": {
         "threat": 2.601,
@@ -1296,8 +1272,8 @@
     {
       "name": "Pot Shot",
       "cost": 2.0,
-      "score": 4.037,
-      "ratio": 1.3456666666666666,
+      "score": 4.1979999999999995,
+      "ratio": 1.399333333333333,
       "num_effects": 3,
       "effects": {
         "damage": 3.4,
@@ -1309,8 +1285,8 @@
     {
       "name": "Telekinetic Attack",
       "cost": 3.0,
-      "score": 9.45,
-      "ratio": 2.3625,
+      "score": 9.948,
+      "ratio": 2.487,
       "num_effects": 5,
       "effects": {
         "damage": 5.563,
@@ -1324,8 +1300,8 @@
     {
       "name": "Psychic Manipulation",
       "cost": 3.0,
-      "score": 4.661999999999999,
-      "ratio": 1.1654999999999998,
+      "score": 5.159999999999999,
+      "ratio": 1.2899999999999998,
       "num_effects": 3,
       "effects": {
         "scheme_cancel": 4.732,
@@ -1337,8 +1313,8 @@
     {
       "name": "Flurry of Blades",
       "cost": 3.0,
-      "score": 5.389033785714286,
-      "ratio": 1.3472584464285715,
+      "score": 5.887033785714285,
+      "ratio": 1.4717584464285713,
       "num_effects": 4,
       "effects": {
         "damage": 3.4,
@@ -1351,8 +1327,8 @@
     {
       "name": "Mental Detection",
       "cost": 2.0,
-      "score": 2.234,
-      "ratio": 0.7446666666666667,
+      "score": 2.3950000000000005,
+      "ratio": 0.7983333333333335,
       "num_effects": 3,
       "effects": {
         "draw": 1.6,
@@ -1362,25 +1338,10 @@
       "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 1 threat from a scheme. For each Psi-Knife you control, remove 2 additional threat from that scheme. For each Psi-Katana you control, draw 1 card."
     },
     {
-      "name": "Soaring Hearts",
-      "cost": 2.0,
-      "score": 4.425,
-      "ratio": 1.4749999999999999,
-      "num_effects": 5,
-      "effects": {
-        "search": 1.19,
-        "ready": 0.85,
-        "recursion": 1.02,
-        "resource_wild_baseline": 1.0,
-        "resource_wild_bonus": 0.5
-      },
-      "text": "Team-Up (Angel and Psylocke). Max 1 per deck.\n<b>Hero Action</b>: Search your discard pile for an identity-specific event and add it to your hand. Ready Angel and Psylocke."
-    },
-    {
       "name": "Double Time",
       "cost": 2.0,
-      "score": 4.268,
-      "ratio": 1.4226666666666665,
+      "score": 4.428999999999999,
+      "ratio": 1.476333333333333,
       "num_effects": 4,
       "effects": {
         "damage": 1.7,
@@ -1393,8 +1354,8 @@
     {
       "name": "Beat 'Em Up",
       "cost": 2.0,
-      "score": 2.207,
-      "ratio": 0.7356666666666666,
+      "score": 2.3680000000000003,
+      "ratio": 0.7893333333333334,
       "num_effects": 3,
       "effects": {
         "damage": 1.57,
@@ -1404,26 +1365,10 @@
       "text": "<b>Hero Action</b>: Deal 1 damage to the villain and each minion engaged with you."
     },
     {
-      "name": "Southern Cross",
-      "cost": 3.0,
-      "score": 9.873,
-      "ratio": 2.46825,
-      "num_effects": 6,
-      "effects": {
-        "damage": 4.08,
-        "stun": 1.476,
-        "draw": 1.28,
-        "event_damage_boost": 2.72,
-        "resource_physical_baseline": 1.0,
-        "resource_physical_bonus": 0.159
-      },
-      "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 6 damage to an enemy. If Rogue has:\n\u2022 [[AERIAL]], this attack deals 2 additional damage.\n\u2022 Retaliate, stun that enemy.\n\u2022 Stalwart, draw 1 card."
-    },
-    {
       "name": "Energy Transfer",
       "cost": 2.0,
-      "score": 3.8523499999999995,
-      "ratio": 1.2841166666666666,
+      "score": 4.013349999999999,
+      "ratio": 1.337783333333333,
       "num_effects": 5,
       "effects": {
         "damage": 1.445,
@@ -1437,8 +1382,8 @@
     {
       "name": "Molecular Decay",
       "cost": 3.0,
-      "score": 6.319000000000001,
-      "ratio": 1.5797500000000002,
+      "score": 6.817,
+      "ratio": 1.70425,
       "num_effects": 5,
       "effects": {
         "damage": 3.612,
@@ -1452,8 +1397,8 @@
     {
       "name": "Crisis Averted",
       "cost": 3.0,
-      "score": 5.129,
-      "ratio": 1.28225,
+      "score": 5.626999999999999,
+      "ratio": 1.4067499999999997,
       "num_effects": 3,
       "effects": {
         "threat": 5.202,
@@ -1465,21 +1410,22 @@
     {
       "name": "Browbeat",
       "cost": 2.0,
-      "score": 4.024,
-      "ratio": 1.3413333333333333,
-      "num_effects": 3,
+      "score": 1.6496000000000002,
+      "ratio": 0.5498666666666667,
+      "num_effects": 4,
       "effects": {
         "damage": 3.4,
         "resource_physical_baseline": 1.0,
-        "resource_physical_bonus": 0.159
+        "resource_physical_bonus": 0.159,
+        "condition_tier_penalty": 0.4
       },
       "text": "Play only if your identity has the [[Avenger]] trait.\n<b>Hero Action</b> <i>(attack)</i>: Deal 2 damage to the villain. Deal X additional damage to the villain (to a maximum of 3), where X is equal to the villain's stage number."
     },
     {
       "name": "Recuperation",
       "cost": 2.0,
-      "score": 2.5548349999999997,
-      "ratio": 0.8516116666666665,
+      "score": 2.715835,
+      "ratio": 0.9052783333333334,
       "num_effects": 3,
       "effects": {
         "heal": 2.88,
@@ -1491,8 +1437,8 @@
     {
       "name": "\"Stop Hitting Yourself\"",
       "cost": 2.0,
-      "score": 2.324,
-      "ratio": 0.7746666666666666,
+      "score": 2.4850000000000003,
+      "ratio": 0.8283333333333335,
       "num_effects": 3,
       "effects": {
         "damage": 1.7,
@@ -1504,8 +1450,8 @@
     {
       "name": "Investigative Journalism",
       "cost": 2.0,
-      "score": 4.230545846071429,
-      "ratio": 1.4101819486904763,
+      "score": 4.391545846071429,
+      "ratio": 1.4638486153571428,
       "num_effects": 4,
       "effects": {
         "confuse": 1.8590337857142858,
@@ -1518,8 +1464,8 @@
     {
       "name": "Quick Quip",
       "cost": 2.0,
-      "score": 3.543033785714286,
-      "ratio": 1.181011261904762,
+      "score": 3.7040337857142855,
+      "ratio": 1.2346779285714284,
       "num_effects": 4,
       "effects": {
         "damage": 0.85,
@@ -1532,8 +1478,8 @@
     {
       "name": "What Doesn't Kill Me",
       "cost": 2.0,
-      "score": 2.3809999999999993,
-      "ratio": 0.7936666666666664,
+      "score": 2.542,
+      "ratio": 0.8473333333333333,
       "num_effects": 4,
       "effects": {
         "heal": 0.72,
@@ -1546,8 +1492,8 @@
     {
       "name": "Across the Spider-Verse",
       "cost": 2.0,
-      "score": 3.365,
-      "ratio": 1.1216666666666668,
+      "score": 3.526,
+      "ratio": 1.1753333333333333,
       "num_effects": 3,
       "effects": {
         "search": 2.4,
@@ -1559,8 +1505,8 @@
     {
       "name": "Swing In",
       "cost": 2.0,
-      "score": 4.1049999999999995,
-      "ratio": 1.3683333333333332,
+      "score": 4.265999999999999,
+      "ratio": 1.4219999999999997,
       "num_effects": 3,
       "effects": {
         "threat": 3.468,
@@ -1572,8 +1518,8 @@
     {
       "name": "Web-Shot",
       "cost": 2.0,
-      "score": 4.034,
-      "ratio": 1.3446666666666667,
+      "score": 4.194999999999999,
+      "ratio": 1.3983333333333332,
       "num_effects": 3,
       "effects": {
         "damage": 3.4,
@@ -1585,8 +1531,8 @@
     {
       "name": "Thwip Thwip!",
       "cost": 2.0,
-      "score": 3.5292892857142855,
-      "ratio": 1.176429761904762,
+      "score": 3.690289285714285,
+      "ratio": 1.2300964285714284,
       "num_effects": 4,
       "effects": {
         "damage": 0.85,
@@ -1599,8 +1545,8 @@
     {
       "name": "Swinging Web Pig",
       "cost": 3.0,
-      "score": 7.089033785714285,
-      "ratio": 1.7722584464285713,
+      "score": 7.5870337857142855,
+      "ratio": 1.8967584464285714,
       "num_effects": 4,
       "effects": {
         "damage": 5.1,
@@ -1613,8 +1559,8 @@
     {
       "name": "Even the Odds",
       "cost": 2.0,
-      "score": 3.074,
-      "ratio": 1.0246666666666666,
+      "score": 3.2349999999999994,
+      "ratio": 1.0783333333333331,
       "num_effects": 4,
       "effects": {
         "damage": 0.85,
@@ -1627,8 +1573,8 @@
     {
       "name": "Gutsy Move",
       "cost": 2.0,
-      "score": 0.534,
-      "ratio": 0.17800000000000002,
+      "score": 0.6950000000000001,
+      "ratio": 0.2316666666666667,
       "num_effects": 2,
       "effects": {
         "resource_mental_baseline": 1.0,
@@ -1639,22 +1585,23 @@
     {
       "name": "Sliding Shot",
       "cost": 3.0,
-      "score": 7.7669999999999995,
-      "ratio": 1.9417499999999999,
-      "num_effects": 4,
+      "score": 7.143649999999999,
+      "ratio": 1.7859124999999998,
+      "num_effects": 5,
       "effects": {
         "damage": 4.25,
         "event_damage_boost": 3.4,
         "resource_physical_baseline": 1.0,
-        "resource_physical_bonus": 0.159
+        "resource_physical_bonus": 0.159,
+        "condition_tier_penalty": 0.85
       },
       "text": "Play only if you control an Element Gun.\n<b>Hero Action</b> <i>(attack)</i>: Deal 5 damage to an enemy. Deal 2 additional damage to that enemy for each facedown encounter card in front of you."
     },
     {
       "name": "Air Supremacy",
       "cost": 2.0,
-      "score": 3.1739999999999995,
-      "ratio": 1.0579999999999998,
+      "score": 3.335,
+      "ratio": 1.1116666666666666,
       "num_effects": 3,
       "effects": {
         "damage": 2.55,
@@ -1666,8 +1613,8 @@
     {
       "name": "Agile Flight",
       "cost": 3.0,
-      "score": 4.261999999999999,
-      "ratio": 1.0654999999999997,
+      "score": 4.759999999999999,
+      "ratio": 1.1899999999999997,
       "num_effects": 3,
       "effects": {
         "threat": 4.335,
@@ -1679,8 +1626,8 @@
     {
       "name": "Ever Vigilant",
       "cost": 2.0,
-      "score": 4.242,
-      "ratio": 1.414,
+      "score": 4.403,
+      "ratio": 1.4676666666666665,
       "num_effects": 4,
       "effects": {
         "threat": 1.734,
@@ -1693,8 +1640,8 @@
     {
       "name": "Blast of Wind",
       "cost": 3.0,
-      "score": 6.836649999999999,
-      "ratio": 1.7091624999999997,
+      "score": 7.334649999999999,
+      "ratio": 1.8336624999999998,
       "num_effects": 4,
       "effects": {
         "damage": 4.71,
@@ -1707,8 +1654,8 @@
     {
       "name": "Calculated Risk",
       "cost": 2.0,
-      "score": 2.965,
-      "ratio": 0.9883333333333333,
+      "score": 3.1260000000000003,
+      "ratio": 1.042,
       "num_effects": 3,
       "effects": {
         "pvp_encounter_burden": 2.0,
@@ -1720,8 +1667,8 @@
     {
       "name": "Synthezoid Strike",
       "cost": 2.0,
-      "score": 3.872,
-      "ratio": 1.2906666666666666,
+      "score": 4.0329999999999995,
+      "ratio": 1.3443333333333332,
       "num_effects": 5,
       "effects": {
         "damage": 1.445,
@@ -1735,8 +1682,8 @@
     {
       "name": "Hammer Throw",
       "cost": 3.0,
-      "score": 8.558,
-      "ratio": 2.1395,
+      "score": 9.056000000000001,
+      "ratio": 2.2640000000000002,
       "num_effects": 5,
       "effects": {
         "damage": 6.358,
@@ -1750,8 +1697,8 @@
     {
       "name": "Invulnerability",
       "cost": 3.0,
-      "score": 3.360358035714285,
-      "ratio": 0.8400895089285713,
+      "score": 3.8583580357142853,
+      "ratio": 0.9645895089285713,
       "num_effects": 3,
       "effects": {
         "tough": 2.1388580357142857,
@@ -1763,8 +1710,8 @@
     {
       "name": "Second Wind",
       "cost": 3.0,
-      "score": 2.806999999999999,
-      "ratio": 0.7017499999999998,
+      "score": 3.3049999999999993,
+      "ratio": 0.8262499999999998,
       "num_effects": 3,
       "effects": {
         "heal": 2.88,
@@ -1776,8 +1723,8 @@
     {
       "name": "Piercing Strike",
       "cost": 2.0,
-      "score": 3.9014999999999995,
-      "ratio": 1.3004999999999998,
+      "score": 4.062499999999999,
+      "ratio": 1.3541666666666663,
       "num_effects": 4,
       "effects": {
         "damage": 2.6774999999999998,
@@ -1790,8 +1737,8 @@
     {
       "name": "Have at Thee!",
       "cost": 3.0,
-      "score": 7.475000000000001,
-      "ratio": 1.8687500000000004,
+      "score": 7.973000000000002,
+      "ratio": 1.9932500000000004,
       "num_effects": 4,
       "effects": {
         "damage": 6.545000000000001,
@@ -1804,8 +1751,8 @@
     {
       "name": "Quick Strike",
       "cost": 2.0,
-      "score": 4.258,
-      "ratio": 1.4193333333333333,
+      "score": 4.419,
+      "ratio": 1.4729999999999999,
       "num_effects": 4,
       "effects": {
         "damage": 1.7,
@@ -1818,8 +1765,8 @@
     {
       "name": "Cosmic Alliance",
       "cost": 3.0,
-      "score": 2.2299999999999995,
-      "ratio": 0.5574999999999999,
+      "score": 2.7279999999999998,
+      "ratio": 0.6819999999999999,
       "num_effects": 4,
       "effects": {
         "ready": 2.0,
@@ -1832,8 +1779,8 @@
     {
       "name": "Run and Gun",
       "cost": 3.0,
-      "score": 2.3042,
-      "ratio": 0.57605,
+      "score": 2.8022,
+      "ratio": 0.70055,
       "num_effects": 3,
       "effects": {
         "ready": 3.0,
@@ -1845,8 +1792,8 @@
     {
       "name": "Fusillade",
       "cost": 2.0,
-      "score": 4.071149999999999,
-      "ratio": 1.3570499999999999,
+      "score": 4.232149999999999,
+      "ratio": 1.4107166666666664,
       "num_effects": 3,
       "effects": {
         "damage": 4.25,
@@ -1858,8 +1805,8 @@
     {
       "name": "Scorched Earth",
       "cost": 3.0,
-      "score": 4.636999999999999,
-      "ratio": 1.1592499999999997,
+      "score": 5.134999999999999,
+      "ratio": 1.2837499999999997,
       "num_effects": 3,
       "effects": {
         "damage": 4.71,
@@ -1871,8 +1818,8 @@
     {
       "name": "Two Against the World",
       "cost": 3.0,
-      "score": 2.5041999999999995,
-      "ratio": 0.6260499999999999,
+      "score": 3.0021999999999998,
+      "ratio": 0.7505499999999999,
       "num_effects": 4,
       "effects": {
         "search": 2.0,
@@ -1885,8 +1832,8 @@
     {
       "name": "Metal Punch",
       "cost": 3.0,
-      "score": 7.4620000000000015,
-      "ratio": 1.8655000000000004,
+      "score": 7.960000000000002,
+      "ratio": 1.9900000000000004,
       "num_effects": 4,
       "effects": {
         "damage": 6.545000000000001,
@@ -1899,8 +1846,8 @@
     {
       "name": "Super-Soldiers",
       "cost": 3.0,
-      "score": 8.660358035714287,
-      "ratio": 2.1650895089285718,
+      "score": 9.158358035714288,
+      "ratio": 2.289589508928572,
       "num_effects": 4,
       "effects": {
         "damage": 5.1,
@@ -1913,8 +1860,8 @@
     {
       "name": "Winter, Widow, Soldier, Spy",
       "cost": 2.0,
-      "score": 3.3512000000000004,
-      "ratio": 1.1170666666666669,
+      "score": 3.5122,
+      "ratio": 1.1707333333333334,
       "num_effects": 3,
       "effects": {
         "damage": 3.4,
@@ -1926,8 +1873,8 @@
     {
       "name": "Slice and Dice",
       "cost": 3.0,
-      "score": 5.029999999999999,
-      "ratio": 1.2574999999999998,
+      "score": 5.527999999999999,
+      "ratio": 1.3819999999999997,
       "num_effects": 3,
       "effects": {
         "damage": 5.1,
@@ -1939,8 +1886,8 @@
     {
       "name": "Lunging Strike",
       "cost": 3.0,
-      "score": 8.497,
-      "ratio": 2.12425,
+      "score": 8.995000000000001,
+      "ratio": 2.2487500000000002,
       "num_effects": 4,
       "effects": {
         "damage": 7.48,
@@ -1953,8 +1900,8 @@
     {
       "name": "Outta My Way!",
       "cost": 2.0,
-      "score": 4.024,
-      "ratio": 1.3413333333333333,
+      "score": 4.185,
+      "ratio": 1.3949999999999998,
       "num_effects": 3,
       "effects": {
         "damage": 3.4,
@@ -1966,8 +1913,8 @@
     {
       "name": "Giant Help",
       "cost": 2.0,
-      "score": 2.34905,
-      "ratio": 0.7830166666666667,
+      "score": 2.5100500000000006,
+      "ratio": 0.8366833333333336,
       "num_effects": 3,
       "effects": {
         "threat": 2.601,
@@ -1979,8 +1926,8 @@
     {
       "name": "Pinpoint Strike",
       "cost": 3.0,
-      "score": 5.933605,
-      "ratio": 1.48340125,
+      "score": 6.431604999999999,
+      "ratio": 1.6079012499999998,
       "num_effects": 5,
       "effects": {
         "damage": 5.563,
@@ -1994,8 +1941,8 @@
     {
       "name": "Wasp Sting",
       "cost": 2.0,
-      "score": 3.6105349999999996,
-      "ratio": 1.2035116666666665,
+      "score": 3.771534999999999,
+      "ratio": 1.257178333333333,
       "num_effects": 3,
       "effects": {
         "damage": 4.25,
@@ -2007,8 +1954,8 @@
     {
       "name": "Into the Fray",
       "cost": 3.0,
-      "score": 4.056999999999999,
-      "ratio": 1.0142499999999997,
+      "score": 4.554999999999999,
+      "ratio": 1.1387499999999997,
       "num_effects": 4,
       "effects": {
         "damage": 3.0599999999999996,
@@ -2021,22 +1968,23 @@
     {
       "name": "Running Interference",
       "cost": 2.0,
-      "score": 4.258,
-      "ratio": 1.4193333333333333,
-      "num_effects": 4,
+      "score": 1.8632000000000002,
+      "ratio": 0.6210666666666668,
+      "num_effects": 5,
       "effects": {
         "damage": 1.7,
         "threat": 1.734,
         "resource_physical_baseline": 1.0,
-        "resource_physical_bonus": 0.159
+        "resource_physical_bonus": 0.159,
+        "condition_tier_penalty": 0.4
       },
       "text": "Play only if your identity has the [[Avenger]] trait.\n<b>Hero Action</b> <i>(thwart)</i>: Remove 2 threat from the main scheme. Remove X additional threat from the main scheme (to a maximum of 3), where X is equal to the villain's stage number."
     },
     {
       "name": "Critical Hit",
       "cost": 2.0,
-      "score": 2.4792892857142856,
-      "ratio": 0.8264297619047619,
+      "score": 2.6402892857142852,
+      "ratio": 0.8800964285714284,
       "num_effects": 3,
       "effects": {
         "stun": 1.8452892857142855,
@@ -2048,8 +1996,8 @@
     {
       "name": "Predictable Ploy",
       "cost": 2.0,
-      "score": 4.199,
-      "ratio": 1.3996666666666666,
+      "score": 4.359999999999999,
+      "ratio": 1.4533333333333331,
       "num_effects": 3,
       "effects": {
         "cancel_treachery": 3.565,
@@ -2061,8 +2009,8 @@
     {
       "name": "Anticipated Attack",
       "cost": 2.0,
-      "score": 4.077358035714286,
-      "ratio": 1.3591193452380954,
+      "score": 4.238358035714286,
+      "ratio": 1.412786011904762,
       "num_effects": 3,
       "effects": {
         "tough": 2.1388580357142857,

@@ -28,10 +28,14 @@ from typing import Dict, List
 
 COST_PENALTY_PARAMS = {
     # type:      (A,      B)     — penalty = -A × cost^B
-    "event":    (0.177, 1.844),  # Steepest: one-shot, full cost per use
-    "ally":     (0.257, 1.663),  # Moderate: stays ~2 turns
-    "upgrade":  (0.172, 1.522),  # Gentle: stays ~8 turns
-    "support":  (0.207, 1.488),  # Moderate-gentle: stays ~6 turns
+    # B reduced from original values to account for game economy:
+    # resource generators, draw, and cost reduction make expensive cards
+    # more playable than printed cost suggests. ER denominator (cost+1)
+    # already captures basic cost scaling; penalty is a gentle correction.
+    "event":    (0.177, 1.422),  # Was 1.844 — halved exponent growth
+    "ally":     (0.257, 1.332),  # Was 1.663
+    "upgrade":  (0.172, 1.261),  # Was 1.522
+    "support":  (0.207, 1.244),  # Was 1.488
 }
 
 # Maximum cost to compute (beyond this, use default penalty)
