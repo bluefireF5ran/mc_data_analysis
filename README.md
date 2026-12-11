@@ -1,15 +1,21 @@
-# MCDB — a card evaluation model with a test suite around it
+<p align="center"><img src="assets/banner.svg" alt="MCDB: a card evaluation model, ER = cost + 1" width="100%"></p>
 
-An analytics platform for *Marvel Champions: The Card Game* that scores every card on a common
-scale, plus a rules knowledge base extracted from the official Rules Reference.
+# MCDB: a card evaluation model with regression tests around it
+
+An analytics platform for *Marvel Champions: The Card Game* that scores every player card on a
+common scale, the resources it would cost to get the same effect another way, plus a rules
+knowledge base extracted from the official Rules Reference with an LLM.
 
 The card game is the domain. The point of the repository is the engineering: a layered Python
-package, a reproducible data pipeline, and **184 passing tests** guarding a model whose output is
-a float that nobody can eyeball for correctness.
+package, a reproducible data pipeline, and a model whose output is a float that nobody can eyeball
+for correctness, so its scores are pinned by regression fixtures.
 
-```
-184 passed, 3 skipped in 2.81s
-```
+**[The model](#the-problem) · [Why the tests matter](#why-the-tests-are-the-interesting-part) · [Run it](#running-it) · [Layout](#layout) · [Limitations](#limitations)**
+
+![Hero kit rankings in the Streamlit viewer](assets/app_hero_kits.png)
+
+*The Streamlit viewer (`streamlit run app.py`): 1,120 player cards scored and tiered, and complete
+hero kits ranked by their combined score.*
 
 ---
 
@@ -23,12 +29,12 @@ The anchor is deliberately boring:
 
 > `ER = printed_cost + 1`
 
-A card that costs 3 resources delivers 4 ER of value when it is exactly fairly costed — the extra
+A card that costs 3 resources delivers 4 ER of value when it is exactly fairly costed: the extra
 1 being the card itself, since playing it consumes a card from your hand. Everything else is
 measured as deviation from that line. A card scoring well above its cost is efficient; well below
 and it is a trap.
 
-The hard part is not the axiom, it is turning ~2 000 cards of natural-language effect text into
+The hard part is not the axiom, it is turning over a thousand cards of natural-language effect text into
 comparable quantities: damage, threat removal, healing, card draw, resource generation, and the
 conditions attached to each.
 
@@ -80,7 +86,7 @@ data/              source JSON and computed artefacts
 ```
 
 The split between `scripts/compute`, `scripts/diagnostics` and `scripts/maintenance` is by *what
-the script does to the data* — recompute it, inspect it, or load it — so it is obvious which ones
+the script does to the data* (recompute it, inspect it, or load it), so it is obvious which ones
 are safe to run.
 
 ---
@@ -92,9 +98,10 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m pytest tests -q
+streamlit run app.py            # the card viewer above
 ```
 
-The test suite needs no database and no network — it runs in under three seconds.
+The test suite needs no database and no network, and runs in a few seconds.
 
 Rebuild the derived data from source:
 
@@ -130,4 +137,4 @@ python -m scripts.maintenance.process_rulebook_pdf data/rulebooks/core_rules.pdf
 
 ---
 
-**Francisco Merchán Cordero** — [pacomerchanc@gmail.com](mailto:pacomerchanc@gmail.com)
+**Francisco Merchán Cordero**: [pacomerchanc@gmail.com](mailto:pacomerchanc@gmail.com)
